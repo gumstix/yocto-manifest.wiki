@@ -1,9 +1,9 @@
 # Images
 ## Types of Images
 There are 3 different images that you can build with the Gumstix BSP Layer. 
-* Gumstix Console Image - This is console-only image
-* Gumstix XFCE Image - This is a desktop image built on top of the console image
-* Gumstix Test Image - This image contains tools required to test features such as the Caspa camera
+* [Gumstix Console Image](https://github.com/gumstix/meta-gumstix-extras/blob/dora/recipes-images/gumstix/gumstix-console-image.bb) - This is console-only image
+* [Gumstix XFCE Image](https://github.com/gumstix/meta-gumstix-extras/blob/dora/recipes-images/gumstix/gumstix-xfce-image.bb) - This is a desktop image built on top of the console image
+* [Gumstix Test Image](https://github.com/gumstix/meta-gumstix-extras/blob/dora/recipes-images/gumstix/gumstix-test-image.bb) - This image contains tools required to test features such as the Caspa camera
 
 # Kernel 
 ## Versions
