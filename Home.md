@@ -1,1 +1,22 @@
 Welcome to the Gumstix-YoctoProject-Repo wiki!
+
+# Images
+## Types of Images
+There are 3 different images that you can build with the Gumstix BSP Layer. 
+* [Gumstix Console Image](https://github.com/gumstix/meta-gumstix-extras/blob/dora/recipes-images/gumstix/gumstix-console-image.bb) - This is console-only image
+* [Gumstix XFCE Image](https://github.com/gumstix/meta-gumstix-extras/blob/dora/recipes-images/gumstix/gumstix-xfce-image.bb) - This is a desktop image built on top of the console image
+* [Gumstix Test Image](https://github.com/gumstix/meta-gumstix-extras/blob/dora/recipes-images/gumstix/gumstix-test-image.bb) - This image contains tools required to test features such as the Caspa camera
+* [Gumstix ROS Image](https://github.com/gumstix/meta-gumstix-extras/blob/dora/recipes-images/gumstix/gumstix-ros-image.bb) - This is a [Robot OS](http://www.ros.org) image
+
+# Kernel 
+## Versions
+Different COMs and SBCs use different Linux kernels
+* [Overo](https://store.gumstix.com/index.php/category/33/) - [omap-3.5] (https://github.com/gumstix/linux/tree/omap-3.5)
+* [Duovero](https://store.gumstix.com/index.php/category/43/) - [omap-3.6](https://github.com/gumstix/linux/tree/omap-3.6)
+* [Pepper](https://store.gumstix.com/index.php/products/344/) - [am335x-3.2](https://github.com/gumstix/linux/tree/am335x-3.2)
+
+## Kernel Configuration Files
+Each Gumstix COMs and SBCs has its own Kernel configuration file
+* [Overo](https://github.com/gumstix/meta-gumstix/tree/dylan/recipes-kernel/linux/linux-gumstix-3.5/overo)
+* [Duovero](https://github.com/gumstix/meta-gumstix/tree/dylan/recipes-kernel/linux/linux-gumstix-3.6/duovero)
+* [Pepper](https://github.com/gumstix/meta-gumstix/tree/dylan/recipes-kernel/linux/linux-gumstix-3.2/pepper)
