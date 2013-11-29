@@ -1,5 +1,8 @@
 Welcome to the Gumstix-YoctoProject-Repo wiki!
 
+This page has been created to catch miscellaneous, yet still time-saving, information about the BSP layer. 
+For an overview, please visit the [official software development section](http://gumstix.org/software-development/yocto-project.html)
+
 # Images
 ## Types of Images
 There are 3 different images that you can build with the Gumstix BSP Layer. 
