@@ -4,7 +4,7 @@ There are 3 different images that you can build with the Gumstix BSP Layer.
 * [Gumstix Console Image](https://github.com/gumstix/meta-gumstix-extras/blob/dora/recipes-images/gumstix/gumstix-console-image.bb) - This is console-only image
 * [Gumstix XFCE Image](https://github.com/gumstix/meta-gumstix-extras/blob/dora/recipes-images/gumstix/gumstix-xfce-image.bb) - This is a desktop image built on top of the console image
 * [Gumstix Test Image](https://github.com/gumstix/meta-gumstix-extras/blob/dora/recipes-images/gumstix/gumstix-test-image.bb) - This image contains tools required to test features such as the Caspa camera
-* [Gumstix ROS Image](https://github.com/gumstix/meta-gumstix-extras/blob/dora/recipes-images/gumstix/gumstix-ros-image.bb) - This is a [Robot OS](ROS.org) image
+* [Gumstix ROS Image](https://github.com/gumstix/meta-gumstix-extras/blob/dora/recipes-images/gumstix/gumstix-ros-image.bb) - This is a [Robot OS](http://www.ros.org) image
 
 # Kernel 
 ## Versions
