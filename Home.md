@@ -23,3 +23,13 @@ Each Gumstix COMs and SBCs has its own Kernel configuration file
 * [Overo](https://github.com/gumstix/meta-gumstix/tree/dylan/recipes-kernel/linux/linux-gumstix-3.5/overo)
 * [Duovero](https://github.com/gumstix/meta-gumstix/tree/dylan/recipes-kernel/linux/linux-gumstix-3.6/duovero)
 * [Pepper](https://github.com/gumstix/meta-gumstix/tree/dylan/recipes-kernel/linux/linux-gumstix-3.2/pepper)
+
+## U-Boot Commands
+
+## Rebuild or force build a package
+Bitbake's clean option (eg. `bitbake -c clean virtual/kernel`) does not completely remove the build data. This is especially for true for the boot loader and kernel packages. You can do the following to rebuild these packages:
+
+```
+bitbake -f -c compile virtual/kernel
+bitbake -f -c deploy virtual/kernel
+```
