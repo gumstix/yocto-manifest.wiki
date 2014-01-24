@@ -33,3 +33,10 @@ Bitbake's clean option (eg. `bitbake -c clean virtual/kernel`) does not complete
 bitbake -f -c compile virtual/kernel
 bitbake -f -c deploy virtual/kernel
 ```
+
+## Disable GDM (Login Manager)
+Comment out the following line in conf/local.conf to disable GDM
+
+```
+VIRTUAL-RUNTIME_graphical_init_manager = "gdm"
+```
