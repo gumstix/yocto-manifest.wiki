@@ -35,7 +35,7 @@ bitbake -f -c deploy virtual/kernel
 ```
 
 ## Disable GDM (Login Manager)
-Comment out the following line in conf/local.conf to disable GDM
+Comment out the following line in `conf/local.conf` to disable GDM
 
 ```
 VIRTUAL-RUNTIME_graphical_init_manager = "gdm"
