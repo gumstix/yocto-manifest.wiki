@@ -40,3 +40,17 @@ Comment out the following line in `conf/local.conf` to disable GDM
 ```
 VIRTUAL-RUNTIME_graphical_init_manager = "gdm"
 ```
+
+## Useful bitbake commands
+```
+# Show _image's_ packages
+bitbake -g <image> && cat pn-depends.dot | grep -v -e '-native' | grep -v digraph | grep -v -e '-image' | awk '{print $1}' | sort | uniq
+
+# Check if certain _package_ is present on current Yocto Setup
+bitbake -s | grep <pkg>
+
+# List all tasks for _package_
+bitbake -c listtasks <package>
+```
+
+Refs: https://community.freescale.com/docs/DOC-94953
