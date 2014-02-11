@@ -81,6 +81,9 @@ bitbake -s | grep <pkg>
 
 # List all tasks for _package_
 bitbake -c listtasks <package>
+
+# Show versions
+#bitbake --show-versions | grep <package>
 ```
 
 Refs: https://community.freescale.com/docs/DOC-94953
