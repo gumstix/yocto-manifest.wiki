@@ -55,8 +55,8 @@ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- all -j4
 
 ### U-Boot Commands
 
+To get 4.3 inch touch screen working on Overo:
 ```
-* lcd43:
   setenv defaultdisplay lcd43
   setenv nandargs 'setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=lcd43:${dvimode} omapdss.def_disp=${defaultdisplay} root=${nandroot} rootfstype=${nandrootfstype}'
   setenv mmcargs 'setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=lcd43:${dvimode} omapdss.def_disp=${defaultdisplay} root=${mmcroot} rootfstype=${mmcrootfstype}'
