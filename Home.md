@@ -25,6 +25,10 @@ Each Gumstix COMs and SBCs has its own Kernel configuration file
 * [Pepper](https://github.com/gumstix/meta-gumstix/tree/dylan/recipes-kernel/linux/linux-gumstix-3.2/pepper)
 
 ## U-Boot
+
+### Compile
+First you have to set the configuration for your Gumstix board:
+
 For Overo
 ```
 make omap3_overo_config
@@ -40,11 +44,13 @@ For Pepper
 ```
 make am335x_pepper_config
 ```
- 
+
+Now we can build
+
+``` 
 make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- all -j4
 ```
 
-### Compile
 ### U-Boot Commands
 
 ## Force build/rebuild a package
