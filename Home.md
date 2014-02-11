@@ -26,7 +26,7 @@ Each Gumstix COMs and SBCs has its own Kernel configuration file
 
 ## U-Boot
 
-### Compile
+### Compile U-Boot
 First you have to set the configuration for your Gumstix board:
 
 For Overo
@@ -52,6 +52,7 @@ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- all -j4
 ```
 
 ### U-Boot Commands
+To Be Updated
 
 ## Force build/rebuild a package
 Bitbake's clean option (eg. `bitbake -c clean virtual/kernel`) does not completely remove the build data. This is especially true for the boot loader and kernel packages. You can do the following to rebuild these packages:
