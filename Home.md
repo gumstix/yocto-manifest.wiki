@@ -27,6 +27,8 @@ Each Gumstix COMs and SBCs has its own Kernel configuration file
 ## U-Boot
 
 ### Compile U-Boot
+Following steps will let you manually compile U-Boot. 
+
 First you have to set the configuration for your Gumstix board:
 
 For Overo
