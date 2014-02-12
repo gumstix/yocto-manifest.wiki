@@ -24,44 +24,6 @@ Each Gumstix COMs and SBCs has its own Kernel configuration file
 * [Duovero](https://github.com/gumstix/meta-gumstix/tree/dylan/recipes-kernel/linux/linux-gumstix-3.6/duovero)
 * [Pepper](https://github.com/gumstix/meta-gumstix/tree/dylan/recipes-kernel/linux/linux-gumstix-3.2/pepper)
 
-## U-Boot
-
-### Compile U-Boot
-Following steps will let you manually compile U-Boot. 
-
-First you have to set the configuration for your Gumstix board:
-
-For Overo
-```
-make omap3_overo_config
-```
-
-For Duovero
-```
-make omap4_duovero_config
-```
-
-For Pepper
-
-```
-make am335x_pepper_config
-```
-
-Now we can build
-
-``` 
-make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- all -j4
-```
-
-### U-Boot Commands
-
-To get 4.3 inch touch screen working on Overo:
-```
-  setenv defaultdisplay lcd43
-  setenv nandargs 'setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=lcd43:${dvimode} omapdss.def_disp=${defaultdisplay} root=${nandroot} rootfstype=${nandrootfstype}'
-  setenv mmcargs 'setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=lcd43:${dvimode} omapdss.def_disp=${defaultdisplay} root=${mmcroot} rootfstype=${mmcrootfstype}'
-  setenv dvimode 480x272MR-24@60 
-```
 ## Force build/rebuild a package
 Bitbake's clean option (eg. `bitbake -c clean virtual/kernel`) does not completely remove the build data. This is especially true for the boot loader and kernel packages. You can do the following to rebuild these packages:
 
