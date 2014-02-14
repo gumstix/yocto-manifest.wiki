@@ -91,6 +91,8 @@ $ systemctl enable wpa_supplicant@wlan0.service
 # maln0 for Duovero and Pepper
 $ systemctl enable udhcpc@mlan0.service
 $ systemctl enable wpa_supplicant@mlan@.service
+
+#reboot
 ```
 
 # Enabling Bluetooth 
