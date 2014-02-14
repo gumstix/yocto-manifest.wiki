@@ -32,6 +32,17 @@ bitbake -f -c compile virtual/kernel
 bitbake -f -c deploy virtual/kernel
 ```
 
+## Speed up bitbake
+By default both tar ball and ubi images (ie. gumstix-test-image-overo.tar.bz2 and gumstix-test-image-overo.ubi) are created. If you don't need the ubi image, you can disable it in the machine configuration file for your build target. 
+
+For overo, meta-gumstix/conf/machine/overo.conf:
+
+```
+IMAGES_FSTYPE += "tar.bz2"
+```
+
+And duovero.conf and pepper.conf for Duovero and Pepper respectively. 
+
 ## Disable GDM (Login Manager)
 Comment out the following line in `conf/local.conf` to disable GDM
 
