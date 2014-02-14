@@ -82,6 +82,7 @@ Edit your `gumstix-console-image.bb` or `gumstix-xfce-image.bb` in `meta-gumstix
 # eth0 for all Gumstix COMS
 $ systemctl enable udhcpc@eth0.service
 
+# Please modify /etc/wpa_supplicant.conf with your SSID and passphrase first before enabling the service next.
 # wlan0 for Overo
 $ systemctl enable wpa_supplicant@wlan0.service
 
