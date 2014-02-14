@@ -37,13 +37,13 @@ By default both tar ball and ubi images (ie. gumstix-test-image-overo.tar.bz2 an
 
 For overo, change meta-gumstix/conf/machine/overo.conf:
 
-From
+from
 
 ```
 IMAGES_FSTYPE += "tar.bz2 ubi"
 ```
 
-To
+to
 
 ```
 IMAGES_FSTYPE += "tar.bz2"
