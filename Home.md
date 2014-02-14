@@ -90,7 +90,10 @@ $ systemctl enable wpa_supplicant@mlan@.service
 ```
 
 # Enabling Bluetooth 
-```$ systemctl enable bluetooth.service
+```
+$ systemctl enable bluetooth.service
 $ hciattach -s 115200 ttyO1 csr 115200 noflow
-$ hcitool scan #should reveal bluetooth devices in the vicinity```
+$ hcitool scan #should reveal bluetooth devices in the vicinity
+```
+
 Refs: https://community.freescale.com/docs/DOC-94953
