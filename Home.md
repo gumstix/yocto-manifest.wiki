@@ -77,6 +77,9 @@ bitbake -c listtasks <package>
 You can search for available Linux applications, tools and libraries that can be easily added to the Gumstix Yocto Project images from the [Recipe page of OpenEmbedded Layer Index](http://layers.openembedded.org/). 
 Edit your `gumstix-console-image.bb` or `gumstix-xfce-image.bb` in `meta-gumstix-xfce-image/recipes/images/` to add and/or remove recipes.
 
+# Default login
+You can login as `root` without password.
+
 # Enabling Network Connections
 ```
 # eth0 for all Gumstix COMS
