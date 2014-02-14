@@ -85,9 +85,11 @@ $ systemctl enable udhcpc@eth0.service
 # Please modify /etc/wpa_supplicant.conf with your SSID and passphrase first before doing the next step.
 
 # wlan0 for Overo
+$ systemctl enable udhcpc@wlan0.service
 $ systemctl enable wpa_supplicant@wlan0.service
 
 # maln0 for Duovero and Pepper
+$ systemctl enable udhcpc@mlan0.service
 $ systemctl enable wpa_supplicant@mlan@.service
 ```
 
