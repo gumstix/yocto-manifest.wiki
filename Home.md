@@ -52,10 +52,16 @@ IMAGES_FSTYPE += "tar.bz2"
 And duovero.conf and pepper.conf for Duovero and Pepper respectively. 
 
 ## Disable GDM (Login Manager)
-Comment out the following line in `conf/local.conf` to disable GDM
+Comment out the following line in `conf/local.conf` to take out GDM from image
 
 ```
 VIRTUAL-RUNTIME_graphical_init_manager = "gdm"
+```
+
+If you want to temporarily disable GDM while running your image, you can disable the service like this from console:
+
+```
+$ systemctl disable gdm
 ```
 
 ## Useful bitbake commands
