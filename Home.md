@@ -106,13 +106,10 @@ $ systemctl enable wpa_supplicant@mlan@.service
 
 # Enabling Bluetooth 
 ```
-# On Overo, Duovero and Pepper
 $ systemctl enable bluetooth.service
 
-# Only on Overo
 $ hciattach -s 115200 ttyO1 csr 115200 noflow
 
-# On Overo, Duovero and Pepper
 $ hcitool scan #should reveal bluetooth devices in the vicinity
 ```
 
