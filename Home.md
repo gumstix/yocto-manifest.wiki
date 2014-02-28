@@ -113,4 +113,7 @@ $ hciattach -s 115200 ttyO1 csr 115200 noflow
 $ hcitool scan #should reveal bluetooth devices in the vicinity
 ```
 
+# Using USB-otg port as a serial console port 
+From Yocto Project 1.5 and on, serial gadget driver is built into the Gumstix Linux kernel. Hence even if your board does not have a dedicated serial console port, you can use an existing USB-otg port for serial communication. Once you connect the USB-otg port of your Gumstix board to one of your computer's USB ports, you should see a new device in `/dev`. You can check the exact name by running `dmesg` from your computer's console. Usually the new device has the name of `/dev/ttyACM0`. Use minicom or kermit to access your Gumstix through this device. 
+
 Refs: https://community.freescale.com/docs/DOC-94953
