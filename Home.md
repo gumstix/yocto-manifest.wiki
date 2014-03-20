@@ -122,4 +122,24 @@ $ hcitool scan #should reveal bluetooth devices in the vicinity
 # Using USB-otg port as a serial console port 
 From Yocto Project 1.5 and on, serial gadget driver is built into the Gumstix Linux kernel. Hence even if your board does not have a dedicated serial console port, you can use an existing USB-otg port for serial communication. Once you connect the USB-otg port of your Gumstix board to one of your computer's USB ports, you should see a new device in `/dev`. You can check the exact name by running `dmesg` from your computer's console. Usually the new device has the name of `/dev/ttyACM0`. Use minicom or kermit to access your Gumstix through this device. 
 
+# Using USB-otg port on DuoVero as host
+Normally (as odd as it sounds), we have to load a gadget driver for an MUSB port to work as the host mode, which is the case for Overo and Pepper. For DuoVero requires extra provision however: 
+
+```
+1. As mentioned in my original post, I enabled the "USB gadget driver" 
+and "USB OTG support" through menuconfig. 
+2. I tried loading the driver at run-time using "modprobe g_serial" ==> 
+But no use, device not detected on OTG port. 
+3. I loaded the driver at boot time ==> For this, make a file 
+"g_serial.conf" in /etc/modules.d/ on target board (duoVero here). 
+     Content of the file: 
+     g_serial 
+
+     Actually, this specifies the name of driver to be loaded at boot 
+time, that is "g_serial" in our case. 
+4. Reboot/hard-reset the board with USB device connected on OTG port. 
+5. See the results and your device connected using "lsusb" command. 
+```
+See [original post](http://gumstix.8.x6.nabble.com/DuoVero-OTG-No-device-identified-on-OTG-port-td4968438.html)
+
 Refs: https://community.freescale.com/docs/DOC-94953
