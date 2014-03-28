@@ -142,4 +142,15 @@ time, that is "g_serial" in our case.
 ```
 See [original post](http://gumstix.8.x6.nabble.com/DuoVero-OTG-No-device-identified-on-OTG-port-td4968438.html)
 
+# Using USB-otg port on Overo as a mass storage device
+1. Build kernel, kernel modules, and a new rootfs with `g_mass_storage` support. In other words, mark `Mass Storage Gadget` as `M`, as a module, in the kernel config, and bitbake a new image. 
+2. Deploy the new kernel and rootfs to your uSD card. 
+3. You can mount the boot partition of your COM as follow:
+   ```
+   $ modprobe g_mass_storage file=/dev/mmcblk0  
+   ```
+4. On your host machine, your COM should appear as a USB storage device. 
+
+For debug tips take a look at [here](https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/35)
+
 Refs: https://community.freescale.com/docs/DOC-94953
