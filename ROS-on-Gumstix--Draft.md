@@ -2,8 +2,8 @@ This article should get users started with ROS (ROS.org) on Gumstix COMs.
 
 ## Why read on?
 * Integrate Gumstix based robots into your existing ROS based research team
-* Leverage the extensibility and the power to run Linux on robots
-* [Gumstix Linaro ROS image](http://wiki.gumstix.org/index.php?title=ROS) is outdated
+* Leverage the extensibility and the power to run Linux on robots such as [Gumstix AeroCore](https://store.gumstix.com/index.php/products/585/)
+* [Gumstix Linaro ROS image](http://wiki.gumstix.org/index.php?title=ROS) is not only outdated, but not the right way to run ROS on ARM devices anymore.
 
 ## Ingredients:
 * [roscpp-tutorials](http://wiki.ros.org/roscpp_tutorials): Learning ROS with the roscpp_tutorials package is a great start - it attempts to show the features of ROS. 
@@ -108,5 +108,9 @@ viki@c3po:~$ rosrun roscpp_tutorials listener
 ##Where to go from here?
 
 Guys at the BMW Car IT group have put tremendous effort into making ROS more readily available for ARM devices in the past year. You can add the ROS packages you need to the `gumstix-console-image.bb` like you did in the Build ROS section. I recommend exploring the [meta-ros](https://github.com/bmwcarit/meta-ros) tree to see what's available. However, while they are working hard to make more ROS packages available everyday, you may not find all the necessary packages ready to go in [meta-ros](https://github.com/bmwcarit/meta-ros). In such case, you can help out the project by creating a recipe for the package, or ask _nicely_ in https://github.com/bmwcarit/meta-ros/issues?state=open
+
+##Getting help
+For meta-ros specific questions - [meta-ros](https://github.com/bmwcarit/meta-ros/issues)
+For meta-gumstix (Gumstix Yocto Project) - [Gumstix Yocto Project](https://github.com/gumstix/Gumstix-YoctoProject-Repo)
 
 This should have laid the groundwork to use Gumstix in your ROS based
