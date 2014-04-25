@@ -1,20 +1,20 @@
 This article should get users started with ROS (ROS.org) on Gumstix COMs.
 
-Why read on?
+## Why read on?
 * Integrate Gumstix based robots into your existing ROS based research team
 * Leverage the extensibility and the power to run Linux on robots
 * [Gumstix Linaro ROS image](http://wiki.gumstix.org/index.php?title=ROS) is outdated
 
-Ingredients:
+## Ingredients:
 * [roscpp-tutorials](http://wiki.ros.org/roscpp_tutorials): Learning ROS with the roscpp_tutorials package is a great start - it attempts to show the features of ROS. 
 * [meta-ros](https://github.com/bmwcarit/meta-ros): Cross compiling ROS for ARM devices used to be out of question. To keep x86 compatibility while being relatively mobile, we had to use netbooks despite their weight and size. The meta-ros layer solves this problem by providing ROS specific build framework for ARM devices.
 * [Gumstix Yocto Project](https://github.com/gumstix/Gumstix-YoctoProject-Repo)
     The Yocto Project allows the creation of custom linux distributions for embedded systems, including Gumstix-based systems. 
 * Optionally [Virtual Box image of Ubuntu 12.04 with ROS Hydro](http://www.nootrix.com/2014/04/virtualized-ros-hydro/)
     This virtual machine comes preconfigured with ROS Hydro release. This is will be `master node` which Gumstix COMs running ROS can communicate to.
+* Gumstix COM (Overo, Duovero, Pepper)
 
-Gumstix Parlor with Duovero
-
+##Build ROS
 add these packages to gumstix-console-image.bb
 
     packagegroup-ros-comm \
@@ -29,6 +29,8 @@ add these packages to gumstix-console-image.bb
     screen \
 
 and bitbake
+
+At this point you can boot both the COM and the VM. 
 
 On Virtual Machine:
 ```
@@ -103,7 +105,7 @@ viki@c3po:~$ rosrun roscpp_tutorials listener
 [ INFO] [1398449579.084779013]: I heard: [hello world 18]
 ```
 
-Where to go from here?
+##Where to go from here?
 
 Guys at the BMW Car IT group have put tremendous effort into making ROS more readily available for ARM devices. While they are working hard to make more ROS packages available everyday
 
