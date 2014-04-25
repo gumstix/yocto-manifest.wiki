@@ -1,9 +1,15 @@
 This article should get users started with ROS (ROS.org) on Gumstix COMs.
 
+Why read on?
+* Integrate Gumstix based robots into your existing ROS based research team
+* Leverage the extensibility and the power to run Linux on robots
+* [Gumstix Linaro ROS image](http://wiki.gumstix.org/index.php?title=ROS) is outdated
+
+Ingredients:
 * [roscpp-tutorials](http://wiki.ros.org/roscpp_tutorials): Learning ROS with the roscpp_tutorials package is a great start - it attempts to show the features of ROS. 
 * [meta-ros](https://github.com/bmwcarit/meta-ros): Cross compiling ROS for ARM devices used to be out of question. To keep x86 compatibility while being relatively mobile, we had to use netbooks despite their weight and size. The meta-ros layer solves this problem by providing ROS specific build framework for ARM devices.
 * [Gumstix Yocto Project](https://github.com/gumstix/Gumstix-YoctoProject-Repo)
-    The Yocto Project allows the creation of custom linux distributions for embedded systems, including Gumstix-based systems.
+    The Yocto Project allows the creation of custom linux distributions for embedded systems, including Gumstix-based systems. 
 * Optionally [Virtual Box image of Ubuntu 12.04 with ROS Hydro](http://www.nootrix.com/2014/04/virtualized-ros-hydro/)
     This virtual machine comes preconfigured with ROS Hydro release. This is will be `master node` which Gumstix COMs running ROS can communicate to.
 
@@ -20,20 +26,67 @@ add these packages to gumstix-console-image.bb
     python-rosinstall \
     rospy-tutorials \
     roscpp-tutorials \
+    screen \
 
 and bitbake
 
-On Virtual Machine
+On Virtual Machine:
 ```
-$ start roscore
+$ roscore
 $ rosrun roscpp-tutorials listener
 ```
 
 On Duovero
+
+First bring up network
+```
+ifup eth0
+```
+
+Configure ROS environment variables
 ```
 $ export ROS_ROOT=/usr
 $ export ROS_MASTER_URI=http://<Virtual Machine>:11311
 $ export CMAKE_PREFIX_PATH=/usr
 $ touch /usr/.catkin
+```
+
+And start a node!
+```
 $ rosrun roscpp-tutorials talker
 ```
+
+If all worked out well, you should see the following:
+
+On your Gumstix COM
+```
+root@duovero:~$  rosrun roscpp_tutorials talker
+[ INFO] [946685885.327387333]: hello world 0
+[ INFO] [946685885.427301895]: hello world 1
+[ INFO] [946685885.526972312]: hello world 2
+[ INFO] [946685885.626978428]: hello world 3
+[ INFO] [946685885.726984541]: hello world 4
+[ INFO] [946685885.826960135]: hello world 5
+[ INFO] [946685885.926935729]: hello world 6
+[ INFO] [946685886.027002874]: hello world 7
+[ INFO] [946685886.127192093]: hello world 8
+[ INFO] [946685886.226923546]: hello world 9
+[ INFO] [946685886.326929657]: hello world 10
+[ INFO] [946685886.427179908]: hello world 11
+[ INFO] [946685886.527216538]: hello world 12
+[ INFO] [946685886.627192135]: hello world 13
+[ INFO] [946685886.727167728]: hello world 14
+[ INFO] [946685886.827173840]: hello world 15
+[ INFO] [946685886.927179951]: hello world 16
+[ INFO] [946685887.027186062]: hello world 17
+[ INFO] [946685887.127192174]: hello world 18
+```
+
+On your virtual box
+
+
+Where to go from here?
+
+Guys at the BMW Car IT group have put tremendous effort into making ROS more readily available for ARM devices. While they are working hard to make more ROS packages available everyday
+
+This should have laid the groundwork to use Gumstix in your ROS based
