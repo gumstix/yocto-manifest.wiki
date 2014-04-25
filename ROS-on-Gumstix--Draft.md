@@ -83,7 +83,25 @@ root@duovero:~$  rosrun roscpp_tutorials talker
 ```
 
 On your virtual box
-
+```
+viki@c3po:~$ rosrun roscpp_tutorials listener
+[ INFO] [1398449577.583563416]: I heard: [hello world 3]
+[ INFO] [1398449577.683447030]: I heard: [hello world 4]
+[ INFO] [1398449577.783366976]: I heard: [hello world 5]
+[ INFO] [1398449577.883641536]: I heard: [hello world 6]
+[ INFO] [1398449577.985739907]: I heard: [hello world 7]
+[ INFO] [1398449578.084314888]: I heard: [hello world 8]
+[ INFO] [1398449578.183480497]: I heard: [hello world 9]
+[ INFO] [1398449578.284073752]: I heard: [hello world 10]
+[ INFO] [1398449578.383731430]: I heard: [hello world 11]
+[ INFO] [1398449578.484017273]: I heard: [hello world 12]
+[ INFO] [1398449578.584418804]: I heard: [hello world 13]
+[ INFO] [1398449578.683831420]: I heard: [hello world 14]
+[ INFO] [1398449578.784019012]: I heard: [hello world 15]
+[ INFO] [1398449578.884434399]: I heard: [hello world 16]
+[ INFO] [1398449578.986788764]: I heard: [hello world 17]
+[ INFO] [1398449579.084779013]: I heard: [hello world 18]
+```
 
 Where to go from here?
 
