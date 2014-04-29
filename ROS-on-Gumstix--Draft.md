@@ -14,6 +14,33 @@ This article should get users started with ROS (ROS.org) on Gumstix COMs.
     This virtual machine comes preconfigured with ROS Hydro release. This is will be `master node` which Gumstix COMs running ROS can communicate to.
 * Gumstix COM (Overo, Duovero, Pepper)
 
+##Getting ROS on your COM
+1. Get the latest image from [Gumstix Getting Started](http://gumstix.org/getting-started-guide.html). Either XFCE or the console image will work. The direct links of the stable console image are here: 
+- MLO
+- u-boot.img
+- uImage
+- rootfs
+
+2. Update meta data of the package repository
+```
+smart update
+```
+
+3. Install ROS packages from the package repository
+```
+smart install \
+    packagegroup-ros-comm \
+    python-wstool \
+    python-email \
+    python-distutils \
+    git \
+    git-perltools \
+    python-rosinstall \
+    rospy-tutorials \
+    roscpp-tutorials \
+    screen \
+```
+
 ##Build ROS
 add these packages to gumstix-console-image.bb
 
