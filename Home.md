@@ -159,4 +159,27 @@ See [original post](http://gumstix.8.x6.nabble.com/DuoVero-OTG-No-device-identif
 
 For debug tips take a look at [here](https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/35)
 
+# Using USB-otg port as Ethernet
+1. On the target
+   ```
+   modprobe g_ether
+   ```
+2. On the host 
+   ```
+   HOST_USB_IP=10.0.1.1
+   sudo ifconfig usb0 $HOST_USB_IP netmask 255.255.255.0
+   ```
+3. On the target 
+   ```
+   HOST_USB_IP=10.0.1.1
+   TARGET_USB_IP=10.0.1.2
+   ifconfig usb0 $TARGET_USB_IP netmask 255.255.255.0
+   route add default gw $HOST_USB_IP
+   ```
+
+4. Test connection from target to host
+   ```
+   ping -c 5 10.0.1.1
+   ```
+   
 Refs: https://community.freescale.com/docs/DOC-94953
