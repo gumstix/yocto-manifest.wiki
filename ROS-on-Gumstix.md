@@ -42,8 +42,8 @@ smart install \
     screen \
 ```
 
-##Build ROS - Expert Way
-add these packages to gumstix-console-image.bb
+##Getting ROS on your COM - Expert Way
+If you are familiar with Gumstix Yocto Project, add these packages to gumstix-console-image.bb
 
     packagegroup-ros-comm \
     python-wstool \
@@ -58,6 +58,7 @@ add these packages to gumstix-console-image.bb
 
 and bitbake
 
+##The Fun Part
 At this point you can boot both the COM and the VM. 
 
 On Virtual Machine:
