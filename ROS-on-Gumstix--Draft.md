@@ -16,11 +16,12 @@ This article should get users started with ROS (ROS.org) on Gumstix COMs.
 
 ##Getting ROS on your COM
 1. Get the latest image from [Gumstix Getting Started](http://gumstix.org/getting-started-guide.html). Either XFCE or the console image will work. The direct links of the stable console image are here: 
+```
 - MLO
 - u-boot.img
 - uImage
 - rootfs
-
+```
 2. Update meta data of the package repository
 ```
 smart update
