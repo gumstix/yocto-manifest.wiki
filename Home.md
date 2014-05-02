@@ -194,4 +194,31 @@ You can simply bypass the login screen with this:
 autologin=gumstix
 ```
 
-Refs: https://community.freescale.com/docs/DOC-94953
+##Setting time zone
+The default time zone is UTC (`tzdata`). 
+```
+root@duovero:~$  date
+Fri May  2 22:24:58 UTC 2014
+```
+You can set it to your own time zone like below:
+```
+root@duovero:~$    ln -sf /usr/share/zoneinfo/America/Los_Angeles /etc/localtime 
+root@duovero:~$  date
+Fri May  2 15:30:41 PDT 2014
+```
+
+You can also set it during the image creation time. Scott at [Jumpnow Technologies](https://github.com/jumpnow) has posted [this](http://gumstix.8.x6.nabble.com/timezone-td4969039.html#a4969040):
+```
+... 
+set_local_timezone() { 
+    ln -sf /usr/share/zoneinfo/EST5EDT ${IMAGE_ROOTFS}/etc/localtime 
+} 
+
+ROOTFS_POSTPROCESS_COMMAND += " \ 
+    set_local_timezone ; \ 
+ " 
+root@duovero:~# date 
+Mon Apr 14 11:31:52 EDT 2014 
+``` 
+
+You can append the above in the [image recipe](https://github.com/gumstix/meta-gumstix-extras/blob/next/recipes-images/gumstix/gumstix-console-image.bb).  
