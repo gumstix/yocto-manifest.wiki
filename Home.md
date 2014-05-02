@@ -87,16 +87,7 @@ You can login as `root` without password.
 
 # Enabling Network Connections
 ```
-# eth0 for all Gumstix COMS
-$ systemctl enable udhcpc@eth0.service
-
 # Please modify /etc/wpa_supplicant/wpa_supplicant-{mlan0|wlan0}.conf with your SSID and passphrase first before doing the next step.
-
-# If you want to auto-connect on boot, add 'WantedBy=default.target' under [Install] to udhcpc and wpa_supplicant services. 
-# Both services are located as below:
-
-/lib/systemd/system/udhcpc@.service
-/lib/systemd/system/wpa_supplicant@.service
 
 # Now we can enable the services
 # wlan0 for Overo
