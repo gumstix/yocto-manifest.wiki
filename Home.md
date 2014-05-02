@@ -182,4 +182,16 @@ For debug tips take a look at [here](https://github.com/gumstix/Gumstix-YoctoPro
    ping -c 5 10.0.1.1
    ```
    
+##Auto login into XFCE
+LXDM does not adopt to small screens very well. For example, the user selector is not visible on 4.3 inch resistive touch screens available for Overo and Pepper. 
+
+You can simply bypass the login screen with this:
+
+```
+/etc/lxdm/lxdm.conf
+
+## uncomment and set autologin username to enable autologin
+autologin=gumstix
+```
+
 Refs: https://community.freescale.com/docs/DOC-94953
