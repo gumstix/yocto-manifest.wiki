@@ -213,3 +213,6 @@ Mon Apr 14 11:31:52 EDT 2014
 ``` 
 
 You can append the above in the [image recipe](https://github.com/gumstix/meta-gumstix-extras/blob/next/recipes-images/gumstix/gumstix-console-image.bb).  
+
+##Using Duovero Zepher as Wireless Access Point
+Access point mode can be supported using Duovero Zepher's Wi2Wi 0015 chip. Scott at [Jumpnow Technologies](http://www.jumpnowtek.com) has written [a thorough article](http://www.jumpnowtek.com/gumstix/duovero/Duovero-Access-Point.html) on getting it configured.
