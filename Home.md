@@ -87,16 +87,20 @@ You can login as `root` without password.
 
 # Enabling Network Connections
 ```
-# Please modify /etc/wpa_supplicant/wpa_supplicant-{mlan0|wlan0}.conf with your SSID and passphrase first before doing the next step.
+# For Ethernet connection, it's simple:
+$ systemctl enable udhcpc@eth0
+
+#For wireless connections, 
+# please modify /etc/wpa_supplicant/wpa_supplicant-{mlan0|wlan0}.conf with your SSID and passphrase first before doing the next step.
 
 # Now we can enable the services
 # wlan0 for Overo
-$ systemctl enable udhcpc@wlan0.service
-$ systemctl enable wpa_supplicant@wlan0.service
+$ systemctl enable udhcpc@wlan0
+$ systemctl enable wpa_supplicant@wlan0
 
 # maln0 for Duovero and Pepper
-$ systemctl enable udhcpc@mlan0.service
-$ systemctl enable wpa_supplicant@mlan@.service
+$ systemctl enable udhcpc@mlan0
+$ systemctl enable wpa_supplicant@mlan@
 
 #reboot
 ```
