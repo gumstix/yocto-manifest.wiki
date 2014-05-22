@@ -1,0 +1,33 @@
+With the latest (As of May 21st, 2014) Overo image from the development branch, video streaming over the networking using the Caspa camera board and an Overo COM has been confirmed working. Note that this does not require DSP support. 
+
+On the Overo COM:
+
+`smart install` the followings:
+
+```
+ gstreamer 
+ gst-plugins-good-video4linux2
+ gst-plugins-bad-autoconvert
+ gst-plugins-base-theora 
+ gst-plugins-good-rtp
+ gst-plugins-good-udp
+```
+
+Execute the following commands:
+
+```
+#Set the pipes
+media-ctl -r -l '"mt9v032 3-005c":0->"OMAP3 ISP CCDC":0[1], "OMAP3 ISP CCDC":2->"OMAP3 ISP preview":0[1], "OMAP3 ISP preview":1->"OMAP3 ISP resizer":0[1], "OMAP3 ISP resizer":1->"OMAP3 ISP resizer output":0[1]'
+
+#Set the formats
+media-ctl -V '"mt9v032 3-005c":0[SGRBG10 752x480], "OMAP3 ISP CCDC":2[SGRBG10 752x480], "OMAP3 ISP preview":1[UYVY 752x480], "OMAP3 ISP resizer":1[UYVY 752x480]'
+
+gst-launch -v v4l2src device=/dev/video6 ! rtpvrawpay ! udpsink host=[DESTINATION ADDRESS] port=5000
+```
+
+Then on your workstation, where you will watch video stream, run the followings:
+```
+gst-launch -v udpsrc port=5000 caps="application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)RAW, sampling=(string)YCbCr-4:2:2, depth=(string)8, width=(string)752, height=(string)480, colorimetry=(string)SMPTE240M, payload=(int)96" ! rtpvrawdepay ! xvimagesink
+```
+
+You should see a video window. 
