@@ -1,4 +1,4 @@
-With the latest (As of May 21st, 2014) Overo image from the development branch, video streaming over the networking using the Caspa camera board and an Overo COM has been confirmed working. Note that this does not require DSP support. Also the Caspa will appear as `/dev/video6`. It looks like `video0` to `video5` seem to be registered for other video peripherals.
+With the latest (As of May 21st, 2014) Overo image from the development branch, video streaming over the networking using the Caspa camera board and an Overo COM has been confirmed working. Note that this does not require DSP support. Also the Caspa will appear as `/dev/video6`. It looks like `video0` to `video5` seem to be registered for other video peripherals. 
 
 On the Overo COM:
 
@@ -78,3 +78,7 @@ On Overo AirSTORM
 |Image Quality   | High  | Low  | Medium  |   |
 |FPS   |   |   |   |   |
 |CPU Load | ~94% |~94%  | ~94% |
+
+##MISCELLENEOUS
+- You should see the red LED lit on Caspa if video streaming is working
+- The image has yellow tint - possible solution may be setting control parameters through media-ctl. 
