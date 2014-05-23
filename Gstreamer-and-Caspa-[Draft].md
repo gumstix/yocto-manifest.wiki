@@ -59,7 +59,7 @@ gst-launch -v udpsrc caps="[REPLACE WITH THE CAPS OUTPUT FROM ABOVE]" ! rtptheor
 
 Then from your Gumstix COM:
 ```
-gst-launch v4l2src device=/dev/video0 ! autoconvert ! jpegenc quality=30 ! multipartmux ! tcpserversink port=5000 
+gst-launch v4l2src device=/dev/video6 ! autoconvert ! jpegenc quality=30 ! multipartmux ! tcpserversink port=5000 
 ```
 
 ```
