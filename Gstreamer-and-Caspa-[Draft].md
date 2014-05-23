@@ -52,14 +52,20 @@ gst-launch -v udpsrc caps="[REPLACE WITH THE CAPS OUTPUT FROM ABOVE]" ! rtptheor
 Replacing the last element `xvimagesink` with `fpsdisplaysink` shows load status overlayed on the screen. However the FPS remains at 0 and the number of dropped frame increases. Probably configuration issue. 
 
 
-Compressed streaming: 
+##JPEG STREAMING
+`smart install` the followings:
+```
+   gst-plugins-base-videorate
+   gst-plugins-good-jpeg
+   gst-plugins-good-multipart
+   gst-plugins-base-tcp
+```
 
-   19  smart install gst-plugins-base-videorate
-   23  smart install gst-plugins-good-jpeg
-   26  smart install gst-plugins-good-multipart
-   31  smart install gst-plugins-base-tcp
+Then from your Gumstix COM:
+```
+gst-launch v4l2src device=/dev/video6 ! videorate ! video/x-raw-yuv,format=(fourcc)YU12,width=640,height=480,framerate=6/1 ! jpegenc quality=30 ! multipartmux ! tcpserversink port=5000
+```
 
-gst-launch v4l2src device=/dev/video0 ! videorate ! video/x-raw-yuv,format=(fourcc)YU12,width=640,height=480,framerate=6/1 ! jpegenc quality=30 ! multipartmux ! tcpserversink port=5000
-gst-launch v4l2src device=/dev/video0 ! videorate ! video/x-raw-yuv,format=UYVY,width=640,height=480,framerate=6/1 ! jpegenc quality=30 ! multipartmux ! tcpserversink port=5000
-gst-launch v4l2src device=/dev/video6 ! videorate ! video/x-raw-yuv,width=640,height=480,framerate=6/1 ! jpegenc quality=30 ! multipartmux ! tcpserversink port=5000
-
+```
+gst-launch tcpclientsrc host=[IP ADDRESS OF YOUR GUMSTIX COM] port=5000 ! multipartdemux ! jpegdec ! xvimagesink
+```
