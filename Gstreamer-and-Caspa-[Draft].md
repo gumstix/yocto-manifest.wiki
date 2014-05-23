@@ -31,3 +31,15 @@ gst-launch -v udpsrc port=5000 caps="application/x-rtp, media=(string)video, clo
 ```
 
 You should see a video window. 
+
+Compressed streaming: 
+
+   19  smart install gst-plugins-base-videorate
+   23  smart install gst-plugins-good-jpeg
+   26  smart install gst-plugins-good-multipart
+   31  smart install gst-plugins-base-tcp
+
+gst-launch v4l2src device=/dev/video0 ! videorate ! video/x-raw-yuv,format=(fourcc)YU12,width=640,height=480,framerate=6/1 ! jpegenc quality=30 ! multipartmux ! tcpserversink port=5000
+gst-launch v4l2src device=/dev/video0 ! videorate ! video/x-raw-yuv,format=UYVY,width=640,height=480,framerate=6/1 ! jpegenc quality=30 ! multipartmux ! tcpserversink port=5000
+gst-launch v4l2src device=/dev/video6 ! videorate ! video/x-raw-yuv,width=640,height=480,framerate=6/1 ! jpegenc quality=30 ! multipartmux ! tcpserversink port=5000
+
