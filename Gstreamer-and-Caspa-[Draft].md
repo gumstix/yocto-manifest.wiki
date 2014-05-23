@@ -48,11 +48,7 @@ LD_PRELOAD=/usr/lib/libv4l/v4l2convert.so gst-launch -v v4l2src device=/dev/vide
 gst-launch -v udpsrc caps="[REPLACE WITH THE CAPS OUTPUT FROM ABOVE]" ! rtptheoradepay ! theoradec ! xvimagesink
 ```
 
-##Display Frame Rate
-Replacing the last element `xvimagesink` with `fpsdisplaysink` shows load status overlayed on the screen. However the FPS remains at 0 and the number of dropped frame increases. Probably configuration issue. 
-
-
-##JPEG STREAMING
+##JPEG 
 `smart install` the followings:
 ```
    gst-plugins-base-videorate
@@ -69,3 +65,16 @@ gst-launch v4l2src device=/dev/video6 ! videorate ! video/x-raw-yuv,format=(four
 ```
 gst-launch tcpclientsrc host=[IP ADDRESS OF YOUR GUMSTIX COM] port=5000 ! multipartdemux ! jpegdec ! xvimagesink
 ```
+##Display Frame Rate
+Replacing the last element `xvimagesink` with `fpsdisplaysink` shows load status overlayed on the screen. However the FPS remains at 0 and the number of dropped frame increases. Probably configuration issue. 
+
+##Statistics
+
+On Overo AirSTORM
+
+|   | RAW  | Theora  | JPEG  |   |
+|---|---|---|---|---|
+|Bandwidth   | ~ 10MB/s  | ~30KB/s  | ~ 130KB/s  |   |
+|Image Quality   | High  | Low  | Medium  |   |
+|FPS   |   |   |   |   |
+|CPU Load | ~94% |~94%  | ~94% |
