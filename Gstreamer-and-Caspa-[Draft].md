@@ -29,8 +29,10 @@ Then on your workstation, where you will watch video stream, run the followings:
 ```
 gst-launch -v udpsrc port=5000 caps="application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)RAW, sampling=(string)YCbCr-4:2:2, depth=(string)8, width=(string)752, height=(string)480, colorimetry=(string)SMPTE240M, payload=(int)96" ! rtpvrawdepay ! xvimagesink
 ```
-
 You should see a video window. 
+
+Replacing the last element `xvimagesink` with `fpsdisplaysink` shows load status overlayed on the screen. However the FPS remains at 0 and the number of dropped frame increases. Probably configuration issue. 
+
 
 Compressed streaming: 
 
