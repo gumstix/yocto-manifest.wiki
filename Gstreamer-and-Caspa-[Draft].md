@@ -47,6 +47,7 @@ LD_PRELOAD=/usr/lib/libv4l/v4l2convert.so gst-launch -v v4l2src device=/dev/vide
 gst-launch -v udpsrc caps="[REPLACE WITH THE CAPS OUTPUT FROM ABOVE]" ! rtptheoradepay ! theoradec ! xvimagesink
 ```
 
+##Display Frame Rate
 Replacing the last element `xvimagesink` with `fpsdisplaysink` shows load status overlayed on the screen. However the FPS remains at 0 and the number of dropped frame increases. Probably configuration issue. 
 
 
