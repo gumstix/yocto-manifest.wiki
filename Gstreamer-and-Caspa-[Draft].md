@@ -81,4 +81,4 @@ On Overo AirSTORM
 
 ##MISCELLENEOUS
 - You should see the red LED lit on Caspa if video streaming is working
-- The image has yellow tint - possible solution may be setting control parameters through media-ctl. 
+- The image has yellow tint - turning on the auto-white balance ought to fix this problem, except OMAP3 ISP does not have in-processor auto-white balance feature. It requires a user-space application to calculate the corrected value and provide the value through a private IOCTL. Other settings (such as gain, exposure and etc) are linked through media-ctl as sub-devices.
