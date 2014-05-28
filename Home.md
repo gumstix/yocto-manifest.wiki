@@ -220,3 +220,14 @@ You can append the above in the [image recipe](https://github.com/gumstix/meta-g
 
 ##Using Duovero Zepher as Wireless Access Point
 Access point mode can be supported using Duovero Zepher's Wi2Wi 0015 chip. Scott at [Jumpnow Technologies](http://www.jumpnowtek.com) has written [a thorough article](http://www.jumpnowtek.com/gumstix/duovero/Duovero-Access-Point.html) on getting it configured.
+
+##Adding Joystick support
+```
+#bitbake -c menuconfig virtual/kernel 
+enable input device joystick "*" 
+#bitbake -f -c compile virtual/kernel 
+#bitbake -f -c deploy virtual/kernel 
+```
+/dev/input/js0 is now detected. 
+
+[original post](http://gumstix.8.x6.nabble.com/Joystick-on-gumstix-with-Yocto-Dora-td4969142.html#a4969178)
