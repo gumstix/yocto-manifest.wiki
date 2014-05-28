@@ -21,7 +21,7 @@ Different COMs and SBCs use different Linux kernels
 Each Gumstix COMs and SBCs has its own Kernel configuration file
 * [Overo](https://github.com/gumstix/meta-gumstix/tree/daisy/recipes-kernel/linux/linux-gumstix-3.5/overo)
 * [Duovero](https://github.com/gumstix/meta-gumstix/tree/daisy/recipes-kernel/linux/linux-gumstix-3.6/duovero)
-* [Pepper](https://github.com/gumstix/meta-gumstix/tree/daisy/recipes-kernel/linux/linux-gumstix-3.2/pepper)
+* [Pepper](https://github.com/gumstix/meta-gumstix/blob/daisy/recipes-kernel/linux/linux-gumstix-3.14/pepper/)
 
 ## Force build/rebuild a package
 Bitbake's clean option (eg. `bitbake -c clean virtual/kernel`) does not completely remove the build data. This is especially true for the boot loader and kernel packages. You can do the following to rebuild these packages:
