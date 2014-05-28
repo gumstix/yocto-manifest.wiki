@@ -15,7 +15,7 @@ There are 3 different images that you can build with the Gumstix BSP Layer.
 Different COMs and SBCs use different Linux kernels
 * [Overo](https://store.gumstix.com/index.php/category/33/) - [omap-3.5] (https://github.com/gumstix/linux/tree/omap-3.5)
 * [Duovero](https://store.gumstix.com/index.php/category/43/) - [omap-3.6](https://github.com/gumstix/linux/tree/omap-3.6)
-* [Pepper](https://store.gumstix.com/index.php/products/344/) - [am335x-3.2](https://github.com/gumstix/linux/tree/am335x-3.2)
+* [Pepper](https://store.gumstix.com/index.php/products/344/) - [pepper-3.14](https://github.com/gumstix/linux/tree/pepper-3.14.4)
 
 ## Kernel Configuration Files
 Each Gumstix COMs and SBCs has its own Kernel configuration file
