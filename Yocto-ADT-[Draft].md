@@ -1,6 +1,6 @@
 For full length instruction, take a look at the Yocto Development Manual [1].
 
-## Setting up Eclipse Development Environment for Yocto Development
+## Setting up Eclipse IDE for Yocto Development
 
 Install Gumstix Yocto Project Toolchains [download]
 Install Eclipse Kepler - the latest supported version
