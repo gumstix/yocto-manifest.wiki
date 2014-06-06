@@ -27,5 +27,14 @@ Add `http://downloads.yoctoproject.org/releases/eclipse-plugin/1.6/kepler` and i
 - Yocto Project Documentation plug-in
 ```
 
+##Get Target Communication Framework Agent (TCF-Agent) on your Gumstix COM
+TCF-Agent is a background process that runs as a systemd service and it allows Eclipse to establish a remote debug session. For debug a remote application to work, you will also need network connectivity. Note the IP address. 
+
+## Start with Yocto Project Hello World Sample Program
+Create a new project based on the Hello World from Yocto Project ADT CMake Project in  File -> New -> C Project
+Configure a new connection to the target (COM) in C/C++ Remote Application from Run -> Debug Configurations. Make sure you use TCF as the protocol.
+
+Resources
+[Yocto Project ADT Introduction Video](http://vimeo.com/30557368)
 
 [1] http://www.yoctoproject.org/docs/1.6/dev-manual/dev-manual.html#adt-eclipse
