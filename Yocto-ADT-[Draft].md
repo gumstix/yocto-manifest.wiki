@@ -1,5 +1,55 @@
 For full length instruction, take a look at the Yocto Development Manual [1].
 
+## Installing Yocto SDK
+Generate the SDK 
+```
+$ bitbake gumstix-console-image -c populate_sdk
+```
+
+Install the SDK
+```
+$ ./build/tmp/deploy/sdk/poky-eglibc-x86_64-gumstix-console-imge-armv7a-vfp-neon-toolchain-1.6.1.sh
+Enter target directory for SDK (default: /opt/poky/1.6.1):
+```
+
+Switch to super user `sudo -i` because otherwise you can't do any file operation to modify the SDK.
+
+Source the environment
+```
+$ source environment-setup-armv7a-vfp-neon-poky-linux-gnueabi
+```
+
+Create package repository configuration file
+```
+#repo.conf
+
+src/gz armv7 file:////media/Build/master/build/tmp/deploy/ipk/armv7avfp-neon
+src/gz armv7 file:////media/Build/master/build/tmp/deploy/ipk/duovero
+src/gz armv7 file:////media/Build/master/build/tmp/deploy/ipk/all
+src/gz armv7 file:////media/Build/master/build/tmp/deploy/ipk/x86_64-nativesdk
+
+arch all              100
+arch armv7a-vfp-neon  110
+arch duovero          120
+arch x86_64-nativesdk 130
+```
+
+To install packages, you need to provide the full name
+```
+$ opkg-cl -f repo.conf -o /opt/poky/1.6.1/sysroots/armv7a-vfp-neon-poky-linux-gnueabi/ install libglade
+Unknown package 'libglade'
+Collected package 'libglade'.
+Collected errors:
+ * opkg_install_cmd: Cannot install package libglade.
+$ opkg-cl -f repo.conf -o /opt/poky/1.6.1/sysroots/armv7a-vfp-neon-poky-linux-gnueabi/ list | grep libglade
+libglade-2.0-0 - 2.6.4-r5 - Runtime support for the GTK+ interface builder Runtime support 
+libglade-2.0-data - 2.6.4-r5 - Runtime support for the GTK+ interface builder Runtime support
+libglade-2.0-dbg - 2.6.4-r5 - Runtime support for the GTK+ interface builder - Debugging files Runtime
+libglade-2.0-dev - 2.6.4-r5 - Runtime support for the GTK+ interface builder - Development files
+
+$ opkg-cl -f repo.conf -o /opt/poky/1.6.1/sysroots/armv7a-vfp-neon-poky-linux-gnueabi/ install libglade-2.0-0
+Installing libglade-2.0-0 (2.6.4-r5) to root...
+```
 ## Setting up Eclipse IDE for Yocto Development
 
 Install Gumstix Yocto Project Toolchains [download]
