@@ -34,6 +34,11 @@ arch duovero          120
 arch x86_64-nativesdk 130
 ```
 
+Update the repository - note opkg-cl tool is included in the SDK
+```
+$ opkg-cl -f repo.conf -o /opt/poky/1.6.1/sysroots/armv7a-vfp-neon-poky-linux-gnueabi/ update
+```
+
 To install packages, you need to provide the full name
 ```
 $ opkg-cl -f repo.conf -o /opt/poky/1.6.1/sysroots/armv7a-vfp-neon-poky-linux-gnueabi/ install libglade
