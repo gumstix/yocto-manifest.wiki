@@ -1,6 +1,6 @@
 For full length instruction, take a look at the Yocto Development Manual [1].
 
-## Installing Yocto SDK
+## Installing Yocto SDK with sysroot
 Generate the SDK 
 ```
 $ bitbake gumstix-console-image -c populate_sdk
@@ -23,10 +23,10 @@ Create package repository configuration file
 ```
 #repo.conf
 
-src/gz armv7 file:////media/Build/master/build/tmp/deploy/ipk/armv7avfp-neon
-src/gz armv7 file:////media/Build/master/build/tmp/deploy/ipk/duovero
-src/gz armv7 file:////media/Build/master/build/tmp/deploy/ipk/all
-src/gz armv7 file:////media/Build/master/build/tmp/deploy/ipk/x86_64-nativesdk
+src/gz armv7   file:////media/Build/master/build/tmp/deploy/ipk/armv7avfp-neon
+src/gz duovero file:////media/Build/master/build/tmp/deploy/ipk/duovero
+src/gz all     file:////media/Build/master/build/tmp/deploy/ipk/all
+src/gz x86_64  file:////media/Build/master/build/tmp/deploy/ipk/x86_64-nativesdk
 
 arch all              100
 arch armv7a-vfp-neon  110
