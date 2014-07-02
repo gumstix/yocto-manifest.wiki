@@ -92,6 +92,32 @@ int main()
 }
 
 ```
+
+## Set Compiler Settings
+From Project Properties, go to Settings under C/C++ Build.
+
+Cross Settings
+Prefix: arm-poky-linux-gnueabi-
+Path: /opt/poky/1.6.1/sysroots/x86_64-pokysdk-linux/usr/bin/arm-poky-linux-gnueabi
+
+Includes under Cross G++ Compiler
+```
+Include paths (-I)
+/opt/poky/1.6.1/sysroots/armv7a-vfp-neon-poky-linux-gnueabi/usr/include/opencv
+/opt/poky/1.6.1/sysroots/armv7a-vfp-neon-poky-linux-gnueabi/usr/include/opencv2
+```
+Libraries under Cross G++ Linker
+```
+Libraries (-l)
+opencv_core
+opencv_imgproc
+opencv_highgui
+```
+Libraries search path (-L) under Cross G++ Linker
+```
+/opt/poky/1.6.1/sysroots/armv7a-vfp-neon-poky-linux-gnueabi/usr/lib/opencv
+/opt/poky/1.6.1/sysroots/armv7a-vfp-neon-poky-linux-gnueabi/usr/lib/opencv2
+```
 ##Setup C/C++ Remote Application
 The ability to remotely deploy and debug applications is just as useful as using powerful workstations to cross-compile code. 
 
