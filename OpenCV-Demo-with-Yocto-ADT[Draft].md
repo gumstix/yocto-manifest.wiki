@@ -155,7 +155,7 @@ Installing libglade-2.0-0 (2.6.4-r5) to root...
 
 Get Target Communication Framework Agent (TCF-Agent) on your Gumstix COM
 TCF-Agent is a background process that runs as a systemd service and it allows Eclipse to establish a remote debug session. For debug a remote application to work, you will also need network connectivity. Note the IP address. 
-
+```
 ##Resources
 [Yocto Project ADT Introduction Video](http://vimeo.com/30557368)
 
