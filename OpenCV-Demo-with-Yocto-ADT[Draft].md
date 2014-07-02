@@ -1,0 +1,162 @@
+For full length instruction, take a look at the Yocto Development Manual [1].
+
+## Installing Yocto SDK with sysroot
+You can either download the SDK from Gumstix website or generate (`bitbake`) the SDK. You can choose between the two options based on these differences: 
+
+- Either you download or build the SDK by yourself, you will get the same set of tool-chains. This includes cross compiler, debugger, package manager, and etc...
+- If you download the SDK, the only way to install extra packages (such as OpenCV development libraries) into the sysroot will be through the package manager. Currently this method does not work well. If you build your own SDK, you can simply add the libraries and packages you need into the image such as `gumstix-console-image.bb` and they will be available in your SDK. 
+
+###To download the SDK:
+You can grab the latest SDK from [here](www.gumstix.com). Choose the SDK based on the image you are targeting. For example, if you are developing on the Gumstix XFCE desktop image, make sure to download the SDK that corresponds to it.  
+
+###To generate the SDK by yourself:
+
+```
+$ bitbake gumstix-console-image -c populate_sdk
+```
+
+Of course, if you are developing desktop applications, build with `gumstix-xfce-image` instead of `gumstix-console-image`.
+
+You will find the SDK installer in `build/tmp/sdk/`.
+
+###Install the SDK
+```
+$ .poky-eglibc-x86_64-gumstix-console-imge-armv7a-vfp-neon-toolchain-1.6.1.sh
+Enter target directory for SDK (default: /opt/poky/1.6.1):
+```
+
+### Setting up Eclipse IDE for Yocto Development
+
+Install Gumstix Yocto Project Toolchains [download]
+Install Eclipse Kepler - the latest supported version
+Install these plugins:
+```
+Linux Tools 
+- Linux Tracing Toolkit
+Mobile and Device Development
+- C/C++ Remote Launch 
+- Remote System Explorer End-user Runtime
+- Remote System Explorer User Actions
+- Target Management Terminal
+- TCF Remote System Explorer add-in
+- TCF Target Explorer
+Programming Languages
+- C/C++ Autotools Support
+- C/C++ Development Tools
+```
+Install Eclipse Yocto Plug-in
+Add `http://downloads.yoctoproject.org/releases/eclipse-plugin/1.6/kepler` and install the followings:
+```
+- Yocto Project ADT Plug-in 
+- Yocto Project Bitbake Commander Plug-in
+- Yocto Project Documentation plug-in
+```
+
+##Create a C++ project
+Yocto SDK support CMake and Autotools based projects only. If your project is based on either of the two, it will save a bit of manual configuration. For example, the Yocto SDK pre-configures the remote launch mode to the Legacy Remote Create Process Launcher. However we will create a simple C/C++ project. 
+
+1. File -> New -> C++ Project
+2. Choose Empty Project under Executable. Give it a project name. Make sure to choose Cross GCC as the toolchains. 
+3. Click Next until you are prompted to configure the Cross GCC path and prefix
+Cross compiler prefix: arm-poky-linux-gnueabi-
+Cross compiler path: /opt/poky/1.6.1/sysroots/x86_64-pokysdk-linux/usr/bin/arm-poky-linux-gnueabi
+
+4. Create a main.cpp 
+This example OpenCV application will rotate the image of Lena Soderberg 10 degrees. 
+```
+#include <opencv2/highgui/highgui.hpp>
+#include <opencv2/imgproc/imgproc.hpp>
+#include <iostream>
+
+using namespace cv;
+using namespace std;
+
+Mat rotate(Mat src, double angle)
+{
+    Mat dst;
+    Point2f pt(src.cols/2., src.rows/2.);
+    Mat r = getRotationMatrix2D(pt, angle, 1.0);
+    warpAffine(src, dst, r, Size(src.cols, src.rows));
+    return dst;
+}
+
+int main()
+{
+    Mat src = imread("/home/root/lena.jpg");
+
+    Mat dst;
+    dst = rotate(src, 10);
+
+    imwrite("/home/root/lena_rotated.jpg", dst);
+    return 0;
+}
+
+```
+##Setup C/C++ Remote Application
+The ability to remotely deploy and debug applications is just as useful as using powerful workstations to cross-compile code. 
+
+1. Go to Run -> Debug Configurations. 
+2. Double click on `C/C++ Remote Application` to create a new configuration
+3. Under Main, create a new connection with your Gumstix COM's IP address. And fill out Project, C/C++ Application and Remote Absolute File Path for C/C++ Application.
+4. Under Debugger, click on Select Other and choose `Legacy Remote Create Process Launcher`. Also provide the full path to the cross GDB. For example:
+```
+/opt/poky/1.6.1/sysroots/x86_64-pokysdk-linux/usr/bin/arm-poky-linux-gnueabi/arm-poky-linux-gnueabi-gdb
+```
+## Start with Yocto Project Hello World Sample Program
+Create a new project based on the Hello World from Yocto Project ADT CMake Project in  File -> New -> C Project
+Configure a new connection to the target (COM) in C/C++ Remote Application from Run -> Debug Configurations. Make sure you use TCF as the protocol.
+
+##WIP - 
+
+Installing extra packages into sysroot
+-Under development- Install packages using OPKG from an IPK package repository:
+Switch to super user `sudo -i` because otherwise you can't do any file operation to modify the SDK.
+
+Source the environment
+```
+$ source environment-setup-armv7a-vfp-neon-poky-linux-gnueabi
+```
+
+Create package repository configuration file
+```
+#repo.conf
+
+src/gz armv7   file:////media/Build/master/build/tmp/deploy/ipk/armv7avfp-neon
+src/gz duovero file:////media/Build/master/build/tmp/deploy/ipk/duovero
+src/gz all     file:////media/Build/master/build/tmp/deploy/ipk/all
+src/gz x86_64  file:////media/Build/master/build/tmp/deploy/ipk/x86_64-nativesdk
+
+arch all              100
+arch armv7a-vfp-neon  110
+arch duovero          120
+arch x86_64-nativesdk 130
+```
+
+Update the repository - note opkg-cl tool is included in the SDK
+```
+$ opkg-cl -f repo.conf -o /opt/poky/1.6.1/sysroots/armv7a-vfp-neon-poky-linux-gnueabi/ update
+```
+
+To install packages, you need to provide the full name
+```
+$ opkg-cl -f repo.conf -o /opt/poky/1.6.1/sysroots/armv7a-vfp-neon-poky-linux-gnueabi/ install libglade
+Unknown package 'libglade'
+Collected package 'libglade'.
+Collected errors:
+ * opkg_install_cmd: Cannot install package libglade.
+$ opkg-cl -f repo.conf -o /opt/poky/1.6.1/sysroots/armv7a-vfp-neon-poky-linux-gnueabi/ list | grep libglade
+libglade-2.0-0 - 2.6.4-r5 - Runtime support for the GTK+ interface builder Runtime support 
+libglade-2.0-data - 2.6.4-r5 - Runtime support for the GTK+ interface builder Runtime support
+libglade-2.0-dbg - 2.6.4-r5 - Runtime support for the GTK+ interface builder - Debugging files Runtime
+libglade-2.0-dev - 2.6.4-r5 - Runtime support for the GTK+ interface builder - Development files
+
+$ opkg-cl -f repo.conf -o /opt/poky/1.6.1/sysroots/armv7a-vfp-neon-poky-linux-gnueabi/ install libglade-2.0-0
+Installing libglade-2.0-0 (2.6.4-r5) to root...
+
+Get Target Communication Framework Agent (TCF-Agent) on your Gumstix COM
+TCF-Agent is a background process that runs as a systemd service and it allows Eclipse to establish a remote debug session. For debug a remote application to work, you will also need network connectivity. Note the IP address. 
+
+##Resources
+[Yocto Project ADT Introduction Video](http://vimeo.com/30557368)
+
+[1] http://www.yoctoproject.org/docs/1.6/dev-manual/dev-manual.html#adt-eclipse
