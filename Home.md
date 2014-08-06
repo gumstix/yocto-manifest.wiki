@@ -231,7 +231,7 @@ enable input device joystick "*"
 /dev/input/js0 is now detected. 
 
 ##Change Touchscreen Orientation on Pepper
-Add the line `Option "Rotate" "CCW"` in ` /etc/X11/xorg.conf`
+To change the orientation of the screen, add the line `Option "Rotate" "CCW"` in ` /etc/X11/xorg.conf`
 ```
          Section "Device"
                    Identifier "Builtin Default fbdev Device 0"
@@ -240,7 +240,7 @@ Add the line `Option "Rotate" "CCW"` in ` /etc/X11/xorg.conf`
          EndSection
 ```
 
-Also add `Option "SwapAxes" "true"` and `Option "InvertX" "true"` in `/usr/share/X11/xorg.conf.d/10-evdev.conf`
+Also you will probably want to correct the touch sensor orientation. Add `Option "SwapAxes" "true"` and `Option "InvertX" "true"` in `/usr/share/X11/xorg.conf.d/10-evdev.conf`
 ```
          Section "InputClass"
                    Identifier "evdev touchscreen catchall"
