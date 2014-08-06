@@ -230,4 +230,26 @@ enable input device joystick "*"
 ```
 /dev/input/js0 is now detected. 
 
+##Change Touchscreen Orientation on Pepper
+Add the line `Option "Rotate" "CCW"` in ` /etc/X11/xorg.conf`
+```
+         Section "Device"
+                   Identifier "Builtin Default fbdev Device 0"
+                   Driver  "fbdev"
+                   Option "Rotate" "CCW"
+         EndSection
+```
+
+Also add `Option "SwapAxes" "true"` and `Option "InvertX" "true"` in `/usr/share/X11/xorg.conf.d/10-evdev.conf`
+```
+         Section "InputClass"
+                   Identifier "evdev touchscreen catchall"
+                   MatchIsTouchscreen "on"
+                   MatchDevicePath "/dev/input/event*"
+                   Driver "evdev"
+                   Option "SwapAxes" "true"
+                   Option "InvertX" "true"
+         EndSection
+```
+
 [original post](http://gumstix.8.x6.nabble.com/Joystick-on-gumstix-with-Yocto-Dora-td4969142.html#a4969178)
