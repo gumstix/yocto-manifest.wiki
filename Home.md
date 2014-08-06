@@ -251,5 +251,6 @@ Also you will probably want to correct the touch sensor orientation. Add `Option
                    Option "InvertX" "true"
          EndSection
 ```
+[ref] http://elinux.org/CircuitCo:BeagleBone_LCD7
 
 [original post](http://gumstix.8.x6.nabble.com/Joystick-on-gumstix-with-Yocto-Dora-td4969142.html#a4969178)
