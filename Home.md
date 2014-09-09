@@ -105,7 +105,7 @@ $ systemctl enable wpa_supplicant@mlan0
 #reboot
 ```
 # Configure with static IP for Duovero
-_Please disable wpa_supplicant@mlan0 and udhcpc@mlan0 are disabled and stopped_
+_Please make sure wpa_supplicant@mlan0 and udhcpc@mlan0 are disabled and stopped_
 Create a new Systemd service file in `/lib/systemd/system/ifup@.service`.
 ```
 [Unit]
