@@ -105,7 +105,7 @@ $ systemctl enable wpa_supplicant@mlan0
 #reboot
 ```
 # Configure with static IP for Duovero
-_Please make sure wpa_supplicant@mlan0 and udhcpc@mlan0 are disabled and stopped_
+_Please make sure udhcpc@mlan0 is disabled and stopped_
 Create a new Systemd service file in `/lib/systemd/system/ifup@.service`.
 ```
 [Unit]
@@ -131,7 +131,7 @@ netmask 255.255.255.0
 broadcast 0.0.0.0
 ```
 
-Also edit the `/etc/wpa_supplicant.conf` to reflect your network:
+Also edit the `/etc/wpa_supplicant/wpa_supplicant-mlan0.conf` to reflect your network:
 ```
 ctrl_interface=/var/run/wpa_supplicant
 ctrl_interface_group=0
