@@ -131,6 +131,21 @@ netmask 255.255.255.0
 broadcast 0.0.0.0
 ```
 
+Also edit the `/etc/wpa_supplicant.conf` to reflect your network:
+```
+ctrl_interface=/var/run/wpa_supplicant
+ctrl_interface_group=0
+eapol_version=1
+ap_scan=1
+fast_reauth=1
+
+network={
+      ssid="Gumstix Testing"
+      key_mgmt=NONE
+}
+
+```
+
 Now you can enable the service:
 ```
 $ systemctl enable ifup@mlan0
