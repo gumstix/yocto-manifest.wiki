@@ -98,11 +98,42 @@ $ systemctl enable udhcpc@eth0
 $ systemctl enable udhcpc@wlan0
 $ systemctl enable wpa_supplicant@wlan0
 
-# maln0 for Duovero and Pepper
+# mlan0 for Duovero and Pepper
 $ systemctl enable udhcpc@mlan0
-$ systemctl enable wpa_supplicant@mlan@
+$ systemctl enable wpa_supplicant@mlan0
 
 #reboot
+```
+# Configure with static IP for Duovero
+_Please disable wpa_supplicant@mlan0 and udhcpc@mlan0 are disabled and stopped_
+Create a new Systemd service file in `/lib/systemd/system/ifup@.service`.
+```
+[Unit]
+Description=ifup for %i
+Requires=sys-subsystem-net-devices-%i.device
+After=sys-subsystem-net-devices-%i.device
+
+[Service]
+ExecStart=/sbin/ifup %i
+ExecStop=/sbin/ifdown %i
+RemainAfterExit=true
+
+[Install]
+Alias=multi-user.target.wants/ifup@%i.service
+``` 
+
+Then edit `/etc/network/interfaces`. For example:
+```
+allow-hotplug mlan0
+iface mlan0 inet static
+address 192.168.1.112
+netmask 255.255.255.0
+broadcast 0.0.0.0
+```
+
+Now you can enable the service:
+```
+$ systemctl enable ifup@mlan0
 ```
 
 # Enabling Bluetooth for Overo
