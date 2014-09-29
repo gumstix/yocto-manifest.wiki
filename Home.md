@@ -353,6 +353,6 @@ index bfcbde7..f254dd8 100644
   
  IMAGE_INSTALL += " \
 ```
-
+Now build the gumstix-console-image, flash the sd and enjoy python pip
 
 [original post](http://gumstix.8.x6.nabble.com/Joystick-on-gumstix-with-Yocto-Dora-td4969142.html#a4969178)
