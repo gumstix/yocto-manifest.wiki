@@ -319,7 +319,40 @@ If the board and your PC are in the same LAN, You should be able to access the f
 ```
 http://your.board.ip.address/8000
 ```
+## How to enable python pip tool on overo board
+The python-pip is provide through the recipe: 
+```
+pokey/meta-openembedded/meta-python/recipes-devtools/python/python-pip_1.3.1.bb
+```
+We can add the recipe to the image we want to build, for example if we want to build a gumstix-console-image.
+We can edit 
+```
+./meta-gumstix-extras/recipes-images/gumstix/gumstix-console-image.bb
+```
 
+Add python-pip to gumstix-console-image.bb
+```
+shawn@beech:~/yocto/poky/meta-gumstix-extras/recipes-images/gumstix$ git diff
+diff --git a/recipes-images/gumstix/gumstix-console-image.bb b/recipes-images/gumstix/gumstix-
+index bfcbde7..f254dd8 100644
+--- a/recipes-images/gumstix/gumstix-console-image.bb
++++ b/recipes-images/gumstix/gumstix-console-image.bb
+@@ -32,6 +32,7 @@ NETWORK_TOOLS_INSTALL = " \
+   iputils \
+   iw \
+   ntp \
+ "
+ 
+ MEDIA_TOOLS_INSTALL = " \
+@@ -61,6 +62,7 @@ UTILITIES_INSTALL = " \
+   vim \
+   wget \
+   zip \
++  python-pip \    // I added python-pip here
+ "
+  
+ IMAGE_INSTALL += " \
+```
 
 
 [original post](http://gumstix.8.x6.nabble.com/Joystick-on-gumstix-with-Yocto-Dora-td4969142.html#a4969178)
