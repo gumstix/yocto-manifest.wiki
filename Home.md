@@ -299,4 +299,27 @@ Also you will probably want to correct the touch sensor orientation. Add `Option
 ```
 [ref] http://elinux.org/CircuitCo:BeagleBone_LCD7
 
+## How to set up python oneline http server on overo board
+1. Boot the board and connet it to the Internet, enable the ethernet by:
+```
+ifup etho
+
+```
+2.  Download runpy.py to the python libiary folder
+```
+cd /usr/lib/python2.7/
+wget http://svn.python.org/projects/python/trunk/Lib/runpy.py
+
+```
+3. Goes to the folder of the web server root and type:
+```
+python -m SimpleHTTPServer
+```
+If the board and your PC are in the same LAN, You should be able to access the folder content by:
+```
+http://your.board.ip.address/8000
+```
+
+
+
 [original post](http://gumstix.8.x6.nabble.com/Joystick-on-gumstix-with-Yocto-Dora-td4969142.html#a4969178)
