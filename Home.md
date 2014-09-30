@@ -379,7 +379,7 @@ iperf -c 192.168.1.100
 ```
 [More instructions on iperf] (http://openmaniak.com/iperf.php)
 
-We can use jperf on PC side to virtualise the testing result
+We can use jperf on PC side to visualize the testing result
 [Instructions on jperf] (https://code.google.com/p/xjperf/)
 
 
