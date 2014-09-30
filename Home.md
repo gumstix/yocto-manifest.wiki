@@ -302,7 +302,7 @@ Also you will probably want to correct the touch sensor orientation. Add `Option
 ## How to set up python oneline http server on overo board
 1. Boot the board and connet it to the Internet, enable the ethernet by:
 ```
-ifup etho
+ifup eth0
 
 ```
 2.  Download runpy.py to the python libiary folder
