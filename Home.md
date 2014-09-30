@@ -320,7 +320,7 @@ If the board and your PC are in the same LAN, You should be able to access the f
 http://your.board.ip.address/8000
 ```
 ## How to enable python pip tool on overo board
-The python-pip is provide through the recipe: 
+The python-pip is provided through the recipe: 
 ```
 pokey/meta-openembedded/meta-python/recipes-devtools/python/python-pip_1.3.1.bb
 ```
@@ -354,5 +354,34 @@ index bfcbde7..f254dd8 100644
  IMAGE_INSTALL += " \
 ```
 Now build the gumstix-console-image, flash the sd and enjoy python pip
+
+## How to use iperf to test ethernet throughput for duovero
+1. Add iperf to /recipes-images/gumstix/gumstix-console-image.bb
+```
+@@ -61,6 +62,7 @@ UTILITIES_INSTALL = " \
+   vim \
+   wget \
+   zip \
++  iperf \    // make iperf to build into the image
+ 
+```
+Build and flash the image.
+
+2. There is one PC(192.168.0.100) and one duovero board (192.168.0.111) connected to the same LAN
+Let's set PC as server 
+```
+iperf -s -P 1 -i 1 -p 5001 -C -f k
+```
+
+On duovero board (192.168.0.111)
+```
+iperf -c 192.168.1.100
+```
+[More instructions on iperf] (http://openmaniak.com/iperf.php)
+
+We can use jperf on PC side to virtualise the testing result
+[Instructions on jperf] (https://code.google.com/p/xjperf/)
+
+
 
 [original post](http://gumstix.8.x6.nabble.com/Joystick-on-gumstix-with-Yocto-Dora-td4969142.html#a4969178)
