@@ -382,6 +382,31 @@ iperf -c 192.168.1.100
 We can use jperf on PC side to visualize the testing result
 [Instructions on jperf] (https://code.google.com/p/xjperf/)
 
+## How to connect to a wifi network in duovero
+Edit the file in /etc/wpa_supplicant.conf
 
+```
+ctrl_interface=/var/run/wpa_supplicant
+ctrl_interface_group=0
+eapol_version=1
+ap_scan=1
+fast_reauth=1
 
+network={
+       ssid="your network name"   # You network name
+       proto=WPA2                 # try WPA RSN if you WPA2 fails
+       key_mgmt=WPA-PSK 
+       pairwise=CCMP TKIP
+       group=CCMP TKIP
+       scan_ssid=1
+       psk="your pass word"    #you passwd here
+       priority=10
+}
+```
+
+Then use command to enable the wlan interface
+
+```
+ifup mlan0
+```
 [original post](http://gumstix.8.x6.nabble.com/Joystick-on-gumstix-with-Yocto-Dora-td4969142.html#a4969178)
