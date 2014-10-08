@@ -409,4 +409,12 @@ Then use command to enable the wlan interface
 ```
 ifup mlan0
 ```
+
+## How to compile device tree blob(dtb) for duovero in the 3.17 kernel
+if the crosscompiler is installed in the kernel source dir type
+```
+make  ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- omap4-duovero-parlor.dtb
+```
+[Reference](http://stackoverflow.com/questions/24660783/unable-to-compile-linux-dtb)
+
 [original post](http://gumstix.8.x6.nabble.com/Joystick-on-gumstix-with-Yocto-Dora-td4969142.html#a4969178)
