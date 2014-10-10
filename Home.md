@@ -415,6 +415,11 @@ if the crosscompiler is installed in the kernel source dir type
 ```
 make  ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- omap4-duovero-parlor.dtb
 ```
+
+copy the omap4-duovero-parlor.dtb and zImage to /media/yourname/rootfs/boot folder (not the /boot partition)
+
+reset the borad and go.
+
 [Reference](http://stackoverflow.com/questions/24660783/unable-to-compile-linux-dtb)
 
 [original post](http://gumstix.8.x6.nabble.com/Joystick-on-gumstix-with-Yocto-Dora-td4969142.html#a4969178)
