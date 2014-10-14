@@ -408,6 +408,11 @@ Then use command to enable the wlan interface
 
 ```
 ifup mlan0
+
+OR you can use
+
+ifconfig mlan0 up
+wpa_supplicant  -i mlan0  -c /etc/wpa_supplicant.conf&
 ```
 
 ## How to compile device tree blob(dtb) for duovero in the 3.17 kernel
