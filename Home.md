@@ -446,10 +446,10 @@ git checkout v3.17-rc6
 ```
 Config the kernel and build 
 ```
+ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- omap2plus_defconfig
  make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- EXTRAVERSION=-custom uImage LOADADDR=82000000
 ```
 The kernel should boot all the way to the consol.
-
 
 
 [original post](http://gumstix.8.x6.nabble.com/Joystick-on-gumstix-with-Yocto-Dora-td4969142.html#a4969178)
