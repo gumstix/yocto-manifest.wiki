@@ -422,4 +422,34 @@ reset the borad and go.
 
 [Reference](http://stackoverflow.com/questions/24660783/unable-to-compile-linux-dtb)
 
+
+## How to boot 3.17.rc7 kernel on Duovero.
+1. Download and crosscompile latest uboot
+Down load the u-boot source from latest git repo
+```
+git clone git://git.denx.de/u-boot.git
+```
+
+make sure you have installed ARM cross compilers and compile the u-boot for duovero:
+```
+make CROSS_COMPILE=arm-none-linux-gnueabi-
+```
+replace the u-boot image of the boot partision.
+
+2. Download and compile kernel
+The 3.17.RC7 kernel supports DT(Device tree), we can compile the omap4-duovero-parlor.dtb and put is in the rootfs/boot/  folder. Build the kernel zImage and put it in the rootfs/boot folder as well.
+ To download the kernel 
+```
+git init
+git remote add linus https://github.com/user/repo.git git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux-2.6.git
+git checkout v3.17-rc6
+```
+Config the kernel and build 
+```
+ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- EXTRAVERSION=-custom uImage LOADADDR=82000000
+```
+The kernel should boot all the way to the consol.
+
+
+
 [original post](http://gumstix.8.x6.nabble.com/Joystick-on-gumstix-with-Yocto-Dora-td4969142.html#a4969178)
