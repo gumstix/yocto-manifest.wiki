@@ -456,5 +456,78 @@ Config the kernel and build
 ```
 The kernel should boot all the way to the consol.
 
+## How to connect bluetooth speakphone to Duovero
+Duovero has a Marvell bluetooth 3.0 chip which is available on  DuoVero™ Zephyr COM. The steps described below maybe usable for USB bluetooth device as well, but it is not tested at the moment.
+The kernel enviroment is Linux duovero 3.6.11
+The following messages from dmesg show the bluetooth driver is properily initialised:
+[   25.884857] Bluetooth: Core ver 2.16
+[   25.890655] Bluetooth: HCI device and connection manager initialized
+[   25.895996] Bluetooth: HCI socket layer initialized
+[   25.899719] Bluetooth: L2CAP socket layer initialized
+[   25.903686] Bluetooth: SCO socket layer initialized
+[   26.083221] Bluetooth: vendor=0x2df, device=0x911a, class=255, fn=2
+[   27.388702] Bluetooth: vendor=0x2df, device=0x911b, class=255, fn=3
+[   27.892120] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[   27.897399] Bluetooth: BNEP filters: protocol multicast
+
+There are three bluetooth utilities be used hciconfig, hcitool and l2ping
+hciconfig is used for local bluetooth device management, some useful hciconfig commands 
+```
+hciconfig -a    #list all active bluetooth device
+hciconfig hci0 piscan # Set Duovero as a discoverable device
+hciconfig hci0 class 010704 # Set Duovero as a car audio device the bluetooth class
+```
+
+hcitool is used for remote bluetooth discovery and connection management, some usefull hcitool commands
+```
+hcitool scan # scan and list current bluetooth device that is visiable
+
+```
+
+l2ping can be used to test if a device is rechable. the resule address of hcitool scan should respond to l2ping request
+```
+l2ping XX:XX:XX:XX:XX
+```
+
+1. Download bluez-4.99.tar.gz source and extract it
+
+```
+wget  http://pkgs.fedoraproject.org/repo/pkgs/bluez/bluez-4.99.tar.gz/570aa10692ed890aa0a4297b37824912/bluez-4.99.tar.gz
+tar xvzf bluez-4.99.tar.gz 
+```
+There are two useful scripts we can use 
+ 1). bluez-4.99/test/simple-agent #This is used to pair an authentic a pin for bluetooth device.
+ 2). bluez-4.99/test/test-audio #This is used to do extabilish a audio test channel on bluetooth.
+
+
+run the following t0o make a connection to bluetooth speakerphone. I used a INSIGNIA bluetooth speakerphone, Mode No:NS-SPBT02-G-C
+```
+bluez-4.99/test/simple-agent hci0 XX:XX:XX:XX:XX:XX #The speakerphone bluetooth address discovered by hcitool scan , First turn on the speakphone the LED on speakphone will start to flash blue and red intervalley. It mean the device is in pair mode. execute the command and the agent should be created. You only need to do this once. If there is a notification show the agent is already created. you can skip this step
+
+ bluez-4.99/test/test-audio connect XX:XX:XX:XX:XX:XX # This will connect Duovero to the speakerphone. The flashing LED will become constant blue once the connection is estabilished.
+
+```
+
+Write a configure file at ~/.asoundrc, One example of .asoundrc file
+```
+pcm.bluetooth {
+        type bluetooth
+        device "74:FD:A0:05:53:F2"
+        profile "auto"
+}
+
+```
+
+We can use aplay to play audio on bluetooth device
+```
+aplay -D bluetooth some.wav
+```
+
+Or if you want to play on the earphone you pluged in on duovero
+```
+aplay -D some.wav
+```
+
+
 
 [original post](http://gumstix.8.x6.nabble.com/Joystick-on-gumstix-with-Yocto-Dora-td4969142.html#a4969178)
