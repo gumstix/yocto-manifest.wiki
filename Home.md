@@ -460,6 +460,7 @@ The kernel should boot all the way to the consol.
 Duovero has a Marvell bluetooth 3.0 chip which is available on  DuoVero™ Zephyr COM. The steps described below maybe usable for USB bluetooth device as well, but it is not tested at the moment.
 The kernel enviroment is Linux duovero 3.6.11
 The following messages from dmesg show the bluetooth driver is properily initialised:
+```
 [   25.884857] Bluetooth: Core ver 2.16
 [   25.890655] Bluetooth: HCI device and connection manager initialized
 [   25.895996] Bluetooth: HCI socket layer initialized
@@ -469,7 +470,7 @@ The following messages from dmesg show the bluetooth driver is properily initial
 [   27.388702] Bluetooth: vendor=0x2df, device=0x911b, class=255, fn=3
 [   27.892120] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
 [   27.897399] Bluetooth: BNEP filters: protocol multicast
-
+```
 There are three bluetooth utilities be used hciconfig, hcitool and l2ping
 hciconfig is used for local bluetooth device management, some useful hciconfig commands 
 ```
