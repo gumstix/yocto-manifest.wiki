@@ -526,7 +526,7 @@ We can use aplay to play audio on bluetooth device:
 aplay -D bluetooth some.wav
 ```
 
-Or if you want to play on the earphone you pluged in on duovero
+if you want to play on the earphone on duovero
 ```
 aplay -D some.wav
 ```
