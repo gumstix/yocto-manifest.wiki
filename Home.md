@@ -473,15 +473,14 @@ The following messages from dmesg show the bluetooth driver is properily initial
 ```
 There are three bluetooth utilities be used: hciconfig, hcitool and l2ping
 
-
-hciconfig is used for local bluetooth device management, some useful hciconfig commands 
+hciconfig is used for local bluetooth device management, some useful hciconfig commands:
 ```
 hciconfig -a    #list all active bluetooth device
 hciconfig hci0 piscan # Set Duovero as a discoverable device
 hciconfig hci0 class 010704 # Set Duovero as a car audio device the bluetooth class
 ```
 
-hcitool is used for remote bluetooth discovery and connection management, some usefull hcitool commands
+hcitool is used for remote bluetooth discovery and connection management, some usefull hcitool commands:
 ```
 hcitool scan # scan and list current bluetooth device that is visiable
 
