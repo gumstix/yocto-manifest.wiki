@@ -499,13 +499,13 @@ tar xvzf bluez-4.99.tar.gz
 ```
 There are two useful scripts we can use:
 ```
- 1). bluez-4.99/test/simple-agent #This is used to pair an authentic a pin for bluetooth device.
- 2). bluez-4.99/test/test-audio #This is used to do extabilish a audio test channel on bluetooth.
+ 1). bluez-4.99/test/simple-agent #This is used for pairing a pin for bluetooth device.
+ 2). bluez-4.99/test/test-audio #This is used for  extabilishing a audio test channel on bluetooth. 
 ```
 
-Run the following t0o make a connection to bluetooth speakerphone. I used an INSIGNIA bluetooth speakerphone, Mode No:NS-SPBT02-G-C :
+Run the following command to make a connection to bluetooth speakerphone. I used an INSIGNIA bluetooth speakerphone, Mode No:NS-SPBT02-G-C :
 ```
-bluez-4.99/test/simple-agent hci0 XX:XX:XX:XX:XX:XX #The speakerphone bluetooth address discovered by hcitool scan , First turn on the speakphone the LED on speakphone will start to flash blue and red intervalley. It mean the device is in pair mode. execute the command and the agent should be created. You only need to do this once. If there is a notification show the agent is already created. you can skip this step
+bluez-4.99/test/simple-agent hci0 XX:XX:XX:XX:XX:XX #XX:XX:XX:XX:XX:XX is the speakerphone bluetooth address discovered by hcitool scan. First, turn on the speakphone, the LED on speakphone will start to flash blue and red intervalley. This means the device is in pairing mode. Execute the command and the bluetooth agent should be created. You only need to do this once. If there is a notification shows the agent is already created. you can skip this step.
 
 bluez-4.99/test/test-audio connect XX:XX:XX:XX:XX:XX # This will connect Duovero to the speakerphone. The flashing LED will become constant blue once the connection is estabilished.
 
@@ -526,7 +526,7 @@ We can use aplay to play audio on bluetooth device:
 aplay -D bluetooth some.wav
 ```
 
-if you want to play on the earphone on duovero
+if you want to play on the native earphone on Duovero
 ```
 aplay -D some.wav
 ```
