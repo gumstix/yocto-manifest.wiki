@@ -429,7 +429,8 @@ reset the borad and go.
 
 
 ## How to boot 3.17.rc7 kernel on Duovero.
-1. Download and crosscompile latest uboot
+1. Download and crosscompile latest uboot.
+
 Down load the u-boot source from latest git repo
 ```
 git clone git://git.denx.de/u-boot.git
@@ -439,7 +440,7 @@ make sure you have installed ARM cross compilers and compile the u-boot for duov
 ```
 make CROSS_COMPILE=arm-none-linux-gnueabi-
 ```
-replace the u-boot image of the boot partision.
+replace the u-boot image in the boot partision.
 
 2. Download and compile kernel
 The 3.17.RC7 kernel supports DT(Device tree), we can compile the omap4-duovero-parlor.dtb and put is in the rootfs/boot/  folder. Build the kernel zImage and put it in the rootfs/boot folder as well.
