@@ -471,7 +471,9 @@ The following messages from dmesg show the bluetooth driver is properily initial
 [   27.892120] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
 [   27.897399] Bluetooth: BNEP filters: protocol multicast
 ```
-There are three bluetooth utilities be used hciconfig, hcitool and l2ping
+There are three bluetooth utilities be used: hciconfig, hcitool and l2ping
+
+
 hciconfig is used for local bluetooth device management, some useful hciconfig commands 
 ```
 hciconfig -a    #list all active bluetooth device
