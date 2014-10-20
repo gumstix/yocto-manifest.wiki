@@ -532,6 +532,7 @@ if you want to play on the native earphone on Duovero
 aplay -D some.wav
 ```
 
+./var/lib/bluetooth folder contains current bluethoot paird device trusted device and so on
 
 
 [original post](http://gumstix.8.x6.nabble.com/Joystick-on-gumstix-with-Yocto-Dora-td4969142.html#a4969178)
