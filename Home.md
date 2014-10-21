@@ -585,7 +585,7 @@ bluez-4.99/test/test-audio connect XX:XX:XX:XX:XX:XX
 
 We can use aplay to play audio on bluetooth device:
 ```
-aplay -D bluetooth some.wav
+aplay -D plug:bluetooth some.wav
 ```
 
 if you want to play on the native earphone on Duovero
