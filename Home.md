@@ -512,11 +512,12 @@ bluez-4.99/test/test-audio connect XX:XX:XX:XX:XX:XX # This will connect Duovero
 
 ```
 
-Write a configure file at ~/.asoundrc, One example of .asoundrc file:
+Write a configure file at ~/.asoundrc, One example of .asoundrc file (Replace xx:xx:xx:xx:xx:xx with the target bluetooth device address):
+
 ```
 pcm.bluetooth {
         type bluetooth
-        device "74:FD:A0:05:53:F2"
+        device "xx:xx:xx:xx:xx:xx"    # This should be the target  bluetooth device address
         profile "auto"
 }
 
