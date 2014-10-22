@@ -533,7 +533,7 @@ root@duovero:/etc/bluetooth$  cat audio.conf
 # This section contains options which are not specific to any
 # particular interface
 [General]
-Enable=Gateway,Source,Socket  
+Enable=Source,Sink,Headset,Gateway,Control,Socket,Media
 
 
 # Switch to master role for incoming connections (defaults to true)
