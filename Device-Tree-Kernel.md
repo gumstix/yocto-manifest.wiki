@@ -9,14 +9,37 @@ Reset the board and go.
 [Reference](http://stackoverflow.com/questions/24660783/unable-to-compile-linux-dtb)
 
 
-## How to boot 3.17.rc7 kernel on Gumstix Duovero
-Download and cross-compile latest u-boot.
+## How to boot 3.17.rc7 kernel on Duovero.
+1. Download the u-boot source from latest git repo
+
 ```
 git clone git://git.denx.de/u-boot.git
 ```
 
-Make sure you have installed ARM cross compilers and compile the u-boot for Gumstix Duovero:
+Make sure you have installed ARM cross compilers and compile the u-boot for duovero:
 ```
 make CROSS_COMPILE=arm-none-linux-gnueabi-
 ```
-Replace the U-boot image in the boot partition.
+Replace the u-boot image in the boot partision.
+
+2. Download and compile kernel
+The 3.17.RC7 kernel supports DT(device tree). We can compile the omap4-duovero-parlor.dtb and put it in the rootfs/boot/ directory. Build the kernel zImage and put it in the rootfs/boot directory as well.
+
+To get the kernel:
+```
+git init
+git remote add linus https://github.com/user/repo.git git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux-2.6.git
+git checkout v3.17-rc6
+```
+Config the kernel and build 
+```
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- omap2plus_defconfig
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- EXTRAVERSION=-custom uImage LOADADDR=82000000
+```
+The kernel should boot all the way to the console.
+
+To install current kernel modules to SD card root file system, use
+```
+sudo INSTALL_MOD_PATH=/media/username/rootfs make ARCH=arm
+CROSS_COMPILE=arm-linux-gnueabi- modules_install
+```
