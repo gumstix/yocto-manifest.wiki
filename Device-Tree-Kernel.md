@@ -23,7 +23,7 @@ make CROSS_COMPILE=arm-none-linux-gnueabi-
 Replace the u-boot image in the boot partision.
 
 Download and compile kernel
-The 3.17.RC7 kernel supports DT(device tree). We can compile the omap4-duovero-parlor.dtb and put it in the rootfs/boot/ directory. Build the kernel zImage and put it in the rootfs/boot directory as well.
+The 3.17 kernel supports DT(device tree). We can compile the omap4-duovero-parlor.dtb and put it in the rootfs/boot/ directory. Build the kernel zImage and put it in the rootfs/boot directory as well.
 
 To get the kernel:
 ```
