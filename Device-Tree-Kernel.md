@@ -10,7 +10,7 @@ Reset the board and go.
 
 
 ## How to boot 3.17 kernel on Duovero.
-### Get DT compatiable U-Boot
+### Get DT compatible U-Boot
 Download the u-boot source from latest git repo
 
 ```
