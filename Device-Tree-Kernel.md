@@ -3,7 +3,7 @@ If the cross-compiler is installed in the kernel source directory, type
 ```
 make  ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- omap4-duovero-parlor.dtb
 ```
-Copy the omap4-duovero-parlor.dtb and zImage to /media/yourname/rootfs/boot folder (not the /boot partition)
+Copy the omap4-duovero-parlor.dtb and zImage to /media/username/rootfs/boot folder (not the /boot partition)
 Reset the board and go.
 
 [Reference](http://stackoverflow.com/questions/24660783/unable-to-compile-linux-dtb)
@@ -21,7 +21,7 @@ Make sure you have installed ARM cross compilers and compile the u-boot for duov
 ```
 make CROSS_COMPILE=arm-linux-gnueabi-
 ```
-Replace the u-boot image in the boot partision.
+Replace the u-boot image in the boot partition.
 
 ###Download and compile DT kernel
 The 3.17 kernel supports DT(device tree). We can compile the omap4-duovero-parlor.dtb and put it in the rootfs/boot/ directory. Build the kernel zImage and put it in the rootfs/boot directory as well.
