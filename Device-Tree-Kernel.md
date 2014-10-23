@@ -10,6 +10,7 @@ Reset the board and go.
 
 
 ## How to boot 3.17 kernel on Duovero.
+### Get DT compatiable U-Boot
 Download the u-boot source from latest git repo
 
 ```
@@ -22,7 +23,7 @@ make CROSS_COMPILE=arm-linux-gnueabi-
 ```
 Replace the u-boot image in the boot partision.
 
-Download and compile kernel
+###Download and compile DT kernel
 The 3.17 kernel supports DT(device tree). We can compile the omap4-duovero-parlor.dtb and put it in the rootfs/boot/ directory. Build the kernel zImage and put it in the rootfs/boot directory as well.
 
 To get the kernel:
