@@ -457,6 +457,12 @@ Config the kernel and build
 ```
 The kernel should boot all the way to the consol.
 
+To install current kernel moudles to SD card root file system, use
+```
+sudo INSTALL_MOD_PATH=/media/YOUNAME/rootfs make ARCH=arm
+CROSS_COMPILE=arm-linux-gnueabi- modules_install
+```
+
 ## How to connect bluetooth speakphone to Duovero
 Duovero has a Marvell bluetooth 3.0 chip which is available on  DuoVero™ Zephyr COM. The steps described below maybe usable for USB bluetooth device as well, but it is not tested at the moment.
 The kernel enviroment is Linux duovero 3.6.11
