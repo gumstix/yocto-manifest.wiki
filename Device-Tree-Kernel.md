@@ -9,7 +9,7 @@ Reset the board and go.
 [Reference](http://stackoverflow.com/questions/24660783/unable-to-compile-linux-dtb)
 
 
-## How to boot 3.17.rc7 kernel on Duovero.
+## How to boot 3.17 kernel on Duovero.
 Download the u-boot source from latest git repo
 
 ```
@@ -29,7 +29,7 @@ To get the kernel:
 ```
 git init
 git remote add linus https://github.com/user/repo.git git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux-2.6.git
-git checkout v3.17-rc6
+git checkout v3.17
 ```
 Config the kernel and build 
 ```
