@@ -18,7 +18,7 @@ git clone git://git.denx.de/u-boot.git
 
 Make sure you have installed ARM cross compilers and compile the u-boot for duovero:
 ```
-make CROSS_COMPILE=arm-none-linux-gnueabi-
+make CROSS_COMPILE=arm-linux-gnueabi-
 ```
 Replace the u-boot image in the boot partision.
 
