@@ -3,7 +3,7 @@ If the cross-compiler is installed in the kernel source directory, type the foll
 ```
 make  ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- omap4-duovero-parlor.dtb
 ```
-Copy the omap4-duovero-parlor.dtb and zImage to '/media/username/rootfs/boot' directory (not the /boot partition). 
+Copy the 'omap4-duovero-parlor.dtb' and 'zImage' to '/media/username/rootfs/boot' directory (not the /boot partition). 
 Reset the board and go.
 
 [Reference](http://stackoverflow.com/questions/24660783/unable-to-compile-linux-dtb)
