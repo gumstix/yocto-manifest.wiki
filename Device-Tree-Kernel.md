@@ -45,7 +45,7 @@ CONFIG_FHANDLE
 
 Then you can build the kernel like this:
 ```
-make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- EXTRAVERSION=-custom uImage LOADADDR=82000000
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- uImage LOADADDR=82000000
 ```
 The kernel should boot all the way to the console.
 
