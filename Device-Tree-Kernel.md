@@ -1,5 +1,5 @@
 ## How to compile device tree blob(dtb) for duovero in the 3.17 kernel
-If the cross-compiler is installed in the kernel source directory, type
+If the cross-compiler is installed in the kernel source directory, type the following:
 ```
 make  ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- omap4-duovero-parlor.dtb
 ```
@@ -11,7 +11,7 @@ Reset the board and go.
 
 ## How to boot 3.17 kernel on Duovero.
 ### Get DT compatible U-Boot
-Download the u-boot source from latest git repo
+Download the u-boot source from latest git repo:
 
 ```
 git clone git://git.denx.de/u-boot.git
@@ -43,6 +43,7 @@ CONFIG_CGROUPS
 CONFIG_FHANDLE
 ```
 
+Then you can build the kernel like this:
 ```
 make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- EXTRAVERSION=-custom uImage LOADADDR=82000000
 ```
