@@ -1,6 +1,6 @@
 ## Network connectivity
 ### Ifupdown
-Ifup script does not work well with the kernel 3.17. It fails to acquire an IP through udhcpc. 
+`ifup` script does not work well with the kernel 3.17. It fails to acquire an IP through `udhcpc`. 
 
 The following works well however:
 ```
