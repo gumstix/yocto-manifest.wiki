@@ -414,19 +414,6 @@ OR you can use
 ifconfig mlan0 up
 wpa_supplicant  -i mlan0  -c /etc/wpa_supplicant.conf&
 ```
-
-## How to compile device tree blob(dtb) for duovero in the 3.17 kernel
-if the crosscompiler is installed in the kernel source dir type
-```
-make  ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- omap4-duovero-parlor.dtb
-```
-
-copy the omap4-duovero-parlor.dtb and zImage to /media/yourname/rootfs/boot folder (not the /boot partition)
-
-reset the borad and go.
-
-[Reference](http://stackoverflow.com/questions/24660783/unable-to-compile-linux-dtb)
-
 ## How to connect bluetooth speakphone to Duovero
 Duovero has a Marvell bluetooth 3.0 chip which is available on  DuoVero™ Zephyr COM. The steps described below maybe usable for USB bluetooth device as well, but it is not tested at the moment.
 The kernel enviroment is Linux duovero 3.6.11
