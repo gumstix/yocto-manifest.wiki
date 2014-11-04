@@ -1,3 +1,6 @@
+## New Kernel
+All testing is done on the Kernel 3.17. 
+
 ## Network connectivity
 ### Ifupdown
 `ifup` script does not work well with the kernel 3.17. It fails to acquire an IP through `udhcpc`. 
