@@ -17,7 +17,12 @@ Download the u-boot source from latest git repo:
 git clone git://git.denx.de/u-boot.git
 ```
 
-Make sure you have installed ARM cross compilers and compile the u-boot for duovero:
+Prepare configuration for DuoVero:
+
+```
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- duovero_config
+```
+Make sure you have installed ARM cross compilers and compile the u-boot for DuoVero:
 ```
 make CROSS_COMPILE=arm-linux-gnueabi-
 ```
