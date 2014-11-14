@@ -5,3 +5,6 @@ There are times when you need to build a kernel using different configuration op
 3. bitbake virtual/kernel -c compile -f 
 4. bitbake virtual/kernel -c deploy -f
 5. You should see new uImage and kernel module archive in your deploy directory. 
+
+##Useful Link
+[Yocto Project Kernel Development Guide - Generating Configuration File](http://www.yoctoproject.org/docs/1.7/kernel-dev/kernel-dev.html#generating-configuration-files)
