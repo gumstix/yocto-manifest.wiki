@@ -296,13 +296,13 @@ Also you will probably want to correct the touch sensor orientation. Add `Option
 ```
 [ref] http://elinux.org/CircuitCo:BeagleBone_LCD7
 
-## How to set up python oneline http server on overo board
+## How to set up python one-line http server on Overo
 1. Boot the board and connet it to the Internet, enable the ethernet by:
 ```
 ifup eth0
 
 ```
-2.  Download runpy.py to the python libiary folder
+2.  Download runpy.py to the python library folder
 ```
 cd /usr/lib/python2.7/
 wget http://svn.python.org/projects/python/trunk/Lib/runpy.py
@@ -312,11 +312,11 @@ wget http://svn.python.org/projects/python/trunk/Lib/runpy.py
 ```
 python -m SimpleHTTPServer
 ```
-If the board and your PC are in the same LAN, You should be able to access the folder content by:
+If the COM and your PC are in the same LAN, You should be able to access the folder content by:
 ```
 http://your.board.ip.address/8000
 ```
-## How to enable python pip tool on overo board
+## Enable python pip tool on Overo
 The python-pip is provided through the recipe: 
 ```
 pokey/meta-openembedded/meta-python/recipes-devtools/python/python-pip_1.3.1.bb
@@ -350,9 +350,9 @@ index bfcbde7..f254dd8 100644
   
  IMAGE_INSTALL += " \
 ```
-Now build the gumstix-console-image, flash the sd and enjoy python pip
+Now build the gumstix-console-image, flash the uSD card and enjoy python pip
 
-## How to use iperf to test ethernet throughput for duovero
+## Use iperf to test Ethernet throughput for DuoVero
 1. Add iperf to /recipes-images/gumstix/gumstix-console-image.bb
 ```
 @@ -61,6 +62,7 @@ UTILITIES_INSTALL = " \
@@ -364,13 +364,13 @@ Now build the gumstix-console-image, flash the sd and enjoy python pip
 ```
 Build and flash the image.
 
-2. There is one PC(192.168.0.100) and one duovero board (192.168.0.111) connected to the same LAN
+2. There is one PC(192.168.0.100) and one DuoVero (192.168.0.111) connected to the same LAN
 Let's set PC as server 
 ```
 iperf -s -P 1 -i 1 -p 5001 -C -f k
 ```
 
-On duovero board (192.168.0.111)
+On DuoVero (192.168.0.111)
 ```
 iperf -c 192.168.1.100
 ```
@@ -411,10 +411,10 @@ OR you can use
 ifconfig mlan0 up
 wpa_supplicant  -i mlan0  -c /etc/wpa_supplicant.conf&
 ```
-## How to connect bluetooth speakphone to Duovero
-Duovero has a Marvell bluetooth 3.0 chip which is available on  DuoVero™ Zephyr COM. The steps described below maybe usable for USB bluetooth device as well, but it is not tested at the moment.
-The kernel enviroment is Linux duovero 3.6.11
-The following messages from dmesg show the bluetooth driver is properily initialised:
+## Connect Bluetooth speaker to DuoVero
+Marvell Bluetooth 3.0 chip is available on  DuoVero™ Zephyr COM. The steps described below maybe usable for USB Bluetooth devices as well, but it is not tested at the moment.
+The kernel environment is Linux DuoVero 3.6.11
+The following messages from `dmesg` show the Bluetooth driver is properly initialised:
 ```
 [   25.884857] Bluetooth: Core ver 2.16
 [   25.890655] Bluetooth: HCI device and connection manager initialized
@@ -426,22 +426,22 @@ The following messages from dmesg show the bluetooth driver is properily initial
 [   27.892120] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
 [   27.897399] Bluetooth: BNEP filters: protocol multicast
 ```
-There are three bluetooth utilities be used: hciconfig, hcitool and l2ping
+There are three Bluetooth utilities be used: hciconfig, hcitool and l2ping
 
-hciconfig is used for local bluetooth device management, some useful hciconfig commands:
+hciconfig is used for local Bluetooth device management, some useful hciconfig commands:
 ```
-hciconfig -a    #list all active bluetooth device
-hciconfig hci0 piscan # Set Duovero as a discoverable device
-hciconfig hci0 class 010704 # Set Duovero as a car audio device the bluetooth class
-```
-
-hcitool is used for remote bluetooth discovery and connection management, some usefull hcitool commands:
-```
-hcitool scan # scan and list current bluetooth device that is visiable
-
+hciconfig -a    #list all active Bluetooth device
+hciconfig hci0 piscan # Set DuoVero as a discoverable device
+hciconfig hci0 class 010704 # Set DuoVero as a car audio device the Bluetooth class
 ```
 
-l2ping can be used to test if a device is rechable. The result address of hcitool scan should respond to l2ping request
+hcitool is used for remote Bluetooth discovery and connection management, some useful hcitool commands:
+```
+hcitool scan # scan and list current Bluetooth device that is visible
+
+```
+
+l2ping can be used to test if a device is reachable. The result address of hcitool scan should respond to l2ping request
 ```
 l2ping XX:XX:XX:XX:XX
 ```
@@ -454,19 +454,19 @@ tar xvzf bluez-4.99.tar.gz
 ```
 There are two useful scripts we can use:
 ```
- 1). bluez-4.99/test/simple-agent #This is used for pairing a pin for bluetooth device.
- 2). bluez-4.99/test/test-audio #This is used for  extabilishing a audio test channel on bluetooth. 
+ 1). bluez-4.99/test/simple-agent #This is used for pairing a pin for Bluetooth device.
+ 2). bluez-4.99/test/test-audio #This is used for  establishing a audio test channel on Bluetooth. 
 ```
 
-Run the following command to make a connection to bluetooth speakerphone. I used an INSIGNIA bluetooth speakerphone, Mode No:NS-SPBT02-G-C :
+Run the following command to make a connection to Bluetooth speaker. I used an INSIGNIA Bluetooth speaker, Model No:NS-SPBT02-G-C :
 ```
-bluez-4.99/test/simple-agent hci0 XX:XX:XX:XX:XX:XX #XX:XX:XX:XX:XX:XX is the speakerphone bluetooth address discovered by hcitool scan. First, turn on the speakphone, the LED on speakphone will start to flash blue and red intervalley. This means the device is in pairing mode. Execute the command and the bluetooth agent should be created. You only need to do this once. If there is a notification shows the agent is already created. you can skip this step.
+bluez-4.99/test/simple-agent hci0 XX:XX:XX:XX:XX:XX #XX:XX:XX:XX:XX:XX is the speaker Bluetooth address discovered by hcitool scan. First, turn on the speaker, the LED on the speaker will start to flash blue and red. This means the device is in pairing mode. Execute the command and the Bluetooth agent should be created. You only need to do this once. If there is a notification showing the agent is already created, you can skip this step.
 
-bluez-4.99/test/test-audio connect XX:XX:XX:XX:XX:XX # This will connect Duovero to the speakerphone. The flashing LED will become constant blue once the connection is estabilished.
+bluez-4.99/test/test-audio connect XX:XX:XX:XX:XX:XX # This will connect DuoVero to the speaker. The flashing LED will become constant blue once the connection is established.
 
 ```
 
-Write a configure file at ~/.asoundrc, One example of .asoundrc file (Replace xx:xx:xx:xx:xx:xx with the target bluetooth device address):
+Write a configuration file at `~/.asoundrc`, One example of `.asoundrc` file (Replace xx:xx:xx:xx:xx:xx with the target bluetooth device address):
 
 ```
 pcm.bluetooth {
@@ -477,9 +477,9 @@ pcm.bluetooth {
 
 ```
 
-Change the settings in /etc/bluetooth/audio.conf 
+Change the settings in `/etc/bluetooth/audio.conf` 
 
-The cat command out put of /etc/bluetooth/audio.conf 
+The contents of `/etc/bluetooth/audio.conf`:
 ```
 root@duovero:/etc/bluetooth$  cat audio.conf
 # Configuration file for the audio service
@@ -532,22 +532,19 @@ FastConnectable=false
 
 ```
 
-Reboot the board and connect use test-audio py script
+Reboot the board and connect using the test-audio Python script
 ```
 bluez-4.99/test/test-audio connect XX:XX:XX:XX:XX:XX 
 ```
 
-We can use aplay to play audio on bluetooth device:
+We can use `aplay` to play audio on Bluetooth device:
 ```
 aplay -D plug:bluetooth some.wav
 ```
 
-if you want to play on the native earphone on Duovero
+If you want to play on the native audio-out on DuoVero:
 ```
 aplay -D some.wav
 ```
 
-./var/lib/bluetooth folder contains current bluethoot paird device trusted device and so on
-
-
-[original post](http://gumstix.8.x6.nabble.com/Joystick-on-gumstix-with-Yocto-Dora-td4969142.html#a4969178)
+`./var/lib/bluetooth` folder contains currently Bluetooth paired and trusted devices 
