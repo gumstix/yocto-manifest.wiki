@@ -13,15 +13,12 @@ There are 3 different images that you can build with the Gumstix BSP Layer.
 # Kernel 
 ## Versions
 Different COMs and SBCs use different Linux kernels
-* [Overo](https://store.gumstix.com/index.php/category/33/) - [omap-3.5] (https://github.com/gumstix/linux/tree/omap-3.5)
-* [Duovero](https://store.gumstix.com/index.php/category/43/) - [omap-3.6](https://github.com/gumstix/linux/tree/omap-3.6)
-* [Pepper](https://store.gumstix.com/index.php/products/344/) - [pepper-3.14](https://github.com/gumstix/linux/tree/pepper-3.14.4)
 
-## Kernel Configuration Files
-Each Gumstix COMs and SBCs has its own Kernel configuration file
-* [Overo](https://github.com/gumstix/meta-gumstix/tree/daisy/recipes-kernel/linux/linux-gumstix-3.5/overo)
-* [Duovero](https://github.com/gumstix/meta-gumstix/tree/daisy/recipes-kernel/linux/linux-gumstix-3.6/duovero)
-* [Pepper](https://github.com/gumstix/meta-gumstix/blob/daisy/recipes-kernel/linux/linux-gumstix-3.14/pepper/)
+| Platform                |      Previous Stable            |         Current Stable              |
+|-----------|------------|------------|
+| [Overo](https://store.gumstix.com/index.php/category/33/) | [omap-3.5] (https://github.com/gumstix/linux/tree/omap-3.5) ([config](https://github.com/gumstix/meta-gumstix/tree/daisy/recipes-kernel/linux/linux-gumstix-3.5/overo))| [3.17.7](https://github.com/gumstix/linux) ([config](https://github.com/gumstix/meta-gumstix/tree/dizzy/recipes-kernel/linux/linux-3.17/overo)) |
+| [Duovero](https://store.gumstix.com/index.php/category/43/) | [omap-3.6](https://github.com/gumstix/linux/tree/omap-3.6) ([config](https://github.com/gumstix/meta-gumstix/tree/daisy/recipes-kernel/linux/linux-gumstix-3.6/duovero))| [3.17.7](https://github.com/gumstix/linux) ([config](https://github.com/gumstix/meta-gumstix/tree/dizzy/recipes-kernel/linux/linux-3.17/duovero)) |
+| [Pepper](https://store.gumstix.com/index.php/products/344/) | [pepper-3.14](https://github.com/gumstix/linux/tree/pepper-3.14.4) ([config](https://github.com/gumstix/meta-gumstix/blob/daisy/recipes-kernel/linux/linux-gumstix-3.14/pepper/))| [3.17.7](https://github.com/gumstix/linux) ([config](https://github.com/gumstix/meta-gumstix/tree/dizzy/recipes-kernel/linux/linux-3.17/pepper)) |
 
 ## Force build/rebuild a package
 Bitbake's clean option (eg. `bitbake -c clean virtual/kernel`) does not completely remove the build data. This is especially true for the boot loader and kernel packages. You can do the following to rebuild these packages:
