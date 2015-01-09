@@ -1,4 +1,4 @@
-The following table lists the features that are deemed to be essential for this release (Yocto Project 1.7). Feel free to comment.
+The following table lists the features that are deemed to be essential for this release (Yocto Project 1.7). 
 
 Check mark signifies features that work out of the box 
 
