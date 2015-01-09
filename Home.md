@@ -428,7 +428,7 @@ The following messages from `dmesg` show the Bluetooth driver is properly initia
 ```
 There are three Bluetooth utilities be used: hciconfig, hcitool and l2ping
 
-hciconfig is used for local Bluetooth device management, some useful hciconfig commands:
+`hciconfig` is used for local Bluetooth device management, some useful hciconfig commands:
 ```
 hciconfig -a    #list all active Bluetooth device
 hciconfig hci0 piscan # Set DuoVero as a discoverable device
