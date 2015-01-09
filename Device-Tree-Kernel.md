@@ -60,13 +60,3 @@ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- modules -j 4
 sudo INSTALL_MOD_PATH=/media/username/rootfs make ARCH=arm
 CROSS_COMPILE=arm-linux-gnueabi- modules_install
 ```
-
-## U-Boot 2014.10 and Gumstix Chestnut43
-Unlike Gumstix Pepper SBC which does not need any special U-Boot configuration, Gumstix Overo looks for certain U-Boot parameters to set up a display, because the Overo COM family has more complexity due to different expansion boards have different types of display output. DVI works out of the box with U-Boot 2014.10 and the Kernel 3.17. The 4.3 inch resistive touch screen needs a change in U-Boot parameters. This U-Boot argument has to be modified in accordance to the naming convention of the Overo's device-tree structure. 
-
-Set the `defaultdisplay` variable to `display0`. `display0` is the name used in the device tree structure of Gumstix Overo.
-
-```
-setenv defaultdisplay=display0
-saveenv 
-```
