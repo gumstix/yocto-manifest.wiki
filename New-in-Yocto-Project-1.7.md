@@ -1,5 +1,5 @@
 ## New Kernel
-All testing is done on the Kernel 3.17 with Device Tree.
+All testing is done on the Kernel 3.17 with Device Tree. There is a separate page for this [here](https://github.com/gumstix/Gumstix-YoctoProject-Repo/wiki/Device-Tree-Kernel).
 
 ## Network connectivity
 ### Ifupdown
