@@ -6,7 +6,7 @@ Check mark signifies features that work out of the box
 |----------------	|--------------------------------	|---------	|---------	|---------	|
 | Kernel         	|                                	| 3.17     	| 3.17     	| 3.17     	|
 | U-Boot         	|                                	| 2014.10 	| 2014.10 	| 2014.10 	|
-| SGX            	|                                	|         	|         	|         	|
+| SGX            	|                                	|   Not Working    	|    Not Working        	|     Not Working     	|
 | WiFi           	| |         	✓ (SD8686 and SD8787)|       ✓   	|        ✓	|
 | WiFi on Boot  |`systemctl enable wpa_supplicant@[m|w]lan0` |      	✓|    ✓  	|   ✓    	|
 | Bluetooth      	| |    ✓*    	|   [#10](https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/10)     	|   [#10](https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/10)       	|
