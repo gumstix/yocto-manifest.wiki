@@ -14,7 +14,7 @@ Check mark signifies features that work out of the box
 | Ethernet on Boot       	|             	|        	✓|   ✓	| ✓	|
 | boot / reboot  	|      |✓ |✓ 	|✓ |
 | Audio In       	|                                	| ✓	|  |  ✓ (PepperDVI)  	|
-| Audio Out      	| `aplayer /usr/share/sounds/alsa/Front_Center.wav` |  ✓ |  	|    ✓ 	|
+| Audio Out      	| `aplayer Front_Center.wav` |  ✓ |  	|    ✓ 	|
 | USB OTG  as host    	|   |   Not Working| Not Working   | Working
 | USB OTG  as device    	|   |   Not Working | Not Working (system resets)	   | Not Working (system resets)
 | USB OTG  hot-plug   	|   |   Not Working | Not Working    | Working (host-only)
