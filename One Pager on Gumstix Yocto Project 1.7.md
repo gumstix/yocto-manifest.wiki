@@ -9,7 +9,7 @@ Check mark signifies features that work out of the box
 | SGX            	|                                	|         	|         	|         	|
 | WiFi           	| |         	✓ (SD8686 and SD8787)|       ✓   	|        ✓	|
 | WiFi on Boot  |`systemctl enable wpa_supplicant@[m|w]lan0` |      	✓|    ✓  	|   ✓    	|
-| Bluetooth      	| |    ✓*    	|   https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/10     	|   https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/10       	|
+| Bluetooth      	| |    ✓*    	|   [#10](https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/10)     	|   [#10](https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/10)       	|
 | Ethernet       	|          	|       	 ✓|    ✓ 	|   ✓
 | Ethernet on Boot       	|             	|        	✓|   ✓	| ✓	|
 | boot / reboot  	|      |✓ |✓ 	|✓ |
