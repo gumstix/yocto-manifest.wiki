@@ -1,4 +1,4 @@
-With the latest (As of May 21st, 2014) Overo image from the development branch, video streaming over the networking using the Caspa camera board and an Overo COM has been confirmed working. Note that this does not require DSP support. Also the Caspa will appear as `/dev/video6`. It looks like `video0` to `video5` seem to be registered for other video peripherals. 
+The Overo image built with Gumstix Yocto Project 1.6 (Linux kernel 3.5), video streaming over the networking using the Caspa camera board and an Overo COM has been confirmed working. Note that this does not require DSP support. Also the Caspa will appear as `/dev/video6`. It looks like `video0` to `video5` seem to be registered for other video peripherals. 
 
 On the Overo COM:
 
