@@ -31,7 +31,7 @@ Check mark signifies features that work out of the box
 
 | XFCE Specific Features               	|                                	| Overo   	| DuoVero 	| Pepper  	|
 |----------------	|--------------------------------	|---------	|---------	|---------	|
-| Network Manager Wifi on boot |         |    ✓ |  https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/55#issuecomment-64830732  |   ✓
+| Network Manager Wifi on boot |         |    ✓ |  [#55](https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/55#issuecomment-64830732)  |   ✓
 | Network Manager Ethernet on boot |         |   ✓  |  ✓ |   ✓
 | Login as root  | |✓ | ✓  |  ✓|
 \* Refer the [Gumstix Yocto Project Wiki page](https://github.com/gumstix/Gumstix-YoctoProject-Repo/wiki)
