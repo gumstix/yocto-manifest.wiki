@@ -45,4 +45,5 @@ nandwrite -s 0 /dev/mtd1 /boot/u-boot.img -p
 ```
 
 [1] https://gist.github.com/adam-lee/84ad4ebe5db4d4788d89
+
 [2] http://permalink.gmane.org/gmane.comp.boot-loaders.u-boot/209579
