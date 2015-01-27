@@ -1,6 +1,15 @@
 This is WIP.
 
-With ECC scheme changed to BCH8 on both Kernel and U-Boot [1], the following commands can be used to flash the boot-loader, kernel, and rootfs to your Overo NAND. Please be aware that NAND flashed previously will not work and *you will lose your data* as it was using a different ECC scheme (HAM1).
+First, you need these kernel configs:
+
+```
+CONFIG_MTD_NAND_BCH=y
+CONFIG_MTD_NAND_ECC_BCH=y
+CONFIG_BCH=y
+```
+
+Then grab these patches [1], apply them and compile.
+With ECC scheme changed to BCH8 on both Kernel and U-Boot, the following commands can be used to flash the boot-loader, kernel, and rootfs to your Overo NAND. Please be aware that NAND flashed previously will not work and *you will lose your data* as it was using a different ECC scheme (HAM1).
 
 At the moment we need to flash MLO (1st stage boot-loader), Kernel and DTS from U-Boot; 
 And flash U-Boot (2nd stage boot-loader) and the rootfs (.ubifs) from the Linux user space, due to a bug [2]. 
