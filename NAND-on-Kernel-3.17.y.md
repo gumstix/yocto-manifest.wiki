@@ -32,5 +32,17 @@ nand read ${fdtaddr} 0x800000 0x20000
 bootz ${loadaddr} - ${fdtaddr}
 ```
 
+For U-Boot and root file system:
+```
+ubiformat /dev/mtd4
+ubiattach -p /dev/mtd4
+ubimkvol /dev/ubi0 -N rootfs -s 480MiB
+ubiupdatevol /dev/ubi0_0 /path/to/ubifs.img
+mount -t ubifs ubi0:rootfs /media
+
+flash_erase /dev/mtd1 0 0
+nandwrite -s 0 /dev/mtd1 /boot/u-boot.img -p
+```
+
 [1] https://gist.github.com/adam-lee/84ad4ebe5db4d4788d89
 [2] http://permalink.gmane.org/gmane.comp.boot-loaders.u-boot/209579
