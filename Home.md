@@ -548,3 +548,17 @@ aplay -D some.wav
 ```
 
 `./var/lib/bluetooth` folder contains currently Bluetooth paired and trusted devices 
+
+If you want to change the volume of the playback, edit the configuration file at `~/.asoundrc` and add the following lines to it:
+```
+
+pcm.softvol
+{
+	type softvol
+	slave.pcm "bluetooth"
+	control.name "Bluetooth Playback Volume"
+	control.card 0
+}
+
+```
+Note: The control name must end with "Playback Volume" because this prevents the alsamixer from showing it as capture control. Refer to the [alsa](http://alsa.opensrc.org/How_to_use_softvol_to_control_the_master_volume) page for more details.
