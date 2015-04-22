@@ -3,6 +3,12 @@ If the cross-compiler is installed in the kernel source directory, type the foll
 ```
 make  ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- omap4-duovero-parlor.dtb
 ```
+Or simply,
+```
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- dtbs
+```
+will build all the relavent device tree blobs.
+
 Copy the `omap4-duovero-parlor.dtb` and `zImage` to `/media/username/rootfs/boot` directory (not the /boot partition). 
 Reset the board and go.
 
