@@ -9,9 +9,6 @@ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- dtbs
 ```
 will build all the relavent device tree blobs.
 
-Copy the `omap4-duovero-parlor.dtb` and `zImage` to `/media/username/rootfs/boot` directory (not the /boot partition). 
-Reset the board and go.
-
 [Reference](http://stackoverflow.com/questions/24660783/unable-to-compile-linux-dtb)
 
 
@@ -54,10 +51,18 @@ CONFIG_CGROUPS
 CONFIG_FHANDLE
 ```
 
-Then you can build the kernel like this:
+While working with older u-boot versions (< 2013) you would need a uImage, while more recent u-boot versions support booting with a zImage.
+So depending on that, you would then build your kernel as follows:
 ```
 make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- uImage LOADADDR=82000000
 ```
+or
+```
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- zImage
+```
+Copy the `omap4-duovero-parlor.dtb` and `zImage` to `/media/username/rootfs/boot` directory (not the /boot partition). 
+Reset the board and go.
+
 The kernel should boot all the way to the console.
 
 To install current kernel modules to SD card root file system, use
