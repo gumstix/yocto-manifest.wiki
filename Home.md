@@ -1,4 +1,4 @@
-Welcome to the Gumstix-YoctoProject-Repo wiki!
+Welcome to the yocto-manifest wiki!
 
 This page has been created to catch miscellaneous, yet still time-saving, information about the BSP layer. 
 For an overview, please visit the [official software development section](http://gumstix.org/software-development/yocto-project.html)
@@ -16,9 +16,9 @@ Different COMs and SBCs use different Linux kernels
 
 | Platform                |      Previous Stable            |         Current Stable              |
 |-----------|------------|------------|
-| [Overo](https://store.gumstix.com/index.php/category/33/) | [omap-3.5] (https://github.com/gumstix/linux/tree/omap-3.5) ([config](https://github.com/gumstix/meta-gumstix/tree/daisy/recipes-kernel/linux/linux-gumstix-3.5/overo))| [3.17.7](https://github.com/gumstix/linux/tree/yocto-v3.17.7) ([config](https://github.com/gumstix/meta-gumstix/tree/dizzy/recipes-kernel/linux/linux-gumstix-3.17/overo)) |
-| [Duovero](https://store.gumstix.com/index.php/category/43/) | [omap-3.6](https://github.com/gumstix/linux/tree/omap-3.6) ([config](https://github.com/gumstix/meta-gumstix/tree/daisy/recipes-kernel/linux/linux-gumstix-3.6/duovero))| [3.17.7](https://github.com/gumstix/linux/tree/yocto-v3.17.7) ([config](https://github.com/gumstix/meta-gumstix/tree/dizzy/recipes-kernel/linux/linux-gumstix-3.17/duovero)) |
-| [Pepper](https://store.gumstix.com/index.php/products/344/) | [pepper-3.14](https://github.com/gumstix/linux/tree/pepper-3.14.4) ([config](https://github.com/gumstix/meta-gumstix/blob/daisy/recipes-kernel/linux/linux-gumstix-3.14/pepper/))| [3.17.7](https://github.com/gumstix/linux/tree/yocto-v3.17.7) ([config](https://github.com/gumstix/meta-gumstix/tree/dizzy/recipes-kernel/linux/linux-gumstix-3.17/pepper)) |
+| [Overo](https://store.gumstix.com/index.php/category/33/) | [omap-3.5] (https://github.com/gumstix/linux/tree/omap-3.5) ([config](https://github.com/gumstix/meta-gumstix/tree/daisy/recipes-kernel/linux/linux-gumstix-3.5/overo))| [3.17.y](https://github.com/gumstix/linux/tree/yocto-v3.17.y) ([config](https://github.com/gumstix/meta-gumstix/tree/dizzy/recipes-kernel/linux/linux-gumstix-3.17/overo)) |
+| [Duovero](https://store.gumstix.com/index.php/category/43/) | [omap-3.6](https://github.com/gumstix/linux/tree/omap-3.6) ([config](https://github.com/gumstix/meta-gumstix/tree/daisy/recipes-kernel/linux/linux-gumstix-3.6/duovero))| [3.17.y](https://github.com/gumstix/linux/tree/yocto-v3.17.y) ([config](https://github.com/gumstix/meta-gumstix/tree/dizzy/recipes-kernel/linux/linux-gumstix-3.17/duovero)) |
+| [Pepper](https://store.gumstix.com/index.php/products/344/) | [pepper-3.14](https://github.com/gumstix/linux/tree/pepper-3.14.4) ([config](https://github.com/gumstix/meta-gumstix/blob/daisy/recipes-kernel/linux/linux-gumstix-3.14/pepper/))| [3.17.y](https://github.com/gumstix/linux/tree/yocto-v3.17.y) ([config](https://github.com/gumstix/meta-gumstix/tree/dizzy/recipes-kernel/linux/linux-gumstix-3.17/pepper)) |
 
 ## Force build/rebuild a package
 Bitbake's clean option (eg. `bitbake -c clean virtual/kernel`) does not completely remove the build data. This is especially true for the boot loader and kernel packages. You can do the following to rebuild these packages:
