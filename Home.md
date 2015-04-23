@@ -319,7 +319,7 @@ http://your.board.ip.address/8000
 ## Enable python pip tool on Overo
 The python-pip is provided through the recipe: 
 ```
-pokey/meta-openembedded/meta-python/recipes-devtools/python/python-pip_1.3.1.bb
+poky/meta-openembedded/meta-python/recipes-devtools/python/python-pip_1.3.1.bb
 ```
 We can add the recipe to the image we want to build, for example if we want to build a gumstix-console-image.
 We can edit 
@@ -353,7 +353,7 @@ index bfcbde7..f254dd8 100644
 Now build the gumstix-console-image, flash the uSD card and enjoy python pip
 
 ## Use iperf to test Ethernet throughput for DuoVero
-1. Add iperf to /recipes-images/gumstix/gumstix-console-image.bb
+1. Add iperf to recipes-images/gumstix/gumstix-console-image.bb
 ```
 @@ -61,6 +62,7 @@ UTILITIES_INSTALL = " \
    vim \
