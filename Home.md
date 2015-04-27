@@ -84,68 +84,10 @@ You can login as `root` without password.
 
 # Enabling Network Connections
 ```
-# For Ethernet connection, it's simple:
-$ systemctl enable udhcpc@eth0
+# Ethernet connection is detected and eth0 is configured automatically. No additional steps are necessary.
 
 #For wireless connections, 
-# please modify /etc/wpa_supplicant/wpa_supplicant-{mlan0|wlan0}.conf with your SSID and passphrase first before doing the next step.
-
-# Now we can enable the services
-# wlan0 for Overo
-$ systemctl enable udhcpc@wlan0
-$ systemctl enable wpa_supplicant@wlan0
-
-# mlan0 for Duovero and Pepper
-$ systemctl enable udhcpc@mlan0
-$ systemctl enable wpa_supplicant@mlan0
-
-#reboot
-```
-# Configure with static IP for Duovero
-_Please make sure udhcpc@mlan0 is disabled and stopped_
-Create a new Systemd service file in `/lib/systemd/system/ifup@.service`.
-```
-[Unit]
-Description=ifup for %i
-Requires=sys-subsystem-net-devices-%i.device
-After=sys-subsystem-net-devices-%i.device
-
-[Service]
-ExecStart=/sbin/ifup %i
-ExecStop=/sbin/ifdown %i
-RemainAfterExit=true
-
-[Install]
-Alias=multi-user.target.wants/ifup@%i.service
-``` 
-
-Then edit `/etc/network/interfaces`. For example:
-```
-allow-hotplug mlan0
-iface mlan0 inet static
-address 192.168.1.112
-netmask 255.255.255.0
-broadcast 0.0.0.0
-```
-
-Also edit the `/etc/wpa_supplicant/wpa_supplicant-mlan0.conf` to reflect your network:
-```
-ctrl_interface=/var/run/wpa_supplicant
-ctrl_interface_group=0
-eapol_version=1
-ap_scan=1
-fast_reauth=1
-
-network={
-      ssid="Gumstix Testing"
-      key_mgmt=NONE
-}
-
-```
-
-Now you can enable the service:
-```
-$ systemctl enable ifup@mlan0
+# Please modify /etc/wpa_supplicant/wpa_supplicant-wlan0.conf with your SSID and passphrase and reboot the machine. This will configure wlan0 with an IP. Sometimes it helps to use the external antenna for better performance. 
 ```
 
 # Enabling Bluetooth for Overo
