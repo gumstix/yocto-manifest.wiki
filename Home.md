@@ -83,12 +83,13 @@ Edit your `gumstix-console-image.bb` or `gumstix-xfce-image.bb` in `meta-gumstix
 You can login as `root` without password.
 
 # Enabling Network Connections
-```
-# Ethernet connection is detected and eth0 is configured automatically. No additional steps are necessary.
+
+#For ethernet connection 
+Ethernet connection is detected and eth0 is configured automatically. No additional steps are necessary.
 
 #For wireless connections, 
-# Please modify /etc/wpa_supplicant/wpa_supplicant-wlan0.conf with your SSID and passphrase and reboot the machine. This will configure wlan0 with an IP. Sometimes it helps to use the external antenna for better performance. 
-```
+Please modify /etc/wpa_supplicant/wpa_supplicant-wlan0.conf with your SSID and passphrase and reboot the machine. This will configure wlan0 with an IP. Sometimes it helps to use the external antenna for better performance. 
+
 
 # Enabling Bluetooth for Overo
 ```
