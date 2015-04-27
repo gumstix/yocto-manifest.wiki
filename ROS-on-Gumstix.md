@@ -56,7 +56,7 @@ If you are familiar with Gumstix Yocto Project, add these packages to gumstix-co
     roscpp-tutorials \
     screen \
 
-and bitbake
+and bitbake. Note that this works only on Ubuntu 12.04 until [this bug](https://github.com/bmwcarit/meta-ros/issues/291) is resolved.
 
 ##The Fun Part
 At this point you can boot both the COM and the VM. 
