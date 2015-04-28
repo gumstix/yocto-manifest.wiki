@@ -76,10 +76,13 @@ ifup eth0
 
 Configure ROS environment variables
 ```
-$ export ROS_ROOT=/usr
-$ export ROS_MASTER_URI=http://<Virtual Machine>:11311
-$ export CMAKE_PREFIX_PATH=/usr
-$ touch /usr/.catkin
+export ROS_ROOT=/opt/ros/hydro
+export PATH=$PATH:/opt/ros/hydro/bin
+export LD_LIBRARY_PATH=/opt/ros/hydro/lib
+export PYTHONPATH=/opt/ros/hydro/lib/python2.7/site-packages
+export ROS_MASTER_URI=http://<<Virtual Machine>>:11311
+export CMAKE_PREFIX_PATH=/opt/ros/hydro
+touch /opt/ros/hydro/.catkin
 ```
 
 And start a node!
