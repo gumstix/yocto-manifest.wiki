@@ -389,23 +389,30 @@ l2ping can be used to test if a device is reachable. The result address of hcito
 l2ping XX:XX:XX:XX:XX
 ```
 
-1. Download bluez-4.99.tar.gz source and extract it
+1. Install the bluez-testtools. This contains a couple of useful scripts that we can use.
 
 ```
-wget  http://pkgs.fedoraproject.org/repo/pkgs/bluez/bluez-4.99.tar.gz/570aa10692ed890aa0a4297b37824912/bluez-4.99.tar.gz
-tar xvzf bluez-4.99.tar.gz 
+smart update
+smart install python-dbus #needed for running bluez-testtool scripts
+smart install bluez-testtools
+
 ```
-There are two useful scripts we can use:
+This installs a few test scripts in /usr/lib/bluez4/test/ 
+We will be using the following scripts from there.
 ```
- 1). bluez-4.99/test/simple-agent #This is used for pairing a pin for Bluetooth device.
- 2). bluez-4.99/test/test-audio #This is used for  establishing a audio test channel on Bluetooth. 
+ 1). simple-agent #This is used for pairing a pin for Bluetooth device.
+ 2). test-audio #This is used for  establishing a audio test channel on Bluetooth. 
+```
+Add /usr/lib/bluez4/test to your PATH
+```
+export PATH=$PATH:/usr/lib/bluez4/test
 ```
 
 Run the following command to make a connection to Bluetooth speaker. I used an INSIGNIA Bluetooth speaker, Model No:NS-SPBT02-G-C :
 ```
-bluez-4.99/test/simple-agent hci0 XX:XX:XX:XX:XX:XX #XX:XX:XX:XX:XX:XX is the speaker Bluetooth address discovered by hcitool scan. First, turn on the speaker, the LED on the speaker will start to flash blue and red. This means the device is in pairing mode. Execute the command and the Bluetooth agent should be created. You only need to do this once. If there is a notification showing the agent is already created, you can skip this step.
+simple-agent hci0 XX:XX:XX:XX:XX:XX #XX:XX:XX:XX:XX:XX is the speaker Bluetooth address discovered by hcitool scan. First, turn on the speaker, the LED on the speaker will start to flash blue and red. This means the device is in pairing mode. Execute the command and the Bluetooth agent should be created. You only need to do this once. If there is a notification showing the agent is already created, you can skip this step.
 
-bluez-4.99/test/test-audio connect XX:XX:XX:XX:XX:XX # This will connect DuoVero to the speaker. The flashing LED will become constant blue once the connection is established.
+test-audio connect XX:XX:XX:XX:XX:XX # This will connect DuoVero to the speaker. The flashing LED will become constant blue once the connection is established.
 
 ```
 
