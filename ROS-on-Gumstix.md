@@ -1,4 +1,4 @@
-This article should get users started with ROS (ROS.org) on Gumstix COMs. The objective of this article is to introduce the ROS installation method using the Yocto Project framework to users who are already familiar with ROS in desktop environment.
+This article should get users started with ROS (ROS.org) on Gumstix COMs. The objective of this article is to introduce the ROS installation method on the Gumstix using the Yocto Project framework to users who are already familiar with ROS in desktop environment.
 
 ## Why read on?
 Unlike x86 systems, running ROS on embedded devices like the Gumstix used to be a challenge. Different solutions and methods became available over time, but they were difficult to setup and/or maintain. This article presents a method that is maintainable, reproducible and standardized.
@@ -11,6 +11,9 @@ The Yocto Project allows the creation of custom Linux distributions for embedded
 * Gumstix COM (Overo, Duovero, Pepper): Your choice!
 
 ##Getting ROS on your COM - Easy Way
+There are two approaches. The Easy Way will set you up with the basic ROS environment with little effort. It will use the Gumstix Package repository to install ROS. Note that not all ROS packages are available from Gumstix package repository. So it is recommended that you also try the Expert Way in the following section to build your own image from scratch.
+
+### Easy Way
 1. Get the latest image from [Gumstix Getting Started](http://gumstix.org/getting-started-guide.html). Either XFCE or the console image will work. 
 
 2. Update meta data of the package repository
@@ -33,8 +36,8 @@ smart install \
     screen \
 ```
 
-##Getting ROS on your COM - Expert Way
-If you are familiar with Gumstix Yocto Project, add these packages to gumstix-console-image.bb
+### Expert Way
+After setting up the Gumstix Yocto Project repo, add these packages to gumstix-console-image.bb
 
     packagegroup-ros-comm \
     python-wstool \
@@ -47,7 +50,7 @@ If you are familiar with Gumstix Yocto Project, add these packages to gumstix-co
     roscpp-tutorials \
     screen \
 
-and bitbake. Note that this works only on Ubuntu 12.04 until [this bug](https://github.com/bmwcarit/meta-ros/issues/291) is resolved.
+and bitbake. Note that this works only on Ubuntu 12.04, 14.04, 14.10, and 15.04 until [this bug](https://github.com/bmwcarit/meta-ros/issues/291) is resolved.
 
 ##The Fun Part
 At this point you can boot the COM. Make sure these environment variables are set before you go further:
