@@ -130,6 +130,8 @@ root@duovero:~$ rosrun roscpp_tutorials listener
 [ INFO] [1398449579.084779013]: I heard: [hello world 18]
 ```
 
+Here the `talker` app is sending messages to the `listener` app!
+
 ##Where to go from here?
 
 Guys at the BMW Car IT group have put tremendous effort into making ROS more readily available for ARM devices in the past year. You can add the ROS packages you need to the `gumstix-console-image.bb` like you did in the Build ROS section. I recommend exploring the [meta-ros](https://github.com/bmwcarit/meta-ros) tree to see what's available. However, while they are working hard to make more ROS packages available everyday, you may not find all the necessary packages ready to go in [meta-ros](https://github.com/bmwcarit/meta-ros). In such case, you can help out the project by creating a recipe for the package, or ask _nicely_ in https://github.com/bmwcarit/meta-ros/issues?state=open
