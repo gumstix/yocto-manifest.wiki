@@ -11,7 +11,7 @@ The Yocto Project allows the creation of custom Linux distributions for embedded
 * Gumstix COM (Overo, Duovero, Pepper): Your choice!
 * (Optional) Master ROS node: This could be your workstation or a 2nd Gumstix COM. ROS is a distributed system and usually robots are the clients. Note that this is optional. You can run both master and client nodes on a single Gumstix COM.
 
-##Getting ROS on your COM - Easy Way
+##Getting ROS on your COM
 There are two approaches. The Easy Way will set you up with the basic ROS environment with little effort. It will use the Gumstix Package repository to install ROS. Note that not all ROS packages are available from Gumstix package repository. So it is recommended that you also try the Expert Way in the following section to build your own image from scratch.
 
 ### Easy Way
@@ -39,7 +39,7 @@ There are two approaches. The Easy Way will set you up with the basic ROS enviro
 
 ### Expert Way
 After setting up the Gumstix Yocto Project repo, add these packages to gumstix-console-image.bb
-    ```
+
     packagegroup-ros-comm \
     python-wstool \
     python-email \
@@ -50,38 +50,36 @@ After setting up the Gumstix Yocto Project repo, add these packages to gumstix-c
     rospy-tutorials \
     roscpp-tutorials \
     screen \
-    ```
+
 and bitbake. Note that this works only on Ubuntu 12.04, 14.04, 14.10, and 15.04 until [this bug](https://github.com/bmwcarit/meta-ros/issues/291) is resolved.
 
 ##The Fun Part
 At this point you can boot the COM. Make sure these environment variables are set before you go further:
+
+    $ export ROS_ROOT=/opt/ros/hydro
+    $ export PATH=$PATH:/opt/ros/hydro/bin
+    $ export LD_LIBRARY_PATH=/opt/ros/hydro/lib
+    $ export PYTHONPATH=/opt/ros/hydro/lib/python2.7/site-packages
+    $ export ROS_MASTER_URI=http://<<Virtual Machine>>:11311
+    $ export CMAKE_PREFIX_PATH=/opt/ros/hydro
+    $ touch /opt/ros/hydro/.catkin
+
+On the master node (this could be your workstation or a Gumstix), run `roscore` and the `listener` program:
     ```
-    export ROS_ROOT=/opt/ros/hydro
-    export PATH=$PATH:/opt/ros/hydro/bin
-    export LD_LIBRARY_PATH=/opt/ros/hydro/lib
-    export PYTHONPATH=/opt/ros/hydro/lib/python2.7/site-packages
-    export ROS_MASTER_URI=http://<<Virtual Machine>>:11311
-    export CMAKE_PREFIX_PATH=/opt/ros/hydro
-    touch /opt/ros/hydro/.catkin
+    $ roscore
     ```
 
-On 1st `screen` window:
-```
-$ roscore
-```
+On another terminal:
+    ```
+    $ rosrun roscpp_tutorials listener
+    ```
 
-On 2nd `screen` window:
-```
-$ rosrun roscpp_tutorials listener
-```
+`roscore` is required for ROS nodes to communicate with one another. The `listener` app is a demo application which listens to `talker`.
 
-On 3rd `screen` window:
-Configure ROS environment variables
-
-And start a node!
-```
-$ rosrun roscpp-tutorials talker
-```
+On your COM, make sure to configure the ROS environment variables again as above, and then start the talker node!
+    ```
+    $ rosrun roscpp_tutorials talker
+    ```
 
 If all worked out well, you should see the following:
 
