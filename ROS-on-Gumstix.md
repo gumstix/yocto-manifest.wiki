@@ -16,7 +16,7 @@ There are two approaches. The Easy Way will set you up with the basic ROS enviro
 ### Easy Way
 1. Get the latest image from [Gumstix Getting Started](http://gumstix.org/getting-started-guide.html). Either XFCE or the console image will work. 
 
-2. Update meta data of the package repository
+2. Boot your COM, and update meta data of the package repository
 ```
 smart update
 ```
