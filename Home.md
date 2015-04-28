@@ -88,7 +88,9 @@ You can login as `root` without password.
 Ethernet connection is detected and eth0 is configured automatically. No additional steps are necessary.
 
 #For wireless connections, 
-Please modify /etc/wpa_supplicant/wpa_supplicant-wlan0.conf with your SSID and passphrase and reboot the machine. This will configure wlan0 with an IP. Sometimes it helps to use the external antenna for better performance. 
+Please modify /etc/wpa_supplicant/wpa_supplicant-wlan0.conf with your SSID and passphrase and reboot the machine. This will configure wlan0 with an IP. It is recommended to have the external antenna always connected.
+
+Note: If no SSID is given in the wpa_supplicant-wlan0.conf, the wlan0 will try to connect to any open network available and you might see it hopping from one network to another. 
 
 
 # Enabling Bluetooth for Overo
