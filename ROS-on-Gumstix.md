@@ -22,19 +22,19 @@ There are two approaches. The Easy Way will set you up with the basic ROS enviro
     ```
 
 1. Install ROS packages from the package repository
-```
-smart install \
-    packagegroup-ros-comm \
-    python-wstool \
-    python-email \
-    python-distutils \
-    git \
-    git-perltools \
-    python-rosinstall \
-    rospy-tutorials \
-    roscpp-tutorials \
-    screen \
-```
+    ```
+    smart install \
+        packagegroup-ros-comm \ 
+        python-wstool \
+        python-email \
+        python-distutils \
+        git \
+        git-perltools \
+        python-rosinstall \
+        rospy-tutorials \
+        roscpp-tutorials \
+        screen \
+    ```
 
 ### Expert Way
 After setting up the Gumstix Yocto Project repo, add these packages to gumstix-console-image.bb
