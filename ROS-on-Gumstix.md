@@ -65,21 +65,23 @@ At this point you can boot the COM. Make sure these environment variables are se
     touch /opt/ros/hydro/.catkin
 
 On the master node (this could be your workstation or a Gumstix), run `roscore` and the `listener` program:
-    ```
+```
     $ roscore
-    ```
+```
 
 On another terminal:
-    ```
+  
+```
     $ rosrun roscpp_tutorials listener
-    ```
+```
 
 `roscore` is required for ROS nodes to communicate with one another. The `listener` app is a demo application which listens to `talker`.
 
 On your COM, make sure to configure the ROS environment variables again as above, and then start the talker node!
-    ```
+
+```
     $ rosrun roscpp_tutorials talker
-    ```
+```
 
 If all worked out well, you should see the following:
 
