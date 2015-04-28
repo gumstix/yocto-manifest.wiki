@@ -130,7 +130,7 @@ root@duovero:~$ rosrun roscpp_tutorials listener
 [ INFO] [1398449579.084779013]: I heard: [hello world 18]
 ```
 
-Here the `talker` app is sending messages to the `listener` app!
+Here the `talker` app is sending messages to the `listener` app! In other words, the client node and the master node are communicating using the ROS framework.
 
 ##Where to go from here?
 
@@ -139,5 +139,3 @@ Guys at the BMW Car IT group have put tremendous effort into making ROS more rea
 ##Getting help
 - For meta-ros specific questions - [meta-ros](https://github.com/bmwcarit/meta-ros/issues)
 - For meta-gumstix (Gumstix Yocto Project) - [Gumstix Yocto Project](https://github.com/gumstix/Gumstix-YoctoProject-Repo)
-
-This should have laid the groundwork to use Gumstix in your ROS based
