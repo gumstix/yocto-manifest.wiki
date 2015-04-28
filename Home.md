@@ -95,8 +95,6 @@ Please modify /etc/wpa_supplicant/wpa_supplicant-wlan0.conf with your SSID and p
 ```
 $ systemctl enable bluetooth.service
 
-$ hciattach -s 115200 ttyO1 csr 115200 noflow
-
 $ hcitool scan #should reveal bluetooth devices in the vicinity
 ```
 
