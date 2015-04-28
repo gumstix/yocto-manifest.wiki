@@ -1,25 +1,18 @@
-This article should get users started with ROS (ROS.org) on Gumstix COMs.
+This article should get users started with ROS (ROS.org) on Gumstix COMs. The objective of this article is to introduce the ROS installation method using the Yocto Project framework to users who are already familiar with ROS in desktop environment.
 
 ## Why read on?
-* Integrate Gumstix based robots into your existing ROS based research team
-* Leverage the extensibility and the power to run Linux on robots such as [Gumstix AeroCore](https://store.gumstix.com/index.php/products/585/)
-* [Gumstix Linaro ROS image](http://wiki.gumstix.org/index.php?title=ROS) is not only outdated, but not the right way to run ROS on ARM devices anymore.
+Unlike x86 systems, running ROS on embedded devices like the Gumstix used to be a challenge. Different solutions and methods became available over time, but they were difficult to setup and/or maintain. This article presents a method that is maintainable, reproducible and standardized.
 
 ## Ingredients:
+* [Gumstix Yocto Project](https://github.com/gumstix/yocto-manifest)
+The Yocto Project allows the creation of custom Linux distributions for embedded systems, including Gumstix-based systems. 
+* [meta-ros](https://github.com/bmwcarit/meta-ros): Cross compiling ROS for ARM devices used to be out of question. The meta-ros layer, as a part of the Yocto Project framework, solves this problem by providing the ROS specific build framework for ARM devices.
 * [roscpp-tutorials](http://wiki.ros.org/roscpp_tutorials): Learning ROS with the roscpp_tutorials package is a great start - it attempts to show the features of ROS. 
-* [meta-ros](https://github.com/bmwcarit/meta-ros): Cross compiling ROS for ARM devices used to be out of question. To keep x86 compatibility while being relatively mobile, we had to use netbooks despite their weight and size. The meta-ros layer solves this problem by providing ROS specific build framework for ARM devices.
-* [Gumstix Yocto Project](https://github.com/gumstix/Gumstix-YoctoProject-Repo)
-    The Yocto Project allows the creation of custom linux distributions for embedded systems, including Gumstix-based systems. 
-* Gumstix COM (Overo, Duovero, Pepper)
+* Gumstix COM (Overo, Duovero, Pepper): Your choice!
 
 ##Getting ROS on your COM - Easy Way
-1. Get the latest image from [Gumstix Getting Started](http://gumstix.org/getting-started-guide.html). Either XFCE or the console image will work. The direct links of the stable console image are here: 
-```
-- MLO
-- u-boot.img
-- uImage
-- rootfs
-```
+1. Get the latest image from [Gumstix Getting Started](http://gumstix.org/getting-started-guide.html). Either XFCE or the console image will work. 
+
 2. Update meta data of the package repository
 ```
 smart update
