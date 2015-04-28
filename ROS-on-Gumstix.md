@@ -59,22 +59,7 @@ If you are familiar with Gumstix Yocto Project, add these packages to gumstix-co
 and bitbake. Note that this works only on Ubuntu 12.04 until [this bug](https://github.com/bmwcarit/meta-ros/issues/291) is resolved.
 
 ##The Fun Part
-At this point you can boot both the COM and the VM. 
-
-On Virtual Machine:
-```
-$ roscore
-$ rosrun roscpp-tutorials listener
-```
-
-On Duovero
-
-First bring up network
-```
-ifup eth0
-```
-
-Configure ROS environment variables
+At this point you can boot the COM. Make sure these environment variables are set before you go further:
 ```
 export ROS_ROOT=/opt/ros/hydro
 export PATH=$PATH:/opt/ros/hydro/bin
@@ -84,6 +69,19 @@ export ROS_MASTER_URI=http://<<Virtual Machine>>:11311
 export CMAKE_PREFIX_PATH=/opt/ros/hydro
 touch /opt/ros/hydro/.catkin
 ```
+
+On 1st `screen` window:
+```
+$ roscore
+```
+
+On 2nd `screen` window:
+```
+$ rosrun roscpp_tutorials listener
+```
+
+On 3rd `screen` window:
+Configure ROS environment variables
 
 And start a node!
 ```
@@ -116,7 +114,7 @@ root@duovero:~$  rosrun roscpp_tutorials talker
 [ INFO] [946685887.127192174]: hello world 18
 ```
 
-On your virtual box
+On your 3rd `screen` window:
 ```
 viki@c3po:~$ rosrun roscpp_tutorials listener
 [ INFO] [1398449577.583563416]: I heard: [hello world 3]
