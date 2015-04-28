@@ -116,7 +116,7 @@ root@duovero:~$  rosrun roscpp_tutorials talker
 
 On your 3rd `screen` window:
 ```
-viki@c3po:~$ rosrun roscpp_tutorials listener
+root@duovero:~$ rosrun roscpp_tutorials listener
 [ INFO] [1398449577.583563416]: I heard: [hello world 3]
 [ INFO] [1398449577.683447030]: I heard: [hello world 4]
 [ INFO] [1398449577.783366976]: I heard: [hello world 5]
