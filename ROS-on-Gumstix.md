@@ -109,7 +109,7 @@ root@duovero:~$  rosrun roscpp_tutorials talker
 [ INFO] [946685887.127192174]: hello world 18
 ```
 
-On your 3rd `screen` window:
+On your ROS master's terminal window:
 ```
 root@duovero:~$ rosrun roscpp_tutorials listener
 [ INFO] [1398449577.583563416]: I heard: [hello world 3]
