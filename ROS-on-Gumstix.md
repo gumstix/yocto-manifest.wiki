@@ -12,9 +12,9 @@ The Yocto Project allows the creation of custom Linux distributions for embedded
 * (Optional) Master ROS node: This could be your workstation or a 2nd Gumstix COM. ROS is a distributed system and usually robots are the clients. Note that this is optional. You can run both master and client nodes on a single Gumstix COM.
 
 ##Getting ROS on your COM
-There are two approaches. The Easy Way will set you up with the basic ROS environment with little effort. It will use the Gumstix Package repository to install ROS. Note that not all ROS packages are available from Gumstix package repository. So it is recommended that you also try the Expert Way in the following section to build your own image from scratch.
+There are two approaches. One-time, on-system setup will set you up with the basic ROS environment on your COM with little effort. It will use the Gumstix Package repository to install ROS. Note that not all ROS packages are available from Gumstix package repository. So it is recommended that you also try the Expert Way in the following section to build your own image from scratch.
 
-### Easy Way
+### One-time On-System Setup
 1. Get the latest image from [Gumstix Getting Started](http://gumstix.org/getting-started-guide.html). Either XFCE or the console image will work. 
 
 1. Boot your COM, and update meta data of the package repository
@@ -37,7 +37,7 @@ There are two approaches. The Easy Way will set you up with the basic ROS enviro
         screen \
     ```
 
-### Expert Way
+### Build an image from scratch
 After setting up the Gumstix Yocto Project repo, add these packages to gumstix-console-image.bb
 
     packagegroup-ros-comm \
@@ -51,7 +51,7 @@ After setting up the Gumstix Yocto Project repo, add these packages to gumstix-c
     roscpp-tutorials \
     screen \
 
-and bitbake. Note that this works only on Ubuntu 12.04, 14.04, 14.10, and 15.04 until [this bug](https://github.com/bmwcarit/meta-ros/issues/291) is resolved.
+and bitbake. Note that this is known to work only on Ubuntu 12.04, 14.04, 14.10, and 15.04 until [this bug](https://github.com/bmwcarit/meta-ros/issues/291) is resolved.
 
 ##The Fun Part
 At this point you can boot the COM. Make sure these environment variables are set before you go further:
@@ -88,25 +88,9 @@ If all worked out well, you should see the following:
 On your Gumstix COM
 ```
 root@duovero:~$  rosrun roscpp_tutorials talker
-[ INFO] [946685885.327387333]: hello world 0
-[ INFO] [946685885.427301895]: hello world 1
-[ INFO] [946685885.526972312]: hello world 2
 [ INFO] [946685885.626978428]: hello world 3
 [ INFO] [946685885.726984541]: hello world 4
 [ INFO] [946685885.826960135]: hello world 5
-[ INFO] [946685885.926935729]: hello world 6
-[ INFO] [946685886.027002874]: hello world 7
-[ INFO] [946685886.127192093]: hello world 8
-[ INFO] [946685886.226923546]: hello world 9
-[ INFO] [946685886.326929657]: hello world 10
-[ INFO] [946685886.427179908]: hello world 11
-[ INFO] [946685886.527216538]: hello world 12
-[ INFO] [946685886.627192135]: hello world 13
-[ INFO] [946685886.727167728]: hello world 14
-[ INFO] [946685886.827173840]: hello world 15
-[ INFO] [946685886.927179951]: hello world 16
-[ INFO] [946685887.027186062]: hello world 17
-[ INFO] [946685887.127192174]: hello world 18
 ```
 
 On your ROS master's terminal window:
@@ -115,19 +99,6 @@ root@duovero:~$ rosrun roscpp_tutorials listener
 [ INFO] [1398449577.583563416]: I heard: [hello world 3]
 [ INFO] [1398449577.683447030]: I heard: [hello world 4]
 [ INFO] [1398449577.783366976]: I heard: [hello world 5]
-[ INFO] [1398449577.883641536]: I heard: [hello world 6]
-[ INFO] [1398449577.985739907]: I heard: [hello world 7]
-[ INFO] [1398449578.084314888]: I heard: [hello world 8]
-[ INFO] [1398449578.183480497]: I heard: [hello world 9]
-[ INFO] [1398449578.284073752]: I heard: [hello world 10]
-[ INFO] [1398449578.383731430]: I heard: [hello world 11]
-[ INFO] [1398449578.484017273]: I heard: [hello world 12]
-[ INFO] [1398449578.584418804]: I heard: [hello world 13]
-[ INFO] [1398449578.683831420]: I heard: [hello world 14]
-[ INFO] [1398449578.784019012]: I heard: [hello world 15]
-[ INFO] [1398449578.884434399]: I heard: [hello world 16]
-[ INFO] [1398449578.986788764]: I heard: [hello world 17]
-[ INFO] [1398449579.084779013]: I heard: [hello world 18]
 ```
 
 Here the `talker` app is sending messages to the `listener` app! In other words, the client node and the master node are communicating using the ROS framework.
@@ -138,4 +109,4 @@ Guys at the BMW Car IT group have put tremendous effort into making ROS more rea
 
 ##Getting help
 - For meta-ros specific questions - [meta-ros](https://github.com/bmwcarit/meta-ros/issues)
-- For meta-gumstix (Gumstix Yocto Project) - [Gumstix Yocto Project](https://github.com/gumstix/Gumstix-YoctoProject-Repo)
+- For Gumstix Yocto Project - [Gumstix Yocto Project](https://github.com/gumstix/yocto-manifest)
