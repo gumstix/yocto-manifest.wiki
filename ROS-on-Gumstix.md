@@ -1,7 +1,10 @@
 This article should get users started with ROS (ROS.org) on Gumstix COMs. The objective of this article is to introduce the ROS installation method on the Gumstix using the Yocto Project framework to users who are already familiar with ROS in desktop environment.
 
 ## Why read on?
-Unlike x86 systems, running ROS on embedded devices like the Gumstix used to be a challenge. Different solutions and methods became available over time, but they were difficult to setup and/or maintain. This article presents a method that is maintainable, reproducible and standardized.
+Unlike x86 systems, running ROS on embedded devices like the Gumstix used to be a challenge. Different solutions and methods became available over time, but they were difficult to setup and/or maintain. This article presents a method that is maintainable, reproducible and standardized. After following this article, you will have done these followings:
+
+1. Use the Gumstix package repository to install ROS on an existing Gumstix Linux system, or use the Gumstix Yocto Project to build an image from scratch that includes ROS.
+2. Run a ROS demo application that talks across the network.
 
 ## Ingredients:
 * [Gumstix Yocto Project](https://github.com/gumstix/yocto-manifest)
