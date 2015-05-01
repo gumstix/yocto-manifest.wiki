@@ -16,7 +16,7 @@ $ gst-launch -v udpsrc port=5000 caps="application/x-rtp, media=(string)video, c
 ```
 You should see a video window. 
 
-##Encoding options
+##Encoding Options
 Additionally, you can modify the script in `/usr/bin/caspa-stream-raw` with the followings to change the encoding:
 
 ####THEORA
