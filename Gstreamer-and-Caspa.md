@@ -5,13 +5,14 @@ On the Overo COM with Caspa attached, run `smart update` to sync the repository 
 Then do `smart install caspa-streaming` to install gstreamer, plugins and a simple script that configures and initializes UDP streaming of raw video data to a host machine.
 
 Boot the COM. Once it is connected to network, run this command:
-```caspa-stream-raw [Host IP Address]```
+
+```$ caspa-stream-raw [Host IP Address]```
 
 The script [caspa-stream-raw](https://github.com/gumstix/meta-gumstix-extras/blob/cb94bd1cfa975710ad969efbffaccde6aaa9429e/recipes-extended/caspa-streaming/files/caspa-stream-raw) loads OMAP3 ISP modules, configures Caspa using media-ctl, and then uses Ggstreamer to broadcast images.
 
 On your workstation, where you will watch the video stream, run the followings:
-```
-gst-launch -v udpsrc port=5000 caps="application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)RAW, sampling=(string)YCbCr-4:2:2, depth=(string)8, width=(string)752, height=(string)480, colorimetry=(string)SMPTE240M, payload=(int)96" ! rtpvrawdepay ! xvimagesink
+``` 
+$ gst-launch -v udpsrc port=5000 caps="application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)RAW, sampling=(string)YCbCr-4:2:2, depth=(string)8, width=(string)752, height=(string)480, colorimetry=(string)SMPTE240M, payload=(int)96" ! rtpvrawdepay ! xvimagesink
 ```
 You should see a video window. 
 
@@ -29,8 +30,9 @@ media-ctl -V '"mt9v032 3-005c":0[SGRBG10 752x480], "OMAP3 ISP CCDC":2[SGRBG10 75
 LD_PRELOAD=/usr/lib/libv4l/v4l2convert.so gst-launch -v v4l2src device=/dev/video6 ! autoconvert ! theoraenc ! rtptheorapay ! udpsink host=[DESTINATION ADDRESS]
 ```
 
+Then on your host, run this:
 ```
-gst-launch -v udpsrc caps="[REPLACE WITH THE CAPS OUTPUT FROM ABOVE]" ! rtptheoradepay ! theoradec ! xvimagesink
+$ gst-launch -v udpsrc caps="[REPLACE WITH THE CAPS OUTPUT FROM ABOVE]" ! rtptheoradepay ! theoradec ! xvimagesink
 ```
 
 ####JPEG 
@@ -42,13 +44,14 @@ gst-launch -v udpsrc caps="[REPLACE WITH THE CAPS OUTPUT FROM ABOVE]" ! rtptheor
    gst-plugins-base-tcp
 ```
 
-Then from your Gumstix COM:
+From your Gumstix COM, replace the `gst-launch` call with this:
 ```
 gst-launch v4l2src device=/dev/video6 ! autoconvert ! jpegenc quality=30 ! multipartmux ! tcpserversink port=5000 
 ```
 
+Then on your host, run this:
 ```
-gst-launch tcpclientsrc host=[IP ADDRESS OF YOUR GUMSTIX COM] port=5000 ! multipartdemux ! jpegdec ! xvimagesink
+$ gst-launch tcpclientsrc host=[IP ADDRESS OF YOUR GUMSTIX COM] port=5000 ! multipartdemux ! jpegdec ! xvimagesink
 ```
 ##Display Frame Rate
 Replacing the last element `xvimagesink` with `fpsdisplaysink` shows load status overlayed on the screen. However the FPS remains at 0 and the number of dropped frame increases. Probably configuration issue. 
