@@ -12,24 +12,8 @@ will build all the relavent device tree blobs.
 [Reference](http://stackoverflow.com/questions/24660783/unable-to-compile-linux-dtb)
 
 
-## How to boot 3.17 kernel on Duovero.
-### Get DT compatible U-Boot
-Download the u-boot source from latest git repo:
-
-```
-git clone git://git.denx.de/u-boot.git
-```
-
-Prepare configuration for DuoVero:
-
-```
-make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- duovero_config
-```
-Make sure you have installed ARM cross compilers and compile the u-boot for DuoVero:
-```
-make CROSS_COMPILE=arm-linux-gnueabi-
-```
-Replace the u-boot image in the boot partition.
+## u-boot on overo/duovero/pepper.
+Information about getting the latest u-boot and building it can be found on the [Gumstix u-boot wiki](https://github.com/gumstix/u-boot/wiki)
 
 ###Download and compile DT kernel
 The 3.17 kernel supports DT(device tree). We can compile the omap4-duovero-parlor.dtb and put it in the rootfs/boot/ directory. Build the kernel zImage and put it in the rootfs/boot directory as well.
