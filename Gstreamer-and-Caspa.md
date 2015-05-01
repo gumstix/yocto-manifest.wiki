@@ -1,39 +1,24 @@
-The Overo image built with Gumstix Yocto Project 1.6 (Linux kernel 3.5), video streaming over the networking using the Caspa camera board and an Overo COM has been confirmed working. Note that this does not require DSP support. Also the Caspa will appear as `/dev/video6`. It looks like `video0` to `video5` seem to be registered for other video peripherals. 
+## Video Streaming with Caspa
+The Overo image built with Gumstix Yocto Project 1.7 (Linux kernel 3.17+), video streaming over the networking using the Caspa camera board and an Overo COM has been confirmed working. Related commit is [this](https://github.com/gumstix/meta-gumstix-extras/commit/cb94bd1cfa975710ad969efbffaccde6aaa9429e). Note that this does not require DSP support. Also the Caspa will appear as `/dev/video6`. It looks like `video0` to `video5` seem to be registered for other video peripherals. 
 
-On the Overo COM:
+On the Overo COM with Caspa attached, run `smart update` to sync the repository meta data with the Gumstix package repository.
+Then do `smart install caspa-streaming` to install gstreamer, plugins and a simple script that configures and initializes UDP streaming of raw video data to a host machine.
 
-`smart install` the followings:
+Boot the COM. Once it is connected to network, run this command:
+```caspa-stream-raw [Host IP Address]```
 
-```
- gstreamer 
- gst-plugins-good-video4linux2
- gst-plugins-bad-autoconvert
- gst-plugins-base-theora 
- gst-plugins-good-rtp
- gst-plugins-good-udp
-```
+The script [caspa-stream-raw](https://github.com/gumstix/meta-gumstix-extras/blob/cb94bd1cfa975710ad969efbffaccde6aaa9429e/recipes-extended/caspa-streaming/files/caspa-stream-raw) loads OMAP3 ISP modules, configures Caspa using media-ctl, and then uses Ggstreamer to broadcast images.
 
-Execute the following commands:
-
-##RAW
-```
-#Set the pipes
-media-ctl -r -l '"mt9v032 3-005c":0->"OMAP3 ISP CCDC":0[1], "OMAP3 ISP CCDC":2->"OMAP3 ISP preview":0[1], "OMAP3 ISP preview":1->"OMAP3 ISP resizer":0[1], "OMAP3 ISP resizer":1->"OMAP3 ISP resizer output":0[1]'
-
-#Set the formats
-media-ctl -V '"mt9v032 3-005c":0[SGRBG10 752x480], "OMAP3 ISP CCDC":2[SGRBG10 752x480], "OMAP3 ISP preview":1[UYVY 752x480], "OMAP3 ISP resizer":1[UYVY 752x480]'
-
-gst-launch -v v4l2src device=/dev/video6 ! rtpvrawpay ! udpsink host=[DESTINATION ADDRESS] port=5000
-```
-
-Then on your workstation, where you will watch video stream, run the followings:
+On your workstation, where you will watch the video stream, run the followings:
 ```
 gst-launch -v udpsrc port=5000 caps="application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)RAW, sampling=(string)YCbCr-4:2:2, depth=(string)8, width=(string)752, height=(string)480, colorimetry=(string)SMPTE240M, payload=(int)96" ! rtpvrawdepay ! xvimagesink
 ```
 You should see a video window. 
 
+##Encoding options
+Additionally, you can modify the script in `/usr/bin/caspa-stream-raw` with the followings to change the encoding:
 
-##THEORA
+###THEORA
 ```
 #Set the pipes
 media-ctl -r -l '"mt9v032 3-005c":0->"OMAP3 ISP CCDC":0[1], "OMAP3 ISP CCDC":2->"OMAP3 ISP preview":0[1], "OMAP3 ISP preview":1->"OMAP3 ISP resizer":0[1], "OMAP3 ISP resizer":1->"OMAP3 ISP resizer output":0[1]'
@@ -48,7 +33,7 @@ LD_PRELOAD=/usr/lib/libv4l/v4l2convert.so gst-launch -v v4l2src device=/dev/vide
 gst-launch -v udpsrc caps="[REPLACE WITH THE CAPS OUTPUT FROM ABOVE]" ! rtptheoradepay ! theoradec ! xvimagesink
 ```
 
-##JPEG 
+###JPEG 
 `smart install` the followings:
 ```
    gst-plugins-base-videorate
