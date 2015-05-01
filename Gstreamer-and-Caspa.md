@@ -18,7 +18,7 @@ You should see a video window.
 ##Encoding options
 Additionally, you can modify the script in `/usr/bin/caspa-stream-raw` with the followings to change the encoding:
 
-###THEORA
+####THEORA
 ```
 #Set the pipes
 media-ctl -r -l '"mt9v032 3-005c":0->"OMAP3 ISP CCDC":0[1], "OMAP3 ISP CCDC":2->"OMAP3 ISP preview":0[1], "OMAP3 ISP preview":1->"OMAP3 ISP resizer":0[1], "OMAP3 ISP resizer":1->"OMAP3 ISP resizer output":0[1]'
@@ -33,7 +33,7 @@ LD_PRELOAD=/usr/lib/libv4l/v4l2convert.so gst-launch -v v4l2src device=/dev/vide
 gst-launch -v udpsrc caps="[REPLACE WITH THE CAPS OUTPUT FROM ABOVE]" ! rtptheoradepay ! theoradec ! xvimagesink
 ```
 
-###JPEG 
+####JPEG 
 `smart install` the followings:
 ```
    gst-plugins-base-videorate
