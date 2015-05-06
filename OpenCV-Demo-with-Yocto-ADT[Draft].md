@@ -60,7 +60,8 @@ Add ` http://downloads.yoctoproject.org/releases/eclipse-plugin/1.7.1/kepler` an
 ### Use the SDK with Eclipse
 You will compile and remote debug a simple C++ program. The program will rotate a JPEG file. And it will be using OpenCV. 
 
-##Create a "Hello World C++ Autotools Project" based on "Yocto Project ADT Autotools Project".
+##Create a C++ Autotools Project
+In Eclipse, create a "Hello World C++ Autotools Project" based on "Yocto Project ADT Autotools Project".
 Here we will cheat a little by creating a Hello World Autotools Project as the basis of our little image rotation program.
 
 1. File -> New -> C++ Project
@@ -106,6 +107,8 @@ int main()
 }
 
 ```
+
+6. Build!
 
 ##Create a C++ project
 Yocto SDK support CMake and Autotools based projects only. If your project is based on either of the two, it will save a bit of manual configuration. For example, the Yocto SDK pre-configures the remote launch mode to the Legacy Remote Create Process Launcher. However we will create a simple C/C++ project. 
