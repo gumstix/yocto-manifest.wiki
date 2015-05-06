@@ -1,10 +1,16 @@
 For full length instruction, take a look at the Yocto Development Manual [1].
 
-## Installing Yocto SDK with sysroot
-You can either download the SDK from Gumstix website or generate (`bitbake`) the SDK. You can choose between the two options based on these differences: 
+Having the ability to cross-compile for Gumstix COMs right on your workstation is the recommended method over natively compiling codes on the device. This article describes how to obtain, install and use the Yocto SDK.
 
-- Either you download or build the SDK by yourself, you will get the same set of tool-chains. This includes cross compiler, debugger, package manager, and etc...
+## Installing Yocto SDK with Gumstix sysroot
+You can either download the SDK from Gumstix website or generate (`bitbake`) the SDK. The methods mentioned in this article will ensure you get the SDK that is fully compatible with the Gumstix Yocto image you are presently using. 
+
+You can choose between the two options based on these differences: 
+
+- Whether you download the SDK from Gumstix website or build the SDK by yourself, you will get the same set of tool-chains. This includes cross compiler, debugger, package manager, and etc...
 - If you download the SDK, the only way to install extra packages (such as OpenCV development libraries) into the sysroot will be through the package manager. Currently this method does not work well. If you build your own SDK, you can simply add the libraries and packages you need into the image such as `gumstix-console-image.bb` and they will be available in your SDK. 
+
+There are other ways to obtains the SDK. For example, you can download it from the Yocto Project website. In such case, the SDK is not fully compatible with Gumstix devices. It lacks libraries and headers specific to Gumstix Yocto image.
 
 ###To download the SDK:
 You can grab the latest SDK from [here](www.gumstix.com). Choose the SDK based on the image you are targeting. For example, if you are developing on the Gumstix XFCE desktop image, make sure to download the SDK that corresponds to it.  
@@ -21,13 +27,12 @@ You will find the SDK installer in `build/tmp/sdk/`.
 
 ###Install the SDK
 ```
-$ .poky-eglibc-x86_64-gumstix-console-imge-armv7a-vfp-neon-toolchain-1.6.1.sh
-Enter target directory for SDK (default: /opt/poky/1.6.1):
+$ .poky-nas-glibc-x86_64-gumstix-console-image-cortexa8hf-vfp-neon-toolchain-1.7.2.sh
+Enter target directory for SDK (default: /opt/poky/1.7.2):
 ```
 
 ### Setting up Eclipse IDE for Yocto Development
 
-Install Gumstix Yocto Project Toolchains [download]
 Install Eclipse Kepler - the latest supported version
 Install these plugins:
 ```
@@ -45,12 +50,23 @@ Programming Languages
 - C/C++ Development Tools
 ```
 Install Eclipse Yocto Plug-in
-Add `http://downloads.yoctoproject.org/releases/eclipse-plugin/1.6/kepler` and install the followings:
+Add ` http://downloads.yoctoproject.org/releases/eclipse-plugin/1.7.1/kepler` and install the followings:
 ```
 - Yocto Project ADT Plug-in 
 - Yocto Project Bitbake Commander Plug-in
 - Yocto Project Documentation plug-in
 ```
+
+### Use the SDK with Eclipse
+You will compile and remote debug a simple C++ program. The program will rotate a JPEG file. And it will be using OpenCV. 
+
+##Create a "Hello World C++ Autotools Project" based on "Yocto Project ADT Autotools Project".
+Here we will cheat a little by creating a Hello World Autotools Project as the basis of our little image rotation program.
+
+1. File -> New -> C++ Project
+2. Choose "Hello World C++ Autotools Project" under "Yocto Project ADT Autotools Project". Give it a project name.
+3. Check that the SDK environment variables have been properly added. Go to "Properties" of your project, and navigate to "Environment" in "C/C++ Build" menu. You should see the variables defined in the "environment-setup-cortexa8hf-vfp-neon-poky-linux-gnueabi" file from your SDK install path.
+4. Configure the project. 
 
 ##Create a C++ project
 Yocto SDK support CMake and Autotools based projects only. If your project is based on either of the two, it will save a bit of manual configuration. For example, the Yocto SDK pre-configures the remote launch mode to the Legacy Remote Create Process Launcher. However we will create a simple C/C++ project. 
