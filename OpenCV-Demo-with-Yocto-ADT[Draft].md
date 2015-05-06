@@ -66,7 +66,46 @@ Here we will cheat a little by creating a Hello World Autotools Project as the b
 1. File -> New -> C++ Project
 2. Choose "Hello World C++ Autotools Project" under "Yocto Project ADT Autotools Project". Give it a project name.
 3. Check that the SDK environment variables have been properly added. Go to "Properties" of your project, and navigate to "Environment" in "C/C++ Build" menu. You should see the variables defined in the "environment-setup-cortexa8hf-vfp-neon-poky-linux-gnueabi" file from your SDK install path.
-4. Configure the project. 
+4. Update your Makefile.am to include OpenCV libary. Include the OpenCV header directories and link the libraries. Be sure to check the path matches to your install location.
+```
+AM_CPPFLAGS = -I/opt/poky/1.7.2/sysroots/cortexa8hf-vfp-neon-poky-linux-gnueabi/usr/include/ \
+			  -I/opt/poky/1.7.2/sysroots/cortexa8hf-vfp-neon-poky-linux-gnueabi/usr/include/opencv2 \
+			  -I/opt/poky/1.7.2//sysroots/cortexa8hf-vfp-neon-poky-linux-gnueabi/usr/include/opencv
+AM_LDFLAGS = -lopencv_core -lopencv_imgproc -lopencv_highgui
+```
+
+You will have to regenerate Autotools scripts by running "Invoke Autoreconf" in the context menu of your project.
+
+5. Replace "Hello World" with the following:
+```
+#include <opencv2/opencv.hpp>
+#include <opencv2/imgproc/imgproc.hpp>
+#include <opencv2/highgui/highgui.hpp>
+
+using namespace cv;
+using namespace std;
+
+Mat rotate(Mat src, double angle)
+{
+    Mat dst;
+    Point2f pt(src.cols/2., src.rows/2.);
+    Mat r = getRotationMatrix2D(pt, angle, 1.0);
+    warpAffine(src, dst, r, Size(src.cols, src.rows));
+    return dst;
+}
+
+int main()
+{
+    Mat src = imread("/home/root/lena.jpg");
+
+    Mat dst;
+    dst = rotate(src, 10);
+
+    imwrite("/home/root/lena_rotated.jpg", dst);
+    return 0;
+}
+
+```
 
 ##Create a C++ project
 Yocto SDK support CMake and Autotools based projects only. If your project is based on either of the two, it will save a bit of manual configuration. For example, the Yocto SDK pre-configures the remote launch mode to the Legacy Remote Create Process Launcher. However we will create a simple C/C++ project. 
