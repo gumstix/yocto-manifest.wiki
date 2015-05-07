@@ -2,9 +2,14 @@ Cross-compiling for Gumstix COMs right on your workstation is the desired method
 For the full length reference of the Yocto Project development environment, take a look at the [Yocto Project Application Developer's Guide](http://www.yoctoproject.org/docs/1.7.1/adt-manual/adt-manual.html).
 
 ## Preparing your Gumstix COM for application development
-Eclipse supports Target Communication Framework (TCF). TCF allows remote debugging as well as system resource monitoring and remote file access. TCF Agent has to be running on the target system to work. Add "eclipse-debug" to "EXTRA_IMAGE_FEATURES" in "conf/local.conf" to include it on your image. Or you can install it on your COM from Gumstix package repository by running this:
+Eclipse supports Target Communication Framework (TCF). TCF allows remote debugging as well as system resource monitoring and remote file access. TCF Agent has to be running on the target system to work. Add `eclipse-debug` to `EXTRA_IMAGE_FEATURES` in `conf/local.conf` to include it on your image. Or you can install it on your COM from Gumstix package repository by running this:
 
 ```$ smart install packagegroup-core-eclipse-debug``` 
+
+Additionally, you can install OpenCV at this point to use it later in the example application:
+```$ smart install libopencv-imgproc2.4```
+
+This will install the OpenCV core and the image processing library.
 
 ## Installing Yocto SDK with Gumstix sysroot
 You can either download the SDK from Gumstix website or generate (`bitbake`) the SDK. The methods mentioned in this article will ensure you get the SDK that is fully compatible with the Gumstix Yocto image you are presently using. 
@@ -20,7 +25,7 @@ There are other ways to obtains the SDK. For example, you can download it from t
 You can grab the latest SDK from [here](www.gumstix.com). Choose the SDK based on the image you are targeting. For example, if you are developing on the Gumstix XFCE desktop image, make sure to download the SDK that corresponds to it.  
 
 ###To generate the SDK by yourself:
-
+Before you generate the SDK, please add `eclipse-debug` to `EXTRA_IMAGE_FEATURES` in `local.conf`. This will include remote debugging tools for Eclipse integration.
 ```
 $ bitbake gumstix-console-image -c populate_sdk
 ```
