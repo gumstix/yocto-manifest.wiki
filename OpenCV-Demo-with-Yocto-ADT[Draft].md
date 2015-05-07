@@ -2,6 +2,9 @@ For full length instruction, take a look at the Yocto Development Manual [1].
 
 Having the ability to cross-compile for Gumstix COMs right on your workstation is the recommended method over natively compiling codes on the device. This article describes how to obtain, install and use the Yocto SDK.
 
+## Preparing your Gumstix COM for application development
+Eclipse supports Target Communication Framework (TCF). TCF allows remote debugging as well as system resource monitoring and remote file access. TCF Agent has to be running on the target system for this to work. Add "eclipse-debug" to "EXTRA_IMAGE_FEATURES" in "conf/local.conf".
+
 ## Installing Yocto SDK with Gumstix sysroot
 You can either download the SDK from Gumstix website or generate (`bitbake`) the SDK. The methods mentioned in this article will ensure you get the SDK that is fully compatible with the Gumstix Yocto image you are presently using. 
 
@@ -182,12 +185,7 @@ The ability to remotely deploy and debug applications is just as useful as using
 1. Go to Run -> Debug Configurations. 
 2. Double click on `C/C++ Remote Application` to create a new configuration
 3. Under Main, create a new connection with your Gumstix COM's IP address. And fill out Project, C/C++ Application and Remote Absolute File Path for C/C++ Application.
-4. Under Debugger, click on Select Other and choose `Legacy Remote Create Process Launcher`. Also provide the full path to the cross GDB. For example:
-```
-/opt/poky/1.6.1/sysroots/x86_64-pokysdk-linux/usr/bin/arm-poky-linux-gnueabi/arm-poky-linux-gnueabi-gdb
-```
-## Start with Yocto Project Hello World Sample Program
-Create a new project based on the Hello World from Yocto Project ADT CMake Project in  File -> New -> C Project
+
 Configure a new connection to the target (COM) in C/C++ Remote Application from Run -> Debug Configurations. Make sure you use TCF as the protocol.
 
 ##WIP - 
