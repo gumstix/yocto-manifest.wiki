@@ -1,4 +1,4 @@
-Having the ability to cross-compile for Gumstix COMs right on your workstation is the recommended method over natively compiling codes on the device. This article describes how to obtain, install and use the Yocto SDK.
+Cross-compiling for Gumstix COMs right on your workstation is the desired method over natively compiling codes on the device. This article describes how to obtain, install and use the Yocto SDK.
 For the full length reference of the Yocto Project development environment, take a look at the [Yocto Project Application Developer's Guide](http://www.yoctoproject.org/docs/1.7.1/adt-manual/adt-manual.html).
 
 ## Preparing your Gumstix COM for application development
