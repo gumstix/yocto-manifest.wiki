@@ -9,6 +9,8 @@ Eclipse supports Target Communication Framework (TCF). TCF allows remote debuggi
 Additionally, you can install OpenCV at this point to use it later in the example application:
 ```$ smart install libopencv-imgproc2.4```
 
+Or add `opencv-core` and `opencv-imgproc` in your image before bitbaking it.
+
 This will install the OpenCV core and the image processing library.
 
 ## Installing Yocto SDK with Gumstix sysroot
