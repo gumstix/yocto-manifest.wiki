@@ -1,12 +1,9 @@
 Cross-compiling and remote debugging for Gumstix COMs right on your workstation is the desired method to do application development. This article describes how to obtain, install and use the cross development kit - Yocto SDK.
 
-## Installing Yocto SDK with Gumstix sysroot
+## Getting Yocto SDK with Gumstix sysroot
 You can download the SDK from [Gumstix website](http://gumstix-yocto.s3.amazonaws.com/sdk.sh). It is built based on the `gumstix-console-image`. It contains the same tool-chains used to build the image.
 
 Pro Tip: You can run `bitbake gumstix-console-image -c populate_sdk` to create your own SDK.
-
-###Download the SDK:
-You can grab the latest SDK from [here](http://gumstix-yocto.s3.amazonaws.com/sdk.sh). Choose the SDK based on the image you are targeting. For example, if you are developing on the Gumstix XFCE desktop image, make sure to download the SDK that corresponds to it.  
 
 ###Install the SDK
 ```
