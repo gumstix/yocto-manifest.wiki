@@ -6,14 +6,9 @@ You can download the SDK from [Gumstix website](http://gumstix-yocto.s3.amazonaw
 
 Pro Tip: You can run `bitbake gumstix-console-image -c populate_sdk` to create your own SDK.
 
-###To download the SDK:
-You can grab the latest SDK from [here](www.gumstix.com). Choose the SDK based on the image you are targeting. For example, if you are developing on the Gumstix XFCE desktop image, make sure to download the SDK that corresponds to it.  
+###Download the SDK:
+You can grab the latest SDK from [here](http://gumstix-yocto.s3.amazonaws.com/sdk.sh). Choose the SDK based on the image you are targeting. For example, if you are developing on the Gumstix XFCE desktop image, make sure to download the SDK that corresponds to it.  
 
-###To generate the SDK by yourself:
-Before you generate the SDK, please add `eclipse-debug` to `EXTRA_IMAGE_FEATURES` in `local.conf`. This will include remote debugging tools for Eclipse integration.
-```
-$ bitbake gumstix-console-image -c populate_sdk
-```
 ###Install the SDK
 ```
 $ .poky-glibc-x86_64-gumstix-console-image-cortexa8hf-vfp-neon-toolchain-1.7.2.sh
@@ -38,8 +33,58 @@ int main(void)
 
 Now we can compile it:
 ```
-$make helloworld
+$ make helloworld
 ```
 
 You should notice the output binary.
+```
+$ ls
+helloworld  helloworld.c
+```
 
+###Start Remote Debug
+Copy the binary over to your Gumstix COM:
+```
+$ scp helloworld root@overo.local:/usr/bin/helloworld
+```
+
+Start the GDB server on your COM:
+```
+root@overo:~# gdbserver localhost:2345 /usr/bin/helloworld
+
+Process /usr/bin/helloworld created; pid = 1896
+Listening on port 2345
+```
+
+From your host machine (workstation), you can run cross-gdb:
+```
+$ arm-poky-linux-gnueabi-gdb helloworld
+```
+
+If `arm-poky-linux-genuabi-gdb` is not found, be sure to source the SDK environment file again.
+
+### Connect to the Remote GDB Server
+Now you can connect GDB to the GDB Server running on the COM. Type the following command from GDB using your COM's IP address:
+```
+(gdb) target remote 192.168.1.125:2345
+```
+### Use the Remote Debugger
+We can put a breakpoint at `main()`:
+```
+(gdb) break main
+Breakpoint 1 at 0x82f4: file helloworld.c, line 4.
+```
+
+It will then stop at main():
+```
+(gdb) continue
+continue
+Continuing.
+
+Breakpoint 1, main () at helloworld.c:4
+4          printf ("Hello World!\n");
+(gdb) 
+```
+
+###References
+* [Yocto Developer's Manual - Debugging With the GNU Project Debugger (GDB) Remotely](http://www.yoctoproject.org/docs/1.7/dev-manual/dev-manual.html#platdev-gdb-remotedebug-setup)
