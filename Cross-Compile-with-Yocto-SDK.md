@@ -64,7 +64,8 @@ debug-types  -Wl,-O1 -Wl,--hash-style=gnu -Wl,--as-needed  helloworld.c   -o hel
 
 The magical `make` expands to this command because it is using the SDK environment variables which you sourced earlier:
 ```
-* CC="arm-poky-linux-gnueabi-gcc  -march=armv7-a -mthumb-interwork -mfloat-abi=hard -mfpu=neon -mtune=cortex-a8 --sysroot=$SDKTARGETSYSROOT"
+* CC="arm-poky-linux-gnueabi-gcc  -march=armv7-a -mthumb-interwork -mfloat-abi=hard -mfpu=neon -mtune=cortex-a8 
+  --sysroot=$SDKTARGETSYSROOT"
 * SDKTARGETSYSROOT=/home/workspace/sdk/sysroots/cortexa8hf-vfp-neon-poky-linux-gnueabi
 * CFLAGS=" -O2 -pipe -g -feliminate-unused-debug-types"
 * LDFLAGS="-Wl,-O1 -Wl,--hash-style=gnu -Wl,--as-needed"
