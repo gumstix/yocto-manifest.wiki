@@ -101,6 +101,7 @@ If `arm-poky-linux-genuabi-gdb` is not found, be sure to source the SDK environm
 ### Connect to the Remote GDB Server
 Now you can connect GDB to the GDB Server running on the COM. Type the following command from GDB using your COM's IP address:
 ```
+#Substitute the ip address '192.168.1.125' with your COM's address
 (gdb) target remote 192.168.1.125:2345
 ```
 ### Use the Remote Debugger
