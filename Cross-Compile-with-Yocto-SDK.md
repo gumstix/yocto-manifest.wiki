@@ -3,13 +3,41 @@ Cross-compiling and remote debugging for Gumstix COMs right on your workstation 
 ###Get Yocto SDK with Gumstix sysroot
 You can download the SDK from [Gumstix website](http://gumstix-yocto.s3.amazonaws.com/sdk.sh). It is built based on the `gumstix-console-image`. It contains the same tool-chains used to build the image.
 
+We will create a directory called `workspace` where you will not only install the SDK, but also compile the example code in. Choose a convenient location for you.
+
+```
+$ mkdir workspace
+$ cd workspace
+$ wget http://gumstix-yocto.s3.amazonaws.com/sdk.sh
+```
 Pro Tip: You can run `bitbake gumstix-console-image -c populate_sdk` to create your own SDK.
 
 ###Install the SDK
+
+Within the `workspace` directory, let's install the SDK:
+
 ```
-$ .poky-glibc-x86_64-gumstix-console-image-cortexa8hf-vfp-neon-toolchain-1.7.2.sh
-Enter target directory for SDK (default: /opt/poky/1.7.2):
+#Install it to `workspace/sdk`
+$ ./sdk.sh
+
+Enter target directory for SDK (default: /opt/poky/1.7.2): ~/home/workspace/sdk/
 ```
+###Setting up the environment
+You will notice these files in the `workspace/sdk` directory:
+```
+* environment-setup-cortexa8hf-vfp-neon-poky-linux-gnueabi
+* site-config-cortexa8hf-vfp-neon-poky-linux-gnueabi
+* sysroots
+* version-cortexa8hf-vfp-neon-poky-linux-gnueabi
+```
+
+The first file is the environment setup file which exports important paths and variables. And the `sysroots` directory contains the target and the host system root file systems.
+
+Before we can use the SDK, you need to source the environment:
+```
+$ source sdk/environment-setup-cortexa8hf-vfp-neon-poky-linux-gnueabi
+```
+
 
 ###Compile Hello World
 Firstly, source the SDK environment file found in your install directory:
