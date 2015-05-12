@@ -196,53 +196,6 @@ The ability to remotely deploy and debug applications is just as useful as using
 
 Configure a new connection to the target (COM) in C/C++ Remote Application from Run -> Debug Configurations. Make sure you use TCF as the protocol.
 
-##WIP - 
-
-Installing extra packages into sysroot
--Under development- Install packages using OPKG from an IPK package repository:
-Switch to super user `sudo -i` because otherwise you can't do any file operation to modify the SDK.
-
-Source the environment
-```
-$ source environment-setup-armv7a-vfp-neon-poky-linux-gnueabi
-```
-
-Create package repository configuration file
-```
-#repo.conf
-
-src/gz armv7   file:////media/Build/master/build/tmp/deploy/ipk/armv7avfp-neon
-src/gz duovero file:////media/Build/master/build/tmp/deploy/ipk/duovero
-src/gz all     file:////media/Build/master/build/tmp/deploy/ipk/all
-src/gz x86_64  file:////media/Build/master/build/tmp/deploy/ipk/x86_64-nativesdk
-
-arch all              100
-arch armv7a-vfp-neon  110
-arch duovero          120
-arch x86_64-nativesdk 130
-```
-
-Update the repository - note opkg-cl tool is included in the SDK
-```
-$ opkg-cl -f repo.conf -o /opt/poky/1.6.1/sysroots/armv7a-vfp-neon-poky-linux-gnueabi/ update
-```
-
-To install packages, you need to provide the full name
-```
-$ opkg-cl -f repo.conf -o /opt/poky/1.6.1/sysroots/armv7a-vfp-neon-poky-linux-gnueabi/ install libglade
-Unknown package 'libglade'
-Collected package 'libglade'.
-Collected errors:
- * opkg_install_cmd: Cannot install package libglade.
-$ opkg-cl -f repo.conf -o /opt/poky/1.6.1/sysroots/armv7a-vfp-neon-poky-linux-gnueabi/ list | grep libglade
-libglade-2.0-0 - 2.6.4-r5 - Runtime support for the GTK+ interface builder Runtime support 
-libglade-2.0-data - 2.6.4-r5 - Runtime support for the GTK+ interface builder Runtime support
-libglade-2.0-dbg - 2.6.4-r5 - Runtime support for the GTK+ interface builder - Debugging files Runtime
-libglade-2.0-dev - 2.6.4-r5 - Runtime support for the GTK+ interface builder - Development files
-
-$ opkg-cl -f repo.conf -o /opt/poky/1.6.1/sysroots/armv7a-vfp-neon-poky-linux-gnueabi/ install libglade-2.0-0
-Installing libglade-2.0-0 (2.6.4-r5) to root...
-
 Get Target Communication Framework Agent (TCF-Agent) on your Gumstix COM
 TCF-Agent is a background process that runs as a systemd service and it allows Eclipse to establish a remote debug session. For debug a remote application to work, you will also need network connectivity. Note the IP address. 
 ```
