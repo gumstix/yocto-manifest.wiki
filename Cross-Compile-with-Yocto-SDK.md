@@ -34,7 +34,9 @@ $ make helloworld
 
 The output of the above is:
 ```
-arm-poky-linux-gnueabi-gcc  -march=armv7-a -mthumb-interwork -mfloat-abi=hard -mfpu=neon -mtune=cortex-a8 --sysroot=/opt/poky/1.7.2/sysroots/cortexa8hf-vfp-neon-poky-linux-gnueabi  -O2 -pipe -g -feliminate-unused-debug-types  -Wl,-O1 -Wl,--hash-style=gnu -Wl,--as-needed  helloworld.c   -o helloworld
+arm-poky-linux-gnueabi-gcc  -march=armv7-a -mthumb-interwork -mfloat-abi=hard -mfpu=neon -mtune=cortex-a8
+--sysroot=/opt/poky/1.7.2/sysroots/cortexa8hf-vfp-neon-poky-linux-gnueabi  -O2 -pipe -g -feliminate-unused
+debug-types  -Wl,-O1 -Wl,--hash-style=gnu -Wl,--as-needed  helloworld.c   -o helloworld
 ```
 
 You should notice the output binary.
