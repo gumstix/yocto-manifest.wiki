@@ -121,47 +121,6 @@ int main()
 
 6. Build!
 
-##Create a C++ project
-Yocto SDK support CMake and Autotools based projects only. If your project is based on either of the two, it will save a bit of manual configuration. For example, the Yocto SDK pre-configures the remote launch mode to the Legacy Remote Create Process Launcher. However we will create a simple C/C++ project. 
-
-1. File -> New -> C++ Project
-2. Choose Empty Project under Executable. Give it a project name. Make sure to choose Cross GCC as the toolchains. 
-3. Click Next until you are prompted to configure the Cross GCC path and prefix
-Cross compiler prefix: arm-poky-linux-gnueabi-
-Cross compiler path: /opt/poky/1.6.1/sysroots/x86_64-pokysdk-linux/usr/bin/arm-poky-linux-gnueabi
-
-4. Create a main.cpp 
-This example OpenCV application will rotate the image of Lena Soderberg 10 degrees. 
-```
-#include <opencv2/highgui/highgui.hpp>
-#include <opencv2/imgproc/imgproc.hpp>
-#include <iostream>
-
-using namespace cv;
-using namespace std;
-
-Mat rotate(Mat src, double angle)
-{
-    Mat dst;
-    Point2f pt(src.cols/2., src.rows/2.);
-    Mat r = getRotationMatrix2D(pt, angle, 1.0);
-    warpAffine(src, dst, r, Size(src.cols, src.rows));
-    return dst;
-}
-
-int main()
-{
-    Mat src = imread("/home/root/lena.jpg");
-
-    Mat dst;
-    dst = rotate(src, 10);
-
-    imwrite("/home/root/lena_rotated.jpg", dst);
-    return 0;
-}
-
-```
-
 ## Set Compiler Settings
 From Project Properties, go to Settings under C/C++ Build.
 
