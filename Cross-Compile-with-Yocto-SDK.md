@@ -40,11 +40,6 @@ $ source sdk/environment-setup-cortexa8hf-vfp-neon-poky-linux-gnueabi
 
 
 ###Compile Hello World
-Firstly, source the SDK environment file found in your install directory:
-```
-$ source environment-setup-cortexa8hf-vfp-neon-poky-linux-gnueabi
-```
-
 Let's create an empty file `helloworld.c` and paste the following in:
 ```
 #include <stdio.h>
@@ -65,6 +60,14 @@ The output of the above is:
 arm-poky-linux-gnueabi-gcc  -march=armv7-a -mthumb-interwork -mfloat-abi=hard -mfpu=neon -mtune=cortex-a8
 --sysroot=/opt/poky/1.7.2/sysroots/cortexa8hf-vfp-neon-poky-linux-gnueabi  -O2 -pipe -g -feliminate-unused
 debug-types  -Wl,-O1 -Wl,--hash-style=gnu -Wl,--as-needed  helloworld.c   -o helloworld
+```
+
+The magical `make` expands to this command because it is using the SDK environment variables which you sourced earlier:
+```
+* CC="arm-poky-linux-gnueabi-gcc  -march=armv7-a -mthumb-interwork -mfloat-abi=hard -mfpu=neon -mtune=cortex-a8 --sysroot=$SDKTARGETSYSROOT"
+* SDKTARGETSYSROOT=/home/workspace/sdk/sysroots/cortexa8hf-vfp-neon-poky-linux-gnueabi
+* CFLAGS=" -O2 -pipe -g -feliminate-unused-debug-types"
+* LDFLAGS="-Wl,-O1 -Wl,--hash-style=gnu -Wl,--as-needed"
 ```
 
 You should notice the output binary.
