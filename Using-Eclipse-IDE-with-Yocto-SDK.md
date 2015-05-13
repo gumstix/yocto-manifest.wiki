@@ -60,6 +60,8 @@ Configure a new connection to the target (COM) in C/C++ Remote Application from 
 
 ![Eclipse Yocto Debug Configuration](http://media.gumstix.com/tutorials/eclipse-yocto/yocto-eclipse-04.png)
 
+Once you click on the `Debug` button, Eclipse will switch to the debug perspective, and upload a copy of spidev-test binary to the COM to start a remote debugging session.
+
 If you run into an issue such as `Could not determine GDB version using command: gdb --version`, manually set cross GDB. Change `GDB debugger` to `arm-poky-linux-gnueabi-gdb` from `gdb`:
 
 ![Eclipse Yocto Debug GDBS](http://media.gumstix.com/tutorials/eclipse-yocto/yocto-eclipse-05.png)
