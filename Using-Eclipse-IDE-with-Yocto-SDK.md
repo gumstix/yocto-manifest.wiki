@@ -44,10 +44,10 @@ Yocto SDK's Eclipse plugin supports CMake and Autotools Projects. It is possible
 
 Then you can copy and paste the [spidev_test.c](https://www.kernel.org/doc/Documentation/spi/spidev_test.c) code into `spidev_test.c`. Note that the code is including headers such as `sys/ioctl.h` and `linux/spi/spidev.h`. You will find these files within the sysroot of your SDK install directory.
 
+![Eclipse Yocto Build](http://media.gumstix.com/tutorials/eclipse-yocto/yocto-eclipse-06.png)
+
 ## Build!
 You can click on the `Build` button. It should build with no errors. 
-
-![Eclipse Yocto Build](http://media.gumstix.com/tutorials/eclipse-yocto/yocto-eclipse-06.png)
 
 ## Debug Remotely with Eclipse
 The ability to remotely deploy and debug applications is just as useful as using powerful workstations to cross-compile code. 
