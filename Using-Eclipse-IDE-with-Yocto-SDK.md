@@ -22,6 +22,11 @@ Programming Languages
 - C/C++ Autotools Support
 - C/C++ Development Tools
 ```
+
+Additionally, let's check the Yocto SDK environment variables have been imported. Go to proferences -> C/C++ -> BUild. Under `Environment`, it should look like below:
+
+![Eclipse Yocto Environments](http://media.gumstix.com/tutorials/eclipse-yocto/yocto-eclipse-03.png)
+
 Install Eclipse Yocto Plug-in
 Add ` http://downloads.yoctoproject.org/releases/eclipse-plugin/1.7.1/kepler` and install the followings:
 ```
@@ -51,4 +56,10 @@ The ability to remotely deploy and debug applications is just as useful as using
 
 Configure a new connection to the target (COM) in C/C++ Remote Application from Run -> Debug Configurations. Make sure you use SSH as the protocol. 
 
-Pro Tip: If you build your own SDK and images, consider including eclipse-debug to use Target Communication Framework instead of SSH.
+![Eclipse Yocto Debug Configuration](http://media.gumstix.com/tutorials/eclipse-yocto/yocto-eclipse-04.png)
+
+If you run into an issue such as `Could not determine GDB version using command: gdb --version`, manually set cross GDB. Change `GDB debugger` to `arm-poky-linux-gnueabi-gdb` from `gdb`:
+
+![Eclipse Yocto Debug GDBS](http://media.gumstix.com/tutorials/eclipse-yocto/yocto-eclipse-05.png)
+
+_Pro Tip:_ If you build your own SDK and images, consider including eclipse-debug to use Target Communication Framework instead of SSH.
