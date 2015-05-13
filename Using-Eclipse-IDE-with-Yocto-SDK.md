@@ -30,6 +30,8 @@ Add ` http://downloads.yoctoproject.org/releases/eclipse-plugin/1.7.1/kepler` an
 - Yocto Project Documentation plug-in
 ```
 
+![Eclipse Yocto Plugins](http://media.gumstix.com/tutorials/eclipse-yocto/yocto-eclipse-02.png)
+
 ## Create an Autotools Project
 Yocto SDK's Eclipse plugin supports CMake and Autotools Projects. It is possible to use an empty C/C++ project, but extra work to properly configure Eclipse with Yocto SDK is out of scope of this article. To keep things simple, here we will base our project on the `Hello World ANSI C Autotools Project` under `Yocto Project ADT Autotools Project`. Be sure to name your project `spidev_test`.
 
