@@ -47,6 +47,8 @@ Then you can copy and paste the [spidev_test.c](https://www.kernel.org/doc/Docum
 ## Build!
 You can click on the `Build` button. It should build with no errors. 
 
+![Eclipse Yocto Build](http://media.gumstix.com/tutorials/eclipse-yocto/yocto-eclipse-06.png)
+
 ## Debug Remotely with Eclipse
 The ability to remotely deploy and debug applications is just as useful as using powerful workstations to cross-compile code. 
 
