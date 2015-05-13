@@ -54,7 +54,7 @@ After setting up the Gumstix Yocto Project repo, add these packages to gumstix-c
     roscpp-tutorials \
     screen \
 
-and bitbake. Note that this is known to work only on Ubuntu 12.04, 14.04, 14.10, and 15.04 until [this bug](https://github.com/bmwcarit/meta-ros/issues/291) is resolved.
+and bitbake. 
 
 ##The Fun Part
 At this point you can boot the COM. Make sure these environment variables are set before you go further:
