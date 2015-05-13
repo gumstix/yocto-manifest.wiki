@@ -78,6 +78,12 @@ helloworld  helloworld.c
 ```
 
 ###Start Remote Debug
+We first need to install the GDB Server on the COM:
+``` 
+$ smart update
+$ smart install packagegroup-core-tools-debug
+```
+
 Copy the binary over to your Gumstix COM:
 ```
 $ scp helloworld root@overo.local:/usr/bin/helloworld
