@@ -5,7 +5,7 @@ If you haven't followed [Cross Compile with Yocto SDK](https://github.com/gumsti
 
 ### Setting up Eclipse IDE for Yocto Development
 
-[Install Eclipse Kepler](http://eclipse.org/kepler/) - the [latest supported version](http://www.yoctoproject.org/docs/1.7/mega-manual/mega-manual.html#adt-eclipse) by Yocto Project 1.7.
+Install [Eclipse Kepler](http://eclipse.org/kepler/) - the [latest supported version](http://www.yoctoproject.org/docs/1.7/mega-manual/mega-manual.html#adt-eclipse) by Yocto Project 1.7.
 
 Install these plugins:
 ```
@@ -23,10 +23,6 @@ Programming Languages
 - C/C++ Development Tools
 ```
 
-Additionally, let's check the Yocto SDK environment variables have been imported. Go to proferences -> C/C++ -> BUild. Under `Environment`, it should look like below:
-
-![Eclipse Yocto Environments](http://media.gumstix.com/tutorials/eclipse-yocto/yocto-eclipse-03.png)
-
 Install Eclipse Yocto Plug-in
 Add ` http://downloads.yoctoproject.org/releases/eclipse-plugin/1.7.1/kepler` and install the followings:
 ```
@@ -37,12 +33,17 @@ Add ` http://downloads.yoctoproject.org/releases/eclipse-plugin/1.7.1/kepler` an
 
 ![Eclipse Yocto Plugins](http://media.gumstix.com/tutorials/eclipse-yocto/yocto-eclipse-02.png)
 
+
+Additionally, let's check the Yocto SDK environment variables have been imported. Go to proferences -> C/C++ -> Build. Under `Environment`, it should look like below:
+
+![Eclipse Yocto Environments](http://media.gumstix.com/tutorials/eclipse-yocto/yocto-eclipse-03.png)
+
 ## Create an Autotools Project
 Yocto SDK's Eclipse plugin supports CMake and Autotools Projects. It is possible to use an empty C/C++ project, but extra work to properly configure Eclipse with Yocto SDK is out of scope of this article. To keep things simple, here we will base our project on the `Hello World ANSI C Autotools Project` under `Yocto Project ADT Autotools Project`. Be sure to name your project `spidev_test`.
 
 ![create-autotools-project](http://media.gumstix.com/tutorials/eclipse-yocto/yocto-eclipse-01.png)
 
-Then you can copy and paste the [spidev_test.c](https://www.kernel.org/doc/Documentation/spi/spidev_test.c) code into `spidev_test.c`. Note that the code is including headers such as `sys/ioctl.h` and `linux/spi/spidev.h`. You will find these files within the sysroot of your SDK install directory.
+Then you can copy and paste the [spidev_test.c](https://www.kernel.org/doc/Documentation/spi/spidev_test.c) code into `spidev_test.c` in the `src` directory. Note that the code is including headers such as `sys/ioctl.h` and `linux/spi/spidev.h`. You will find these header files within the sysroot of your SDK install directory.
 
 ![Eclipse Yocto Build](http://media.gumstix.com/tutorials/eclipse-yocto/yocto-eclipse-06.png)
 
