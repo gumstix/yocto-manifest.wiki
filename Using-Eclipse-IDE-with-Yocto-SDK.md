@@ -1,11 +1,11 @@
-In [Cross Compile with Yocto SDK](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-Yocto-SDK), we installed and used the Yocto SDK to compile and debug a simple `Hello World` program. In this article, we will build and debug the [spidev-test](https://www.kernel.org/doc/Documentation/spi/spidev_test.c) program using the Eclipse IDE with the Yocto SDK. 
+In [Cross Compile with Yocto SDK](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-Yocto-SDK) tutorial, we installed and used the Yocto SDK to compile and debug a simple `Hello World` program. In this article, we will extend on the first article to build and debug the [spidev-test](https://www.kernel.org/doc/Documentation/spi/spidev_test.c) program using the Eclipse IDE with the Yocto SDK. 
 
 ## Installing Yocto SDK with Gumstix sysroot
 If you haven't followed [Cross Compile with Yocto SDK](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-Yocto-SDK), please do so up to the `Setting up the Environment` section.
 
 ### Setting up Eclipse IDE for Yocto Development
 
-Install Eclipse Kepler - the latest supported version by Yocto Project.
+[Install Eclipse Kepler](http://eclipse.org/kepler/) - the [latest supported version](http://www.yoctoproject.org/docs/1.7/mega-manual/mega-manual.html#adt-eclipse) by Yocto Project 1.7.
 
 Install these plugins:
 ```
