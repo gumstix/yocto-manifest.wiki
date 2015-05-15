@@ -1,4 +1,4 @@
-In [Cross Compile with Yocto SDK](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-Yocto-SDK) tutorial, we installed and used the Yocto SDK to compile and debug a simple `Hello World` program. In this article, we will extend on the first article to build and debug the [spidev-test](https://www.kernel.org/doc/Documentation/spi/spidev_test.c) program using the Eclipse IDE with the Yocto SDK. 
+In the [Cross Compile with Yocto SDK](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-Yocto-SDK) tutorial, we installed and used the Yocto SDK to compile and debug a simple `Hello World` program. In this article, we will extend on the first article to build and debug the [spidev-test](https://www.kernel.org/doc/Documentation/spi/spidev_test.c) program using the Eclipse IDE with the Yocto SDK. 
 
 ## Installing Yocto SDK with Gumstix sysroot
 If you haven't followed [Cross Compile with Yocto SDK](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-Yocto-SDK), please do so up to the `Setting up the Environment` section.
@@ -33,7 +33,6 @@ Add ` http://downloads.yoctoproject.org/releases/eclipse-plugin/1.7.1/kepler` an
 
 ![Eclipse Yocto Plugins](http://media.gumstix.com/tutorials/eclipse-yocto/yocto-eclipse-02.png)
 
-
 Additionally, let's check the Yocto SDK environment variables have been imported. Go to proferences -> C/C++ -> Build. Under `Environment`, it should look like below:
 
 ![Eclipse Yocto Environments](http://media.gumstix.com/tutorials/eclipse-yocto/yocto-eclipse-03.png)
@@ -53,8 +52,8 @@ You can click on the `Build` button. It should build with no errors.
 ## Debug Remotely with Eclipse
 The ability to remotely deploy and debug applications is just as useful as using powerful workstations to cross-compile code. 
 
-1. Go to Run -> Debug Configurations. 
-2. Double click on `C/C++ Remote Application` to create a new configuration
+1. Go to Run -> Debug Configurations.
+2. Double click on `C/C++ Remote Application` to create a new configuration.
 3. Under Main, create a new connection with your Gumstix COM's IP address. And fill out Project, C/C++ Application and Remote Absolute File Path for C/C++ Application.
 
 Configure a new connection to the target (COM) in C/C++ Remote Application from Run -> Debug Configurations. Make sure you use SSH as the protocol. 
