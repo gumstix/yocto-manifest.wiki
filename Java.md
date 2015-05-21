@@ -28,6 +28,16 @@ rxtx.jar
 RXTXcomm.jar
 ...
 ```
+
+### Configure Java Environment
+
+Before we compile, let's set `classpath` and `LD_LIBRARY_PATH`:
+```
+export CLASSPATH="/usr/share/java/RXTXcomm.jar"
+export LD_LIBRARY_PATH="/usr/lib/jni"
+```
+Skipping this step will result in compile error. Here `CLASSPATH` refers to the location where Java user class files are. And `LD_LIBRARY_PATH` refers to the Java system library.
+
 ### Compile Java
 
 Copy the following source code into `TwoWaySerialComm.java` file:
@@ -125,13 +135,6 @@ public class TwoWaySerialComm {
 ```
 
 Note that the code has been slightly modified from the [original version](http://eclipsesource.com/blogs/2012/10/17/serial-communication-in-java-with-raspberry-pi-and-rxtx/). The original code is missing some key `import` clause. It also fails to set the default port for RXTX.
-
-Before we compile, let's set `classpath` and `LD_LIBRARY_PATH`:
-```
-export CLASSPATH="/usr/share/java/RXTXcomm.jar"
-export LD_LIBRARY_PATH="/usr/lib/jni"
-```
-Skipping this step will result in compile error. Here `CLASSPATH` refers to the location where Java user class files are. And `LD_LIBRARY_PATH` refers to the Java system library.
 
 Then you can compile like below:
 ```
