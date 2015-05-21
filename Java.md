@@ -1,4 +1,6 @@
-This article assumes you have the [Gumstix Yocto SDK](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-Yocto-SDK) already installed on your workstation. If you simply would like to run a Java program, you can complete up to the "[Setting up the environment" section](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-Yocto-SDK#setting-up-the-environment)". Yocto SDK does not support Java as extensively as C/C++. There are no Yocto Eclipse plugins for Java projects. Also neither a java compiler (`javac`) nor useful Java environment variables are packaged in the SDK. 
+This article assumes you have the [Gumstix Yocto SDK](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-Yocto-SDK) already installed on your workstation. If you simply would like to run a Java program, you can complete up to the "[Setting up the environment" section](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-Yocto-SDK#setting-up-the-environment)". 
+
+As of Yocto 1.7, the Yocto SDK does not support Java as extensively as C/C++. There are no Yocto Eclipse plugins for Java projects. Also neither a java compiler (`javac`) nor useful Java environment variables are packaged in the SDK. 
 
 The SDK is still useful as we can compile code against the sysroot that matches the actual hardware. In this article you will compile and deploy a simple Java app that dumps the standard output into a unoccupied serial console and vice versa. It is [originally written](http://eclipsesource.com/blogs/2012/10/17/serial-communication-in-java-with-raspberry-pi-and-rxtx/) by Johannes Eickhold for [EclipseSource.com](http://eclipsesource.com). 
 
@@ -151,6 +153,7 @@ export LD_LIBRARY_PATH="/usr/lib/jni"
 export CLASSPATH="/usr/share/java/RXTXcomm.jar:/home/root/"
 ```
 
+### Run
 The example program will refer to these locations when it executes:
 
 ```
