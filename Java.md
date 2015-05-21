@@ -1,26 +1,33 @@
-This article assumes you have the [Gumstix Yocto SDK](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-Yocto-SDK) already installed on your workstation. If you simply would like to run a Java program, you can complete up to the "[Setting up the environment section](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-Yocto-SDK#setting-up-the-environment)". 
+In this article you will do these two followings:
 
-As of Yocto 1.7, the Yocto SDK does not support Java as extensively as C/C++. There are no Yocto Eclipse plugins for Java projects. Also neither a java compiler (`javac`) nor useful Java environment variables are packaged in the SDK. 
+1. Install Java Development Kit and Runtime Environment (openjdk-7)
+2. Install an external Java library (RXTXcomm)
+3. Compile a console application written Java using the above two. 
 
-The SDK is still useful as we can compile code against the sysroot that matches the actual hardware. In this article you will compile and deploy a simple `TwoWaySerialComm` Java app that dumps the standard output into a unoccupied serial console and vice versa. It is [originally written](http://eclipsesource.com/blogs/2012/10/17/serial-communication-in-java-with-raspberry-pi-and-rxtx/) by Johannes Eickhold for [EclipseSource.com](http://eclipsesource.com). 
+Note that this article does not present a cross development environment. Unlike C/C++ which is extensively documented, Yocto Project's SDK lacks Java support in general.
+ 
+Hence we will native-compile a simple `TwoWaySerialComm` Java app that dumps the standard output into a unoccupied serial console and vice versa. It is [originally written](http://eclipsesource.com/blogs/2012/10/17/serial-communication-in-java-with-raspberry-pi-and-rxtx/) by Johannes Eickhold for [EclipseSource.com](http://eclipsesource.com). 
 
-This program relies on [RXTX](http://rxtx.qbang.org/), a Java communication API. RXTX is available as a [recipe](http://layers.openembedded.org/layerindex/recipe/4223/) and is also a part of the Gumstix Yocto SDK like below:
+This program relies on [RXTX](http://rxtx.qbang.org/), a Java communication API. RXTX is available as a [recipe](http://layers.openembedded.org/layerindex/recipe/4223/) and is also a part of the Gumstix Package Repository.
 
-```
-/sdk/1.7.1/sysroots/cortexa8hf-vfp-neon-poky-linux-gnueabi$ find ./ -name *.jar
-./usr/share/java/rxtx.jar
-./usr/share/java/RXTXcomm.jar
-```
+### Prepare your Gumstix for Java
+Make sure you are running a recent version of [Gumstix Yocto image](https://www.gumstix.com/software/software-downloads/) on your Gumstix board.
 
-### Prepare your COM for Java
-Here we install JRE, JVM, and misc on your Gumstix COM:
+Here we install JRE, JVM, and RXTXComm API on your Gumstix:
 
 ```
 $ smart update
-$ smart install cacao classpath classpath-common \
-classpath-tools librxtx-java openjdk-7-jre
+$ smart install librxtx-java openjdk-7-jre openjdk-7-jdk
 ```
 
+When this is successful, you will have `javac`, the compiler, and RXTX Java class like this:
+
+```
+root@overo:~# ls /usr/share/java
+rxtx.jar
+RXTXcomm.jar
+...
+```
 ### Compile Java
 
 Copy the following source code into `TwoWaySerialComm.java` file:
@@ -121,8 +128,7 @@ Note that the code has been slightly modified from the [original version](http:/
 
 Before we compile, let's set `classpath`:
 ```
-export CLASSPATH="/sdk/1.7.1/sysroots/cortexa8hf-vfp-neon-poky-linux-gnueabi\
-/usr/share/java/RXTXcomm.jar"
+export CLASSPATH="/usr/share/java/RXTXcomm.jar"
 ```
 Skipping this step will result in compile error.
 
@@ -132,9 +138,6 @@ Then you can compile like below:
 javac TwoWaySerialComm.java
 ```
 
-Here, you are using javac provided by your host machine. This is one of the shortcomings of current Yocto SDK. Yocto 1.7 does not package the compiler into the SDK.
-
-###Deploy
 If the code compiled, you should have 4 files:
 ```
 $ ls TwoWaySerialComm*
@@ -142,18 +145,14 @@ TwoWaySerialComm.class  TwoWaySerialComm.java
 TwoWaySerialComm$SerialReader.class  TwoWaySerialComm$SerialWriter.class
 ```
 
-Now you can copy the executables to your Gumstix COM:
-
+If you run into an issue like this:
 ```
-scp *.class root@overo.local:/home/root/
+Error: Could not find or load main class TwoWaySerialComm
 ```
 
-###
-On your COM, set up these environment variables for shared objects and for user classes:
-
+Add the path to your Java bytecode to `CLASSPATH`:
 ```
-export LD_LIBRARY_PATH="/usr/lib/jni"
-export CLASSPATH="/usr/share/java/RXTXcomm.jar:/home/root/"
+export CLASSPATH=$CLASSPATH:/Path-To-Bytecode/
 ```
 
 ### Run
