@@ -2,7 +2,7 @@ This article assumes you have the [Gumstix Yocto SDK](https://github.com/gumstix
 
 As of Yocto 1.7, the Yocto SDK does not support Java as extensively as C/C++. There are no Yocto Eclipse plugins for Java projects. Also neither a java compiler (`javac`) nor useful Java environment variables are packaged in the SDK. 
 
-The SDK is still useful as we can compile code against the sysroot that matches the actual hardware. In this article you will compile and deploy a simple Java app that dumps the standard output into a unoccupied serial console and vice versa. It is [originally written](http://eclipsesource.com/blogs/2012/10/17/serial-communication-in-java-with-raspberry-pi-and-rxtx/) by Johannes Eickhold for [EclipseSource.com](http://eclipsesource.com). 
+The SDK is still useful as we can compile code against the sysroot that matches the actual hardware. In this article you will compile and deploy a simple `TwoWaySerialComm` Java app that dumps the standard output into a unoccupied serial console and vice versa. It is [originally written](http://eclipsesource.com/blogs/2012/10/17/serial-communication-in-java-with-raspberry-pi-and-rxtx/) by Johannes Eickhold for [EclipseSource.com](http://eclipsesource.com). 
 
 This program relies on [RXTX](http://rxtx.qbang.org/), a Java communication API. RXTX is available as a [recipe](http://layers.openembedded.org/layerindex/recipe/4223/) and is also a part of the Gumstix Yocto SDK like below:
 
@@ -21,7 +21,7 @@ $ smart install cacao classpath classpath-common \
 classpath-tools librxtx-java openjdk-7-jre
 ```
 
-### Compile the 
+### Compile Java
 
 Copy the following source code into `TwoWaySerialComm.java` file:
 
@@ -154,7 +154,7 @@ export CLASSPATH="/usr/share/java/RXTXcomm.jar:/home/root/"
 ```
 
 ### Run
-The example program will refer to these locations when it executes:
+The example program will refer to locations above when it executes:
 
 ```
 java TwoWaySerialComm /dev/ttyO0
