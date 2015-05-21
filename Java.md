@@ -1,4 +1,4 @@
-This article assumes you have the [Gumstix Yocto SDK](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-Yocto-SDK) already installed on your workstation. If you simply would like to run a Java program, you can complete up to the "[Setting up the environment" section](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-Yocto-SDK#setting-up-the-environment)". 
+This article assumes you have the [Gumstix Yocto SDK](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-Yocto-SDK) already installed on your workstation. If you simply would like to run a Java program, you can complete up to the "[Setting up the environment section](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-Yocto-SDK#setting-up-the-environment)". 
 
 As of Yocto 1.7, the Yocto SDK does not support Java as extensively as C/C++. There are no Yocto Eclipse plugins for Java projects. Also neither a java compiler (`javac`) nor useful Java environment variables are packaged in the SDK. 
 
