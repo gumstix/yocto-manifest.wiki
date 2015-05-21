@@ -121,7 +121,8 @@ Note that the code has been slightly modified from the [original version](http:/
 
 Before we compile, let's set `classpath`:
 ```
-export CLASSPATH="/sdk/1.7.1/sysroots/cortexa8hf-vfp-neon-poky-linux-gnueabi/usr/share/java/RXTXcomm.jar"
+export CLASSPATH="/sdk/1.7.1/sysroots/cortexa8hf-vfp-neon-poky-linux-gnueabi\
+/usr/share/java/RXTXcomm.jar"
 ```
 Skipping this step will result in compile error.
 
@@ -137,7 +138,8 @@ Here, you are using javac provided by your host machine. This is one of the shor
 If the code compiled, you should have 4 files:
 ```
 $ ls TwoWaySerialComm*
-TwoWaySerialComm.class  TwoWaySerialComm.java  TwoWaySerialComm$SerialReader.class  TwoWaySerialComm$SerialWriter.class
+TwoWaySerialComm.class  TwoWaySerialComm.java
+TwoWaySerialComm$SerialReader.class  TwoWaySerialComm$SerialWriter.class
 ```
 
 Now you can copy the executables to your Gumstix COM:
