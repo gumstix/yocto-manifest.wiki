@@ -31,7 +31,7 @@ RXTXcomm.jar
 
 ### Configure Java Environment
 
-Before we compile, let's set `classpath` and `LD_LIBRARY_PATH`:
+Before we compile any Java code, let's set `classpath` and `LD_LIBRARY_PATH`:
 ```
 export CLASSPATH="/usr/share/java/RXTXcomm.jar"
 export LD_LIBRARY_PATH="/usr/lib/jni"
