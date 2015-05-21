@@ -119,10 +119,11 @@ public class TwoWaySerialComm {
 
 Note that the code has been slightly modified from the [original version](http://eclipsesource.com/blogs/2012/10/17/serial-communication-in-java-with-raspberry-pi-and-rxtx/). The original code is missing some key `import` clause. It also fails to set the default port for RXTX.
 
-Let's set `classpath`:
+Before we compile, let's set `classpath`:
 ```
 export CLASSPATH="/sdk/1.7.1/sysroots/cortexa8hf-vfp-neon-poky-linux-gnueabi/usr/share/java/RXTXcomm.jar"
 ```
+Skipping this step will result in compile error.
 
 Then you can compile like below:
 
