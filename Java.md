@@ -1,10 +1,10 @@
-In this article you will do these two followings:
+In this article you will do these followings:
 
 1. Install Java Development Kit and Runtime Environment (openjdk-7)
 2. Install an external Java library (RXTXcomm)
 3. Compile a console application written Java using the above two. 
 
-Note that this article does not present a cross development environment. Unlike C/C++ which is extensively documented, Yocto Project's SDK lacks Java support in general.
+Note that this article does not present a cross development environment. Java's bytecode is portable by design. So it is easy to compile a piece of Java code on an x86 workstation and deploy to an ARM device. However we intentionally avoid such workflow for now. Unlike C/C++ which is extensively documented, Yocto Project's SDK lacks Java cross development.
  
 Hence we will native-compile a simple `TwoWaySerialComm` Java app that dumps the standard output into a unoccupied serial console and vice versa. It is [originally written](http://eclipsesource.com/blogs/2012/10/17/serial-communication-in-java-with-raspberry-pi-and-rxtx/) by Johannes Eickhold for [EclipseSource.com](http://eclipsesource.com). 
 
@@ -126,14 +126,14 @@ public class TwoWaySerialComm {
 
 Note that the code has been slightly modified from the [original version](http://eclipsesource.com/blogs/2012/10/17/serial-communication-in-java-with-raspberry-pi-and-rxtx/). The original code is missing some key `import` clause. It also fails to set the default port for RXTX.
 
-Before we compile, let's set `classpath`:
+Before we compile, let's set `classpath` and `LD_LIBRARY_PATH`:
 ```
 export CLASSPATH="/usr/share/java/RXTXcomm.jar"
+export LD_LIBRARY_PATH="/usr/lib/jni"
 ```
-Skipping this step will result in compile error.
+Skipping this step will result in compile error. Here `CLASSPATH` refers to the location where Java user class files are. And `LD_LIBRARY_PATH` refers to the Java system library.
 
 Then you can compile like below:
-
 ```
 javac TwoWaySerialComm.java
 ```
@@ -156,7 +156,7 @@ export CLASSPATH=$CLASSPATH:/Path-To-Bytecode/
 ```
 
 ### Run
-The example program will refer to locations above when it executes:
+The example program will refer to locations above (`CLASSPATH` and `when it executes:
 
 ```
 java TwoWaySerialComm /dev/ttyO0
