@@ -3,6 +3,7 @@
  - [Kernel Compilation](https://github.com/gumstix/yocto-manifest/wiki/Kernel-Compilation)
  - [GStreamer and Caspa](https://github.com/gumstix/yocto-manifest/wiki/Gstreamer-and-Caspa)
  - [ROS on Gumstix](https://github.com/gumstix/yocto-manifest/wiki/ROS-on-Gumstix)
+ - [Java on Gumstix](https://github.com/gumstix/yocto-manifest/wiki/Java)
 * Releases
  - [1.7 Release Notes](https://github.com/gumstix/yocto-manifest/wiki/New-in-Yocto-Project-1.7)
  - [1.7 One-Pager](https://github.com/gumstix/yocto-manifest/wiki/One-Pager-on-Gumstix-Yocto-Project-1.7)
