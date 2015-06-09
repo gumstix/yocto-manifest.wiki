@@ -24,7 +24,7 @@ You can choose between the two options based on these differences:
 There are other ways to obtains the SDK. For example, you can download it from the Yocto Project website. In such case, the SDK is not fully compatible with Gumstix devices. It lacks libraries and headers specific to Gumstix Yocto image.
 
 ###To download the SDK:
-You can grab the latest SDK from [here](www.gumstix.com). Choose the SDK based on the image you are targeting. For example, if you are developing on the Gumstix XFCE desktop image, make sure to download the SDK that corresponds to it.  
+You can grab the latest SDK from [here](http://gumstix-yocto.s3.amazonaws.com/sdk.sh). Choose the SDK based on the image you are targeting. For example, if you are developing on the Gumstix XFCE desktop image, make sure to download the SDK that corresponds to it.  
 
 ###To generate the SDK by yourself:
 Before you generate the SDK, please add `eclipse-debug` to `EXTRA_IMAGE_FEATURES` in `local.conf`. This will include remote debugging tools for Eclipse integration.
