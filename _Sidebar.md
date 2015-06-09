@@ -11,6 +11,6 @@
 * SDK
  - [Cross Compilation](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-Yocto-SDK)
  - [Using Eclipse](https://github.com/gumstix/yocto-manifest/wiki/Using-Eclipse-IDE-with-Yocto-SDK)
- - [OpenCV](https://github.com/gumstix/yocto-manifest/wiki/OpenCV-Demo-with-Yocto-ADT%5BDraft%5D)
+ - [OpenCV](https://github.com/gumstix/yocto-manifest/wiki/OpenCV-Demo-with-Yocto-ADT)
  - [Java](https://github.com/gumstix/yocto-manifest/wiki/Java)
 
