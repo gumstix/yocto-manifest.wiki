@@ -9,7 +9,7 @@ In summary, we will use:
 
 Launch `parted` utility like below. Make sure to use the correct path to your uSD. Here it is `/dev/sdb`. The `optimal` option aligns partitions for better performance.
 ```
-sudo parted /dev/sdb -a optimal
+$ sudo parted /dev/sdb -a optimal
 GNU Parted 2.3
 Using /dev/sdb
 Welcome to GNU Parted! Type 'help' to view a list of commands.
