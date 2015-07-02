@@ -1,6 +1,11 @@
 Here is an example of how one might resize the `root` partition to make the most use of the available space in a uSD card. This is helpful as the default `wic` kickstart file generates a DD-able image that fits into a 2GiB large uDS card. For example, about 6GiB of space would be left unused if your uSD is 8GiB large.
 
-We will use `parted` tool to resize the `root` partition. And then use `resize2fs` to resize the `root` filesystem to fit into the newly resized partition.
+In summary, we will use:
+
+1. `parted` tool to resize the `root` partition. 
+3. `resize2fs` to resize the `root` filesystem to fit into the newly resized partition.
+
+## 1. Resize the Root Partition
 
 Launch `parted` utility like below. Make sure to use the correct path to your uSD. Here it is `/dev/sdb`. The `optimal` option aligns partitions for better performance.
 ```
@@ -62,6 +67,7 @@ Number  Start   End     Size    Type     File system  Flags
 
 Quit out of `parted` by pressing `q`.
 
+## 2. Resize the Root Filesystem
 Now that we have resized the partition, we need to adjust the filesystem to make the use of the newly available space. Run the `resize2fs` tool on the `root` device. It will automatically grow the filesystem to take 100% of the available space.
 
 ```
