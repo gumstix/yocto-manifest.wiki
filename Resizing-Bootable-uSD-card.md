@@ -1,4 +1,6 @@
-Here is an example of how one might resize the `root` partition to make the most use of the available space in a uSD card. This is helpful as the default `wic` kickstart file generates a DD-able image that fits into a 2GiB large uDS card. For example, about 6GiB of space would be left unused if your uSD is 8GiB large.
+Here is an example of how one might resize the `root` partition to make the most use of the available space in a uSD card. This is helpful as the default `wic` kickstart file generates a DD-able image that fits into a 2GiB large uDS card. For example, about 6GiB of space would be left unused if your uSD is 8GiB large. 
+
+Note that everything described in this page is done from your workstation, not on a running Gumstix system. Resizing cannot be done while the partition is mounted and being used.
 
 In summary, we will use:
 
@@ -85,3 +87,24 @@ no label, UUID=aa659e16-54cd-4b56-bd4e-ff20a9cc6adf
 ```
 
 And you are done!
+
+
+## Optional: Removing Swap Partition
+If you decided not to make a swap partition above, you need to remove the entry for the swap partition in `/etc/fstab` in the root directory of the bootable uSD card (*not your host system*). Open up the `fstab` file. And remove the entry for the swap partition, the last line in this case:
+
+```
+root@overo:~# vim /etc/fstab
+# stock fstab - you probably want to override this with a machine specific one
+
+/dev/root            /                    auto       defaults              1  1
+proc                 /proc                proc       defaults              0  0
+devpts               /dev/pts             devpts     mode=0620,gid=5       0  0
+usbdevfs             /proc/bus/usb        usbdevfs   noauto                0  0
+tmpfs                /run                 tmpfs      mode=0755,nodev,nosuid,strictatime 0  0
+tmpfs                /var/volatile        tmpfs      defaults              0  0
+
+# uncomment this if your device has a SD/MMC/Transflash slot
+#/dev/mmcblk0p1       /media/card          auto       defaults,sync,noauto  0  0
+
+/dev/mmcblk0p3  swap    swap    defaults        0       0
+```
