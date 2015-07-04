@@ -2,7 +2,17 @@
 Incremental update. Please look at the [project page](https://www.yoctoproject.org/downloads/core/fido18) for more info.
 
 ##New Kernel And Bootloader
-U-Boot has been updated to 2015.07 from 2014.10. Linux Kernel has been updated to v3.18 from v3.17.
+U-Boot has been updated to `2015.07` from `2014.10`. Linux Kernel has been updated to `v3.18` from `v3.17`.
+
+###Platform Updates
+Overo
+* [4eear](https://github.com/gumstix/meta-gumstix/commit/4eea4d0dc6af83c320b613f4c969bae9997af8d7)Caspa Camera module is now supported by the Device Tree kernel
+* [4eear](https://github.com/gumstix/meta-gumstix/commit/4eea4d0dc6af83c320b613f4c969bae9997af8d7)NAND PoP is support is added to Overo Kernel DTS and U-Boot. Both Linux Kernel and U-Boot use BCH8
+
+Pepper
+* [0e565](https://github.com/gumstix/meta-gumstix/commit/0e56594fe7425645a7d150b8d46783eaba912a26) - Pepper-DVI (`am335x-pepper-dvi.dts`) is supported
+* [5e904](http://git.denx.de/?p=u-boot.git;a=commit;h=5e90470a866875984820dbc48c9b881e0ce773ba) - Memory type detection algorithm (DDR2/DDR3) in U-Boot has been merged
+* [919ce](https://github.com/gumstix/meta-gumstix/commit/919ce2df0ba0dc151520f4858bae0a9529e8627a) - DTB selection logic (Pepper/Pepper-DVI) in U-Boot is available and to be upstreamed
 
 ##WIC utility as the replacement of mk2partsd
 The mk2partsd shell script has been replaced by OpenEmbedded's WIC utility.
