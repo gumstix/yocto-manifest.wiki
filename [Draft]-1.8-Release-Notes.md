@@ -6,8 +6,10 @@ U-Boot has been updated to `2015.07` from `2014.10`. Linux Kernel has been updat
 
 ###Platform Updates
 Overo
-* [4eear](https://github.com/gumstix/meta-gumstix/commit/4eea4d0dc6af83c320b613f4c969bae9997af8d7)Caspa Camera module is now supported by the Device Tree kernel
-* [4eear](https://github.com/gumstix/meta-gumstix/commit/4eea4d0dc6af83c320b613f4c969bae9997af8d7)NAND PoP is support is added to Overo Kernel DTS and U-Boot. Both Linux Kernel and U-Boot use BCH8
+* [4eear](https://github.com/gumstix/meta-gumstix/commit/4eea4d0dc6af83c320b613f4c969bae9997af8d7) - Caspa Camera module is now supported by the Device Tree kernel
+* [4eear](https://github.com/gumstix/meta-gumstix/commit/4eea4d0dc6af83c320b613f4c969bae9997af8d7) - NAND PoP is support is added to Overo Kernel DTS and U-Boot. Both Linux Kernel and U-Boot use BCH8
+* [4eear](https://github.com/gumstix/meta-gumstix/commit/4eea4d0dc6af83c320b613f4c969bae9997af8d7) - WiLink8 support added
+* [4eear](https://github.com/gumstix/meta-gumstix/commit/4eea4d0dc6af83c320b613f4c969bae9997af8d7) - TobiDuo and Arbor43C expansion boards have DTS 
 
 Pepper
 * [0e565](https://github.com/gumstix/meta-gumstix/commit/0e56594fe7425645a7d150b8d46783eaba912a26) - Pepper-DVI (`am335x-pepper-dvi.dts`) is supported
