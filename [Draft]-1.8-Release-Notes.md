@@ -9,7 +9,7 @@ The new uSD flash tool `wic` will format the root filesystem with ext4 for Gumst
 
 ##WIC utility as the replacement of mk2partsd
 The mk2partsd shell script has been replaced by OpenEmbedded's WIC utility.
-Please refer to the [Section 6 of README in yocto-manifest](https://github.com/gumstix/yocto-manifest. Additionally a [guide of how to resize the root partition]((https://github.com/gumstix/yocto-manifest/wiki/Resizing-Bootable-uSD-card)) could be helpful.
+Please refer to the [Section 6 of README in yocto-manifest](https://github.com/gumstix/yocto-manifest. Additionally a [guide of how to resize the root partition](https://github.com/gumstix/yocto-manifest/wiki/Resizing-Bootable-uSD-card) could be helpful.
 
 ##Deploying uEnv.txt
 Due to the way WIC tool currently works, un-commenting the `UBOOT_ENV` and `SRC_URI_append` lines in `u-boot.inc` file does not deploy the `uEnv.txt` file to DD-able image. Copying the file manually to the uSD is still necessary.
