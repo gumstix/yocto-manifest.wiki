@@ -4,6 +4,16 @@ Incremental update. Please look at the [project page](https://www.yoctoproject.o
 ##New Kernel And Bootloader
 U-Boot has been updated to `2015.07` from `2014.10`. Linux Kernel has been updated to `v3.18` from `v3.17`.
 
+##Root filesystem is now ext4
+The new uSD flash tool `wic` will format the root filesystem with ext4 for Gumstix images. U-Boot has been updated to work with this change - [63a83](https://github.com/gumstix/meta-gumstix/commit/63a8325d76496fb6b0a939310d81a968e1edd3d5#diff-a7f8638353dc91533a6f2a27fb18f9f7).
+
+##WIC utility as the replacement of mk2partsd
+The mk2partsd shell script has been replaced by OpenEmbedded's WIC utility.
+Please refer to the [Section 6 of README in yocto-manifest](https://github.com/gumstix/yocto-manifest/wiki/Resizing-Bootable-uSD-card).
+
+##Deploying uEnv.txt
+Due to the way WIC tool currently works, un-commenting the `UBOOT_ENV` and `SRC_URI_append` lines in `u-boot.inc` file does not deploy the `uEnv.txt` file to DD-able image. Copying the file manually to the uSD is still necessary.
+
 ###Notable Platform Updates
 Overo
 * [4eear](https://github.com/gumstix/meta-gumstix/commit/4eea4d0dc6af83c320b613f4c969bae9997af8d7) - Caspa Camera module is now supported by the Device Tree kernel
@@ -21,16 +31,6 @@ Pepper
 
 DuoVero
 * [63a83](https://github.com/gumstix/meta-gumstix/commit/63a8325d76496fb6b0a939310d81a968e1edd3d5#diff-a7f8638353dc91533a6f2a27fb18f9f7) Expect ext4 root filesystem
-
-##Root filesystem is now ext4
-The new uSD flash tool `wic` will format the root filesystem with ext4 for Gumstix images. U-Boot has been updated to work with this change - [63a83](https://github.com/gumstix/meta-gumstix/commit/63a8325d76496fb6b0a939310d81a968e1edd3d5#diff-a7f8638353dc91533a6f2a27fb18f9f7).
-
-##WIC utility as the replacement of mk2partsd
-The mk2partsd shell script has been replaced by OpenEmbedded's WIC utility.
-Please refer to the [Section 6 of README in yocto-manifest](https://github.com/gumstix/yocto-manifest/wiki/Resizing-Bootable-uSD-card).
-
-##Deploying uEnv.txt
-Due to the way WIC tool currently works, un-commenting the `UBOOT_ENV` and `SRC_URI_append` lines in `u-boot.inc` file does not deploy the `uEnv.txt` file to DD-able image. Copying the file manually to the uSD is still necessary.
 
 ##Commits
 ###yocto-manifest
