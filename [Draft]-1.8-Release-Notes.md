@@ -4,7 +4,7 @@ Incremental update. Please look at the [project page](https://www.yoctoproject.o
 ##New Kernel And Bootloader
 U-Boot has been updated to `2015.07` from `2014.10`. Linux Kernel has been updated to `v3.18` from `v3.17`.
 
-###Platform Updates
+###Notable Platform Updates
 Overo
 * [4eear](https://github.com/gumstix/meta-gumstix/commit/4eea4d0dc6af83c320b613f4c969bae9997af8d7) - Caspa Camera module is now supported by the Device Tree kernel
 * [4eear](https://github.com/gumstix/meta-gumstix/commit/4eea4d0dc6af83c320b613f4c969bae9997af8d7) - NAND PoP is support is added to Overo Kernel DTS and U-Boot. Both Linux Kernel and U-Boot use BCH8
@@ -16,6 +16,8 @@ Pepper
 * [5e904](http://git.denx.de/?p=u-boot.git;a=commit;h=5e90470a866875984820dbc48c9b881e0ce773ba) - Memory type detection algorithm (DDR2/DDR3) in U-Boot has been merged
 * [919ce](https://github.com/gumstix/meta-gumstix/commit/919ce2df0ba0dc151520f4858bae0a9529e8627a) - DTB selection logic (Pepper/Pepper-DVI) in U-Boot is available and to be upstreamed
 
+DuoVero
+
 ##WIC utility as the replacement of mk2partsd
 The mk2partsd shell script has been replaced by OpenEmbedded's WIC utility.
 Please refer to the [Section 6 of README in yocto-manifest](https://github.com/gumstix/yocto-manifest/wiki/Resizing-Bootable-uSD-card).
@@ -25,32 +27,32 @@ Due to the way WIC tool currently works, un-commenting the `UBOOT_ENV` and `SRC_
 
 ##Commits
 ###yocto-manifest
-* 66982f0 Update Bootable SD Creation section [1] [2]
-* d29ae35 Track Yocto 1.8 (Fido)
-* b571471 Add meta-java layer
+* [66982f0](https://github.com/gumstix/yocto-manifest/commit/66982f0) Update Bootable SD Creation section [1] [2]
+* [d29ae35](https://github.com/gumstix/yocto-manifest/commit/d29ae35) Track Yocto 1.8 (Fido)
+* [b571471](https://github.com/gumstix/yocto-manifest/commit/b571471) Add meta-java layer
 
 ###meta-gumstix
-* 919ce2d Pepper: Load DTB based on the board ID
-* 0e56594 Add support for Pepper-DVI
-* 63a8325 [U-Boot] Expect ext4 as the rootfs type
-* 3c43ef5 conf: set IMAGE_BOOT_FILES for machines
-* 4eea4d0 linux-gumstix: Update 3.17-->3.18 (incl. Caspa)
-* d2672e9 lttng-modules: Backport fix from 2.6.1
-* 61173a6 u-boot: Start tracking 2015.07 development
-* 4527ef8 Update layer README for Fido
-* 716a278 Correct yocto-manifest link in conf-notes.txt
-* 80fb1a9 Revert "Powertop is broken after the c59e3bd26d863723af7ba5e16570b091ef7cdc13"
+* [919ce2d](https://github.com/gumstix/meta-gumstix/commit/919ce2d) Pepper: Load DTB based on the board ID
+* [0e56594](https://github.com/gumstix/meta-gumstix/commit/0e56594) Add support for Pepper-DVI
+* [63a8325](https://github.com/gumstix/meta-gumstix/commit/63a8325) [U-Boot] Expect ext4 as the rootfs type
+* [3c43ef5](https://github.com/gumstix/meta-gumstix/commit/3c43ef5) conf: set IMAGE_BOOT_FILES for machines
+* [4eea4d0](https://github.com/gumstix/meta-gumstix/commit/4eea4d0) linux-gumstix: Update 3.17-->3.18 (incl. Caspa)
+* [d2672e9](https://github.com/gumstix/meta-gumstix/commit/d267e9) lttng-modules: Backport fix from 2.6.1
+* [61173a6](https://github.com/gumstix/meta-gumstix/commit/61173a6) u-boot: Start tracking 2015.07 development
+* [4527ef8](https://github.com/gumstix/meta-gumstix/commit/4527ef8) Update layer README for Fido
+* [716a278](https://github.com/gumstix/meta-gumstix/commit/716a278) Correct yocto-manifest link in conf-notes.txt
+* [80fb1a9](https://github.com/gumstix/meta-gumstix/commit/80fb1a9) Revert "Powertop is broken after the c59e3bd26d863723af7ba5e16570b091ef7cdc13"
 
 ###meta-gumstix-extras
-* 2bad005 Re-include mplayer2 in packagegroup-gumstix
-* af830c9 Add a WIC Kickstart (.wks) file
-* 5492834 vim: Temporarily workaround hg fetcher error
-* 51e529c gdm: Override backlisting
-* 6450fe8 polkit-gnome: Backport upgrade from oe/master
-* b32b3e8 spidev-test: Grab updated version from linux
-* 24aebd3 busybox: Revert 'Include mesg utility'
-* 60c4fd6 Revert mpd related patches
-* dbed6f2 Update layer README for Fido
-* ebf7ccf Revert "php: Remove phar from php package"
+* [2bad005](https://github.com/gumstix/meta-gumstix/commit/2bad005) Re-include mplayer2 in packagegroup-gumstix
+* [af830c9](https://github.com/gumstix/meta-gumstix/commit/af830c9) Add a WIC Kickstart (.wks) file
+* [5492834](https://github.com/gumstix/meta-gumstix/commit/5492834) vim: Temporarily workaround hg fetcher error
+* [51e529c](https://github.com/gumstix/meta-gumstix/commit/51e529c) gdm: Override backlisting
+* [6450fe8](https://github.com/gumstix/meta-gumstix/commit/6450fe8) polkit-gnome: Backport upgrade from oe/master
+* [b32b3e8](https://github.com/gumstix/meta-gumstix/commit/b32b3e8) spidev-test: Grab updated version from linux
+* [24aebd3](https://github.com/gumstix/meta-gumstix/commit/24aebd3) busybox: Revert 'Include mesg utility'
+* [60c4fd6](https://github.com/gumstix/meta-gumstix/commit/60c4fd6) Revert mpd related patches
+* [dbed6f2](https://github.com/gumstix/meta-gumstix/commit/dbed6f2) Update layer README for Fido
+* [ebf7ccf](https://github.com/gumstix/meta-gumstix/commit/ebf7ccf) Revert "php: Remove phar from php package"
 
 [1] https://github.com/gumstix/yocto-manifest/wiki/Resizing-Bootable-uSD-card
