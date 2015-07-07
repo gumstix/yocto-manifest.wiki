@@ -67,7 +67,7 @@ Following is the summary of current draw tested. Each data cell represents `mean
 
 |                              |     Overo w/ [Tobi](https://store.gumstix.com/expansion/overo-expansion/tobi.html)    |   DuoVero w/ [Parlor](https://store.gumstix.com/parlor.html)  |         Pepper        |
 |------------------------------|:--------------------:|:--------------------:|:---------------------:|
-|                              |        console       |        console       |        console        |
+|   **Image Type**             |        console       |        console       |        console        |
 |   **With WiFi**        |  **[FireStorm-Y](https://store.gumstix.com/coms/overo-coms/overo-firestorm-y-com.html)**        |  **[Zypher](https://store.gumstix.com/duovero-zephyr-com.html)**            |  **[Pepper](https://store.gumstix.com/computers/pepper.html)**             |
 |   During Boot           |  0.284 (0.217 ~ 0.394) |  0.419 (0.234 ~ 0.845) |  0.248 (0.190 ~ 0.359)  |
 |   At Idle               |  0.167 (0.165 ~ 0.171) |  0.186 (0.167 ~ 0.262) | 0.22155 (0.220 ~ 0.225) |
