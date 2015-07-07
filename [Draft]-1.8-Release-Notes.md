@@ -74,10 +74,10 @@ DuoVero
 
 Following is the summary of current draw tested. Each data cell represents `mean[A] (min[A] - max[A])`.
 
-|                              |     Overo w/ Tobi    |   DuoVero w/ Parlor  |         Pepper        |
+|                              |     Overo w/ [Tobi](https://store.gumstix.com/expansion/overo-expansion/tobi.html)    |   DuoVero w/ [Parlor](https://store.gumstix.com/parlor.html)  |         Pepper        |
 |------------------------------|:--------------------:|:--------------------:|:---------------------:|
 |                              |        console       |        console       |        console        |
-|   **With WiFi**        |  **FireStorm-Y**        |  **Zypher**            |  **Pepper**             |
+|   **With WiFi**        |  **[FireStorm-Y](https://store.gumstix.com/coms/overo-coms/overo-firestorm-y-com.html)**        |  **[Zypher](https://store.gumstix.com/duovero-zephyr-com.html)**            |  **[Pepper](https://store.gumstix.com/computers/pepper.html)**             |
 |   During Boot           |  0.284 (0.217 ~ 0.394) |  0.419 (0.234 ~ 0.845) |  0.248 (0.190 ~ 0.359)  |
 |   At Idle               |  0.167 (0.165 ~ 0.171) |  0.186 (0.167 ~ 0.262) | 0.22155 (0.220 ~ 0.225) |
 |   At Idle (Eth0 On)     |  0.245 (0.242 ~ 0.251) |  0.287 (0.267 ~ 0.435) |  0.216 (0.214 ~ 0.219)  |
@@ -86,7 +86,7 @@ Following is the summary of current draw tested. Each data cell represents `mean
 |   At 100% CPU Load      |  0.368 (0.361 ~ 0.377) |  0.790 (0.741 ~ 0.987) |   0.268 (0.55 ~ 0.290)  |
 |   During WiFi Receive   |   0.38 (0.322 ~ 0.415) |  0.481 (0.317 ~ 0.640) |  0.338 (0.317 ~ 0.375)  |
 |   During Eth0 Receive   |  0.371 (0.324 ~ 0.404) |  0.505 (0.402 ~ 0.723) |  0.340 (0.321 ~ 0.368)  |
-|   **Without WiFi**      |    **SandStorm**       |   **Crystal**          |                       |
+|   **Without WiFi**      |    **[SandStorm](https://store.gumstix.com/coms/overo-coms/overo-sandstorm-com.html)**       |   **[Crystal](https://store.gumstix.com/duovero-crystal-com.html)**          |                       |
 |   During Boot           |  0.275 (0.222 ~0.327)  |  0.325 (0.162 ~ 0.611) |                       |
 |   At Idle (No Eth0)     |   0.21 (0.20 ~ 0.21)   |  0.169 (0.156 ~ 0.325) |                       |
 |   At Idle (Eth0 On)     |  0.25 (0.247 ~ 0.287)  |  0.246 (0.205 ~ 0.409) |                       |
