@@ -89,8 +89,8 @@ Following is the summary of current draw tested. Each data cell represents `mean
 * **At Idle (Eth0 On)**: Ethernet cable attached, and IP acquired. WiFi not connected, and inactive.
 * **At Idle (Wifi On / Eth0 Off)**: WiFi connected, and IP acquired. Eth0 unplugged.
 * **At Idle (Wifi On / Eth0 On)**: Both WiFi and Eth0 have acquired IP addresses.
-* **At 100% CPU Load**: `stress --cpu 1|2 --io 4 --vm 2 --vm-bytes 128M --timeout 30s`
-* **During WiFi Receive**: `wget --bind-address=[WLAN0 IP]` from a local network file storage
-* **During Eth0 Receive**: `wget --bind-address=[Eth0 IP]` from a local network file storage
+* **At 100% CPU Load**: `$ stress --cpu 1|2 --io 4 --vm 2 --vm-bytes 128M --timeout 30s`
+* **During WiFi Receive**: `$ wget --bind-address=[WLAN0 IP]` from a local network file storage
+* **During Eth0 Receive**: `$ wget --bind-address=[Eth0 IP]` from a local network file storage
 
 [1] https://github.com/gumstix/yocto-manifest/wiki/Resizing-Bootable-uSD-card
