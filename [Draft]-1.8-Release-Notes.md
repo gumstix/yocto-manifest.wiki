@@ -69,9 +69,10 @@ Following is the summary of current draw tested. Each data cell represents `mean
 |------------------------------|:--------------------:|:--------------------:|:---------------------:|
 |   **Image Type**             |        console       |        console       |        console        |
 |   **With WiFi**        |  **[FireStorm-Y](https://store.gumstix.com/coms/overo-coms/overo-firestorm-y-com.html)**        |  **[Zephyr](https://store.gumstix.com/duovero-zephyr-com.html)**            |  **[Pepper](https://store.gumstix.com/computers/pepper.html)**             |
-|   During Boot           |  0.284 (0.217 ~ 0.394) |  0.419 (0.234 ~ 0.845) |  0.248 (0.190 ~ 0.359)  |
-|   At Idle (Wifi On / Eth0 On)  | 0.255 (0.250 ~ 0.292) |  0.395 (0.263 ~ 0.581) |  0.244 (0.215 ~ 0.419)  |
-|   At 100% CPU Load      |  0.368 (0.361 ~ 0.377) |  0.790 (0.741 ~ 0.987) |  0.268 (0.55 ~ 0.290)  |
+| In U-Boot               | 1.45W                  |    1.34W                    |     0.95W                    |   
+|   During Boot           |  1.42W (max. 1.97W) |  2.1W (max. 4.2W) |  1.24W (max. 1.8W)  |
+|   At Idle (Wifi On / Eth0 On)  | 1.28W (max. 1.46W) |  1.98W (max. 2.9W) | 1.22W  (max. 2.1W)  |
+|   At 100% CPU Load      |  1.84W (max. 1.9W ) |  3.95W (max. 4.9W) |  1.34W (max. 1.45W )  |
 
 * **During Boot**: Current draw during the boot process. Only power and USB-serial console are attached
 * **At Idle**: Current draw after boot process is completed. 
