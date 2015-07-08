@@ -75,14 +75,6 @@ Following is the summary of current draw tested. Each data cell represents `mean
 |   At Idle (Wifi On / Eth0 Off) |  0.183 (0.175 ~ 0.238) | 0.2202 (0.180 ~ 0.387) |  0.233 (0.220 ~ 0.364)  |
 |   At Idle (Wifi On / Eth0 On)  | 0.255 (0.250 ~ 0.292) |  0.395 (0.263 ~ 0.581) |  0.244 (0.215 ~ 0.419)  |
 |   At 100% CPU Load      |  0.368 (0.361 ~ 0.377) |  0.790 (0.741 ~ 0.987) |  0.268 (0.55 ~ 0.290)  |
-|   During WiFi Receive   |  0.380 (0.322 ~ 0.415) |  0.481 (0.317 ~ 0.640) |  0.338 (0.317 ~ 0.375)  |
-|   During Eth0 Receive   |  0.371 (0.324 ~ 0.404) |  0.505 (0.402 ~ 0.723) |  0.340 (0.321 ~ 0.368)  |
-|   **Without WiFi**      |    **[SandStorm](https://store.gumstix.com/coms/overo-coms/overo-sandstorm-com.html)**       |   **[Crystal](https://store.gumstix.com/duovero-crystal-com.html)**          |                       |
-|   During Boot           |  0.275 (0.222 ~0.327)  |  0.325 (0.162 ~ 0.611) |                       |
-|   At Idle (No Eth0)     |  0.210 (0.20 ~ 0.21)   |  0.169 (0.156 ~ 0.325) |                       |
-|   At Idle (Eth0 On)     |  0.250 (0.247 ~ 0.287) |  0.246 (0.205 ~ 0.409) |                       |
-|   At 100% CPU Load      |  0.322 (0.314 ~ 0.325) |  0.758 (0.723 ~ 0.802) |                       |
-|   During Eth0 Receive   |  0.357 (0.321 ~ 0.387) |  0.503 (0.267 ~ 0.717) |                       |
 
 * **During Boot**: Current draw during the boot process. Only power and USB-serial console are attached
 * **At Idle**: Current draw after boot process is completed. 
@@ -90,7 +82,6 @@ Following is the summary of current draw tested. Each data cell represents `mean
 * **At Idle (Wifi On / Eth0 Off)**: WiFi connected, and IP acquired. Eth0 unplugged.
 * **At Idle (Wifi On / Eth0 On)**: Both WiFi and Eth0 have acquired IP addresses.
 * **At 100% CPU Load**: `$ stress --cpu 1|2 --io 4 --vm 2 --vm-bytes 128M --timeout 30s`
-* **During WiFi Receive**: `$ wget --bind-address=[WLAN0 IP]` from a local network file storage
-* **During Eth0 Receive**: `$ wget --bind-address=[Eth0 IP]` from a local network file storage
+
 
 [1] https://github.com/gumstix/yocto-manifest/wiki/Resizing-Bootable-uSD-card
