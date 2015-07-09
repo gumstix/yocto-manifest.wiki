@@ -63,7 +63,7 @@ DuoVero
 * [ebf7ccf](https://github.com/gumstix/meta-gumstix/commit/ebf7ccf) Revert "php: Remove phar from php package"
 
 ## Current Draw
-Following is the summary of current draw tested. Each data cell represents `mean[A] (min[A] - max[A])`.
+Following is the summary of current draw tested. Each data cell represents `mean[W] (min[W] - max[W])`.
 
 |                              |     Overo w/ [Tobi](https://store.gumstix.com/expansion/overo-expansion/tobi.html)    |   DuoVero w/ [Parlor](https://store.gumstix.com/parlor.html)  |         Pepper        |
 |------------------------------|:--------------------:|:--------------------:|:---------------------:|
