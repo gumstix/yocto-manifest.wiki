@@ -34,7 +34,7 @@ DuoVero
 
 ##Commits
 ###yocto-manifest
-* [66982f0](https://github.com/gumstix/yocto-manifest/commit/66982f0) Update Bootable SD Creation section [1] [2]
+* [66982f0](https://github.com/gumstix/yocto-manifest/commit/66982f0) Update Bootable SD Creation section [1]
 * [d29ae35](https://github.com/gumstix/yocto-manifest/commit/d29ae35) Track Yocto 1.8 (Fido)
 * [b571471](https://github.com/gumstix/yocto-manifest/commit/b571471) Add meta-java layer
 
