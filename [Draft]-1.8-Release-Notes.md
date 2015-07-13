@@ -1,5 +1,5 @@
 ##Yocto 1.8 (Fido)
-Incremental update. Please look at the [project page](https://www.yoctoproject.org/downloads/core/fido18) for more info.
+Please look at the [project page](https://www.yoctoproject.org/downloads/core/fido18) for more info.
 
 ##New Kernel And Bootloader
 U-Boot has been updated to `2015.07` from `2014.10`. Linux Kernel has been updated to `v3.18` from `v3.17`.
@@ -10,6 +10,7 @@ The new uSD flash tool `wic` will format the root filesystem with ext4 for Gumst
 ##WIC utility as the replacement of mk2partsd
 The mk2partsd shell script has been replaced by OpenEmbedded's WIC utility.
 Please refer to the [Section 6 of README in yocto-manifest](https://github.com/gumstix/yocto-manifest). Additionally a [guide of how to resize the root partition](https://github.com/gumstix/yocto-manifest/wiki/Resizing-Bootable-uSD-card) could be helpful.
+Note that the root filesystem partition label is now changed to `root`, from `rootfs`.
 
 ##Deploying uEnv.txt
 Due to the way WIC tool currently works, un-commenting the `UBOOT_ENV` and `SRC_URI_append` lines in `u-boot.inc` file does not deploy the `uEnv.txt` file to DD-able image. Copying the file manually to the uSD is still necessary.
@@ -62,7 +63,7 @@ DuoVero
 * [dbed6f2](https://github.com/gumstix/meta-gumstix/commit/dbed6f2) Update layer README for Fido
 * [ebf7ccf](https://github.com/gumstix/meta-gumstix/commit/ebf7ccf) Revert "php: Remove phar from php package"
 
-## Current Draw
+## Power Draw
 Following is the summary of current draw tested.
 
 |                              |     Overo w/ [Tobi](https://store.gumstix.com/expansion/overo-expansion/tobi.html)    |   DuoVero w/ [Parlor](https://store.gumstix.com/parlor.html)  |         Pepper        |
