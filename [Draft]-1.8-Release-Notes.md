@@ -35,7 +35,7 @@ DuoVero
 
 ##Commits
 ###yocto-manifest
-* [66982f0](https://github.com/gumstix/yocto-manifest/commit/66982f0) Update Bootable SD Creation section [1]
+* [66982f0](https://github.com/gumstix/yocto-manifest/commit/66982f0) [Update Bootable SD Creation section](https://github.com/gumstix/yocto-manifest/wiki/Resizing-Bootable-uSD-card)
 * [d29ae35](https://github.com/gumstix/yocto-manifest/commit/d29ae35) Track Yocto 1.8 (Fido)
 * [b571471](https://github.com/gumstix/yocto-manifest/commit/b571471) Add meta-java layer
 
@@ -79,6 +79,3 @@ Following is the summary of current draw tested.
 * **At Idle**: Current draw after boot process is completed. 
 * **At Idle (Wifi On / Eth0 On)**: Both WiFi and Eth0 have acquired IP addresses.
 * **At 100% CPU Load**: `$ stress --cpu 1|2 --io 4 --vm 2 --vm-bytes 128M --timeout 30s`
-
-
-[1] https://github.com/gumstix/yocto-manifest/wiki/Resizing-Bootable-uSD-card
