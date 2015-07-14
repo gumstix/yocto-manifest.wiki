@@ -48,16 +48,17 @@ Due to the way WIC tool currently works, un-commenting the `UBOOT_ENV` and `SRC_
 * [80fb1a9](https://github.com/gumstix/meta-gumstix/commit/80fb1a9) Revert "Powertop is broken after the c59e3bd26d863723af7ba5e16570b091ef7cdc13"
 
 ###meta-gumstix-extras
-* [2bad005](https://github.com/gumstix/meta-gumstix/commit/2bad005) Re-include mplayer2 in packagegroup-gumstix
-* [af830c9](https://github.com/gumstix/meta-gumstix/commit/af830c9) Add a WIC Kickstart (.wks) file
-* [5492834](https://github.com/gumstix/meta-gumstix/commit/5492834) vim: Temporarily workaround hg fetcher error
-* [51e529c](https://github.com/gumstix/meta-gumstix/commit/51e529c) gdm: Override backlisting
-* [6450fe8](https://github.com/gumstix/meta-gumstix/commit/6450fe8) polkit-gnome: Backport upgrade from oe/master
-* [b32b3e8](https://github.com/gumstix/meta-gumstix/commit/b32b3e8) spidev-test: Grab updated version from linux
-* [24aebd3](https://github.com/gumstix/meta-gumstix/commit/24aebd3) busybox: Revert 'Include mesg utility'
-* [60c4fd6](https://github.com/gumstix/meta-gumstix/commit/60c4fd6) Revert mpd related patches
-* [dbed6f2](https://github.com/gumstix/meta-gumstix/commit/dbed6f2) Update layer README for Fido
-* [ebf7ccf](https://github.com/gumstix/meta-gumstix/commit/ebf7ccf) Revert "php: Remove phar from php package"
+* [2bad005](https://github.com/gumstix/meta-gumstix-extras/commit/2bad005) Re-include mplayer2 in packagegroup-gumstix
+* [af830c9](https://github.com/gumstix/meta-gumstix-extras/commit/af830c9) Add a WIC Kickstart (.wks) file
+* [5492834](https://github.com/gumstix/meta-gumstix-extras/commit/5492834) vim: Temporarily workaround hg fetcher error
+* [51e529c](https://github.com/gumstix/meta-gumstix-extras/commit/51e529c) gdm: Override backlisting
+* [6450fe8](https://github.com/gumstix/meta-gumstix-extras/commit/6450fe8) polkit-gnome: Backport upgrade from oe/master
+* [b32b3e8](https://github.com/gumstix/meta-gumstix-extras/commit/b32b3e8) spidev-test: Grab updated version from linux
+* [24aebd3](https://github.com/gumstix/meta-gumstix-extras/commit/24aebd3) busybox: Revert 'Include mesg utility'
+* [60c4fd6](https://github.com/gumstix/meta-gumstix-extras/commit/60c4fd6) Revert mpd related patches
+* [dbed6f2](https://github.com/gumstix/meta-gumstix-extras/commit/dbed6f2) Update layer README for Fido
+* [ebf7ccf](https://github.com/gumstix/meta-gumstix-extras/commit/ebf7ccf) Revert "php: Remove phar from php package"
+* [00bb95c](https://github.com/gumstix/meta-gumstix-extras/commit/00bb95c) robovero: fix up path for installed library
 
 ## Power Draw
 Following is the summary of current draw tested.
