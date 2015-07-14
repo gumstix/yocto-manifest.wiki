@@ -6,6 +6,7 @@
  - [ROS on Gumstix](https://github.com/gumstix/yocto-manifest/wiki/ROS-on-Gumstix)
  - [Java on Gumstix](https://github.com/gumstix/yocto-manifest/wiki/Java)
 * Releases
+ - [1.8 Release Notes](https://github.com/gumstix/yocto-manifest/wiki/1.8-Release-Notes)
  - [1.7 Release Notes](https://github.com/gumstix/yocto-manifest/wiki/New-in-Yocto-Project-1.7)
  - [1.7 One-Pager](https://github.com/gumstix/yocto-manifest/wiki/One-Pager-on-Gumstix-Yocto-Project-1.7)
  - [Package Repository](https://github.com/gumstix/yocto-manifest/wiki/Release-Specific-Package-Repo)
