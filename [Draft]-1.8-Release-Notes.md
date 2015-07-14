@@ -27,7 +27,6 @@ Due to the way WIC tool currently works, un-commenting the `UBOOT_ENV` and `SRC_
 * [919ce](https://github.com/gumstix/meta-gumstix/commit/919ce2df0ba0dc151520f4858bae0a9529e8627a) - DTB selection logic (Pepper/Pepper-DVI) in U-Boot is available and to be upstreamed
 * [4eear](https://github.com/gumstix/meta-gumstix/commit/4eea4d0dc6af83c320b613f4c969bae9997af8d7) - Fix frequency scaling on Gumstix Pepper
 * [63a83](https://github.com/gumstix/meta-gumstix/commit/63a8325d76496fb6b0a939310d81a968e1edd3d5#diff-a7f8638353dc91533a6f2a27fb18f9f7) Expect EXT4 root filesystem
-* [63a83](https://github.com/gumstix/meta-gumstix/commit/63a8325d76496fb6b0a939310d81a968e1edd3d5#diff-a7f8638353dc91533a6f2a27fb18f9f7) Expect ext4 root filesystem
 
 ##Commits
 Click below to view the new commits in this release:
