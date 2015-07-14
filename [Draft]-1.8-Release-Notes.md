@@ -30,35 +30,13 @@ Due to the way WIC tool currently works, un-commenting the `UBOOT_ENV` and `SRC_
 * [63a83](https://github.com/gumstix/meta-gumstix/commit/63a8325d76496fb6b0a939310d81a968e1edd3d5#diff-a7f8638353dc91533a6f2a27fb18f9f7) Expect ext4 root filesystem
 
 ##Commits
-###yocto-manifest
+* [yocto-manifest](https://github.com/gumstix/yocto-manifest/)
 * [66982f0](https://github.com/gumstix/yocto-manifest/commit/66982f0) [Update Bootable SD Creation section](https://github.com/gumstix/yocto-manifest/wiki/Resizing-Bootable-uSD-card)
 * [d29ae35](https://github.com/gumstix/yocto-manifest/commit/d29ae35) Track Yocto 1.8 (Fido)
 * [b571471](https://github.com/gumstix/yocto-manifest/commit/b571471) Add meta-java layer
 
-###meta-gumstix
-* [919ce2d](https://github.com/gumstix/meta-gumstix/commit/919ce2d) Pepper: Load DTB based on the board ID
-* [0e56594](https://github.com/gumstix/meta-gumstix/commit/0e56594) Add support for Pepper-DVI
-* [63a8325](https://github.com/gumstix/meta-gumstix/commit/63a8325) [U-Boot] Expect ext4 as the rootfs type
-* [3c43ef5](https://github.com/gumstix/meta-gumstix/commit/3c43ef5) conf: set IMAGE_BOOT_FILES for machines
-* [4eea4d0](https://github.com/gumstix/meta-gumstix/commit/4eea4d0) linux-gumstix: Update 3.17-->3.18 (incl. Caspa)
-* [d2672e9](https://github.com/gumstix/meta-gumstix/commit/d267e9) lttng-modules: Backport fix from 2.6.1
-* [61173a6](https://github.com/gumstix/meta-gumstix/commit/61173a6) u-boot: Start tracking 2015.07 development
-* [4527ef8](https://github.com/gumstix/meta-gumstix/commit/4527ef8) Update layer README for Fido
-* [716a278](https://github.com/gumstix/meta-gumstix/commit/716a278) Correct yocto-manifest link in conf-notes.txt
-* [80fb1a9](https://github.com/gumstix/meta-gumstix/commit/80fb1a9) Revert "Powertop is broken after the c59e3bd26d863723af7ba5e16570b091ef7cdc13"
-
-###meta-gumstix-extras
-* [2bad005](https://github.com/gumstix/meta-gumstix-extras/commit/2bad005) Re-include mplayer2 in packagegroup-gumstix
-* [af830c9](https://github.com/gumstix/meta-gumstix-extras/commit/af830c9) Add a WIC Kickstart (.wks) file
-* [5492834](https://github.com/gumstix/meta-gumstix-extras/commit/5492834) vim: Temporarily workaround hg fetcher error
-* [51e529c](https://github.com/gumstix/meta-gumstix-extras/commit/51e529c) gdm: Override backlisting
-* [6450fe8](https://github.com/gumstix/meta-gumstix-extras/commit/6450fe8) polkit-gnome: Backport upgrade from oe/master
-* [b32b3e8](https://github.com/gumstix/meta-gumstix-extras/commit/b32b3e8) spidev-test: Grab updated version from linux
-* [24aebd3](https://github.com/gumstix/meta-gumstix-extras/commit/24aebd3) busybox: Revert 'Include mesg utility'
-* [60c4fd6](https://github.com/gumstix/meta-gumstix-extras/commit/60c4fd6) Revert mpd related patches
-* [dbed6f2](https://github.com/gumstix/meta-gumstix-extras/commit/dbed6f2) Update layer README for Fido
-* [ebf7ccf](https://github.com/gumstix/meta-gumstix-extras/commit/ebf7ccf) Revert "php: Remove phar from php package"
-* [00bb95c](https://github.com/gumstix/meta-gumstix-extras/commit/00bb95c) robovero: fix up path for installed library
+* [meta-gumstix](https://github.com/gumstix/meta-gumstix/compare/dizzy...next)
+* [meta-gumstix-extras](https://github.com/gumstix/meta-gumstix-extras/compare/dizzy...next)
 
 ## Power Draw
 Following is the summary of current draw tested.
