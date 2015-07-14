@@ -30,11 +30,9 @@ Due to the way WIC tool currently works, un-commenting the `UBOOT_ENV` and `SRC_
 * [63a83](https://github.com/gumstix/meta-gumstix/commit/63a8325d76496fb6b0a939310d81a968e1edd3d5#diff-a7f8638353dc91533a6f2a27fb18f9f7) Expect ext4 root filesystem
 
 ##Commits
-* [yocto-manifest](https://github.com/gumstix/yocto-manifest/)
-* [66982f0](https://github.com/gumstix/yocto-manifest/commit/66982f0) [Update Bootable SD Creation section](https://github.com/gumstix/yocto-manifest/wiki/Resizing-Bootable-uSD-card)
-* [d29ae35](https://github.com/gumstix/yocto-manifest/commit/d29ae35) Track Yocto 1.8 (Fido)
-* [b571471](https://github.com/gumstix/yocto-manifest/commit/b571471) Add meta-java layer
+Click below to view the new commits in this release:
 
+* [yocto-manifest](https://github.com/gumstix/yocto-manifest/compare/master...dev)
 * [meta-gumstix](https://github.com/gumstix/meta-gumstix/compare/dizzy...next)
 * [meta-gumstix-extras](https://github.com/gumstix/meta-gumstix-extras/compare/dizzy...next)
 
