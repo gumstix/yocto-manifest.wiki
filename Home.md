@@ -150,6 +150,13 @@ For debug tips take a look at [here](https://github.com/gumstix/Gumstix-YoctoPro
    HOST_USB_IP=10.0.1.1
    sudo ifconfig usb0 $HOST_USB_IP netmask 255.255.255.0
    ```
+
+   If you see an error like this: `SIOCSIFNETMASK: Cannot assign requested address`, try the following:
+
+   ```
+   sudo ip addr add 10.0.1.1 dev usb0
+   ```
+
 3. On the target 
    ```
    HOST_USB_IP=10.0.1.1
