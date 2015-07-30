@@ -129,4 +129,4 @@ Breakpoint 1, main () at helloworld.c:4
 ```
 
 ###References
-* [Yocto Developer's Manual - Debugging With the GNU Project Debugger (GDB) Remotely](http://www.yoctoproject.org/docs/1.7/dev-manual/dev-manual.html#platdev-gdb-remotedebug-setup)
+* [Yocto Developer's Manual - Debugging With the GNU Project Debugger (GDB) Remotely](http://www.yoctoproject.org/docs/1.8/dev-manual/dev-manual.html#platdev-gdb-remotedebug-setup)

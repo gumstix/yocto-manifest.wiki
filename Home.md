@@ -5,22 +5,23 @@ For an overview, please visit the [official software development section](http:/
 
 # Images
 ## Types of Images
+
 There are 3 different images that you can build with the Gumstix BSP Layer. 
-* [Gumstix Console Image](https://github.com/gumstix/meta-gumstix-extras/blob/dora/recipes-images/gumstix/gumstix-console-image.bb) - This is console-only image
-* [Gumstix XFCE Image](https://github.com/gumstix/meta-gumstix-extras/blob/dora/recipes-images/gumstix/gumstix-xfce-image.bb) - This is a desktop image built on top of the console image
-* [Gumstix Test Image](https://github.com/gumstix/meta-gumstix-extras/blob/dora/recipes-images/gumstix/gumstix-test-image.bb) - This image contains tools required to test features such as the Caspa camera
+* [Gumstix Console Image](https://github.com/gumstix/meta-gumstix-extras/blob/fido/recipes-images/gumstix/gumstix-console-image.bb) - This is console-only image
+* [Gumstix XFCE Image](https://github.com/gumstix/meta-gumstix-extras/blob/fido/recipes-images/gumstix/gumstix-xfce-image.bb) - This is a desktop image built on top of the console image
+* [Gumstix Test Image](https://github.com/gumstix/meta-gumstix-extras/blob/fido/recipes-images/gumstix/gumstix-test-image.bb) - This image contains tools required to test features such as the Caspa camera
 
 # Kernel 
 ## Versions
-Different COMs and SBCs use different Linux kernels
 
 | Platform                |      Previous Stable            |         Current Stable              |
 |-----------|------------|------------|
-| [Overo](https://store.gumstix.com/index.php/category/33/) | [omap-3.5] (https://github.com/gumstix/linux/tree/omap-3.5) ([config](https://github.com/gumstix/meta-gumstix/tree/daisy/recipes-kernel/linux/linux-gumstix-3.5/overo))| [3.17.y](https://github.com/gumstix/linux/tree/yocto-v3.17.y) ([config](https://github.com/gumstix/meta-gumstix/tree/dizzy/recipes-kernel/linux/linux-gumstix-3.17/overo)) |
-| [Duovero](https://store.gumstix.com/index.php/category/43/) | [omap-3.6](https://github.com/gumstix/linux/tree/omap-3.6) ([config](https://github.com/gumstix/meta-gumstix/tree/daisy/recipes-kernel/linux/linux-gumstix-3.6/duovero))| [3.17.y](https://github.com/gumstix/linux/tree/yocto-v3.17.y) ([config](https://github.com/gumstix/meta-gumstix/tree/dizzy/recipes-kernel/linux/linux-gumstix-3.17/duovero)) |
-| [Pepper](https://store.gumstix.com/index.php/products/344/) | [pepper-3.14](https://github.com/gumstix/linux/tree/pepper-3.14.4) ([config](https://github.com/gumstix/meta-gumstix/blob/daisy/recipes-kernel/linux/linux-gumstix-3.14/pepper/))| [3.17.y](https://github.com/gumstix/linux/tree/yocto-v3.17.y) ([config](https://github.com/gumstix/meta-gumstix/tree/dizzy/recipes-kernel/linux/linux-gumstix-3.17/pepper)) |
+| [Overo](https://store.gumstix.com/index.php/category/33/) |  [3.17.y](https://github.com/gumstix/linux/tree/yocto-v3.17.y) ([config](https://github.com/gumstix/meta-gumstix/tree/dizzy/recipes-kernel/linux/linux-gumstix-3.17/overo)) | [3.18.y](https://github.com/gumstix/linux) ([config](https://github.com/gumstix/meta-gumstix/tree/fido/recipes-kernel/linux/linux-gumstix-3.18/overo))
+| [Duovero](https://store.gumstix.com/index.php/category/43/) |  [3.17.y](https://github.com/gumstix/linux/tree/yocto-v3.17.y) ([config](https://github.com/gumstix/meta-gumstix/tree/dizzy/recipes-kernel/linux/linux-gumstix-3.17/duovero)) | [3.18.y](https://github.com/gumstix/linux) ([config](https://github.com/gumstix/meta-gumstix/tree/fido/recipes-kernel/linux/linux-gumstix-3.18/duovero))
+| [Pepper](https://store.gumstix.com/index.php/products/344/) | [3.17.y](https://github.com/gumstix/linux/tree/yocto-v3.17.y) ([config](https://github.com/gumstix/meta-gumstix/tree/dizzy/recipes-kernel/linux/linux-gumstix-3.17/pepper)) | [3.18.y](https://github.com/gumstix/linux) ([config](https://github.com/gumstix/meta-gumstix/tree/fido/recipes-kernel/linux/linux-gumstix-3.18/pepper))
 
-## Force build/rebuild a package
+## Force Build/rebuild a Package
+
 Bitbake's clean option (eg. `bitbake -c clean virtual/kernel`) does not completely remove the build data. This is especially true for the boot loader and kernel packages. You can do the following to rebuild these packages:
 
 ```
@@ -28,10 +29,11 @@ bitbake -f -c compile virtual/kernel
 bitbake -f -c deploy virtual/kernel
 ```
 
-## Speed up bitbake
-By default both tar ball and ubi images (ie. gumstix-test-image-overo.tar.bz2 and gumstix-test-image-overo.ubi) are created. If you don't need the ubi image, you can disable it in the machine configuration file for your build target. 
+## Speed up Bitbake
 
-For overo, change meta-gumstix/conf/machine/overo.conf:
+By default both tar ball and ubi images (ie. `gumstix-test-image-overo.tar.bz2` and `gumstix-test-image-overo.ubi`) are created. If you don't need the ubi image, you can disable it in the machine configuration file for your build target. 
+
+For overo, change `meta-gumstix/conf/machine/overo.conf`:
 
 from
 
@@ -45,22 +47,23 @@ to
 IMAGES_FSTYPE += "tar.bz2"
 ```
 
-And duovero.conf and pepper.conf for Duovero and Pepper respectively. 
+And `duovero.conf` and `pepper.conf` for Duovero and Pepper respectively. 
 
-## Disable GDM (Login Manager)
-Comment out the following line in `conf/local.conf` to take out GDM from image
-
-```
-VIRTUAL-RUNTIME_graphical_init_manager = "gdm"
-```
-
-If you want to temporarily disable GDM while running your image, you can disable the service like this from console:
+## Disable LXDM (Login Manager)
+To drop into the terminal on boot, LXDM has to be disabled.
+Comment out the following line in `conf/local.conf` to take out LXDM from image
 
 ```
-$ systemctl disable gdm
+VIRTUAL-RUNTIME_graphical_init_manager = "lxdm"
 ```
 
-## Useful bitbake commands
+If you want to temporarily disable LXDM while running your image, you can disable the service like this from console:
+
+```
+$ systemctl disable lxdm
+```
+
+## Useful Bitbake Commands
 ```
 # Show _image's_ packages
 bitbake -g <image> && cat pn-depends.dot | grep -v -e '-native' | grep -v digraph | grep -v -e '-image' | awk '{print $1}' | sort | uniq
@@ -73,43 +76,55 @@ bitbake -c listtasks <package>
 
 # Show versions
 #bitbake --show-versions | grep <package>
+
+# Get a detailed build history
+Find out the name, size and more about the installed packages with [buildhistory](http://www.yoctoproject.org/docs/current/ref-manual/ref-manual.html#enabling-and-disabling-build-history)
+
+$ tree .
+.
+├── build-id.txt
+├── files-in-image.txt
+├── image-info.txt
+├── installed-package-names.txt
+├── installed-package-sizes.txt
+└── installed-packages.txt
 ```
 
 # Adding applications to Gumstix images
+
 You can search for available Linux applications, tools and libraries that can be easily added to the Gumstix Yocto Project images from the [Recipe page of OpenEmbedded Layer Index](http://layers.openembedded.org/). 
 Edit your `gumstix-console-image.bb` or `gumstix-xfce-image.bb` in `meta-gumstix-xfce-image/recipes/images/` to add and/or remove recipes.
 
 # Default login
+
 You can login as `root` without password.
 
 # Enabling Network Connections
 
 #For ethernet connection 
-Ethernet connection is detected and eth0 is configured automatically. No additional steps are necessary.
+Ethernet connection is detected and `eth0` is configured automatically. No additional steps are necessary.
 
-#For wireless connections, 
-Please modify /etc/wpa_supplicant/wpa_supplicant-wlan0.conf with your SSID and passphrase and reboot the machine. This will configure wlan0 with an IP. It is recommended to have the external antenna always connected.
+#For wireless connections
+Please modify `/etc/wpa_supplicant/wpa_supplicant-wlan0.conf` with your SSID and passphrase and reboot the machine. This will configure `wlan0` with an IP. It is recommended to have the external antenna connected.
 
-Note: If no SSID is given in the wpa_supplicant-wlan0.conf, the wlan0 will try to connect to any open network available and you might see it hopping from one network to another. 
+Note: If no SSID is given in `wpa_supplicant-wlan0.conf`, the `wlan0` will try to connect to any open network available and you might see it hopping from one network to another. 
 
-
-# Enabling Bluetooth for Overo
+# Enabling Bluetooth
 ```
-$ systemctl enable bluetooth.service
-
+$ systemctl enable bluetooth.service # reboot
 $ hcitool scan #should reveal bluetooth devices in the vicinity
 ```
 
-# Enabling Bluetooth for Duovero
+# Using Bluetooth GUI tool to pair peripherals
 
-```
-$ systemctl enable bluetooth.service
-```
+Gumstix XFCE Image contains Bluetooth GUI tool, which you can use to pair with your Bluetooth devices. Note that you have to enable the Bluetooth service as described in the previous section
 
 # Using USB-otg port as a serial console port 
+
 From Yocto Project 1.5 and on, serial gadget driver is built into the Gumstix Linux kernel. Hence even if your board does not have a dedicated serial console port, you can use an existing USB-otg port for serial communication. Once you connect the USB-otg port of your Gumstix board to one of your computer's USB ports, you should see a new device in `/dev`. You can check the exact name by running `dmesg` from your computer's console. Usually the new device has the name of `/dev/ttyACM0`. Use minicom or kermit to access your Gumstix through this device. 
 
 # Using USB-otg port on DuoVero as host
+
 Due to the way USB controller is implemented, we have to load a gadget driver for an MUSB port to work as the host mode. There is an extra step for Duovero: 
 
 ```
@@ -130,6 +145,7 @@ time, that is "g_serial" in our case.
 See [original post](http://gumstix.8.x6.nabble.com/DuoVero-OTG-No-device-identified-on-OTG-port-td4968438.html)
 
 # Using USB-otg port on Overo as a mass storage device
+
 1. Build kernel, kernel modules, and a new rootfs with `g_mass_storage` support. In other words, mark `Mass Storage Gadget` as `M`, as a module, in the kernel config, and bitbake a new image. 
 2. Deploy the new kernel and rootfs to your uSD card. 
 3. You can mount the boot partition of your COM as follow:
@@ -141,6 +157,7 @@ See [original post](http://gumstix.8.x6.nabble.com/DuoVero-OTG-No-device-identif
 For debug tips take a look at [here](https://github.com/gumstix/Gumstix-YoctoProject-Repo/issues/35)
 
 # Using USB-otg port as Ethernet
+
 1. On the target
    ```
    modprobe g_ether
@@ -170,7 +187,8 @@ For debug tips take a look at [here](https://github.com/gumstix/Gumstix-YoctoPro
    ping -c 5 10.0.1.1
    ```
    
-##Auto login into XFCE
+##Autologin into XFCE
+
 LXDM does not adopt to small screens very well. For example, the user selector is not visible on 4.3 inch resistive touch screens available for Overo and Pepper. 
 
 You can simply bypass the login screen with this:
@@ -182,7 +200,8 @@ You can simply bypass the login screen with this:
 autologin=gumstix
 ```
 
-##Setting time zone
+##Setting Time Zone
+
 The default time zone is UTC (`tzdata`). 
 ```
 root@duovero:~$  date
@@ -212,18 +231,29 @@ Mon Apr 14 11:31:52 EDT 2014
 You can append the above in the [image recipe](https://github.com/gumstix/meta-gumstix-extras/blob/next/recipes-images/gumstix/gumstix-console-image.bb).  
 
 ##Using Duovero Zepher as Wireless Access Point
+
 Access point mode can be supported using Duovero Zepher's Wi2Wi 0015 chip. Scott at [Jumpnow Technologies](http://www.jumpnowtek.com) has written [a thorough article](http://www.jumpnowtek.com/gumstix/duovero/Duovero-Access-Point.html) on getting it configured.
 
+##Disable a Network Interface
+```
+#wlan0
+ip link set wlan0 down
+#eth0
+ip link set eth0 down
+```
+
 ##Adding Joystick support
+
 ```
-#bitbake -c menuconfig virtual/kernel 
-enable input device joystick "*" 
-#bitbake -f -c compile virtual/kernel 
-#bitbake -f -c deploy virtual/kernel 
+$ bitbake -c menuconfig virtual/kernel 
+// enable input device joystick
+$ bitbake -f -c compile virtual/kernel 
+$ bitbake -f -c deploy virtual/kernel 
 ```
-/dev/input/js0 is now detected. 
+`/dev/input/js0` is now detected. 
 
 ##Change Touchscreen Orientation on Pepper
+
 To change the orientation of the screen, add the line `Option "Rotate" "CCW"` in ` /etc/X11/xorg.conf`
 ```
          Section "Device"
@@ -246,124 +276,60 @@ Also you will probably want to correct the touch sensor orientation. Add `Option
 ```
 [ref] http://elinux.org/CircuitCo:BeagleBone_LCD7
 
-## How to set up python one-line http server on Overo
-1. Boot the board and connet it to the Internet, enable the ethernet by:
-```
-ifup eth0
+## Install Python SimpleHTTPServer
 
-```
-2.  Download runpy.py to the python library folder
-```
-cd /usr/lib/python2.7/
-wget http://svn.python.org/projects/python/trunk/Lib/runpy.py
+1. Install necessary Python libraries:
+   ```
+   $ smart update
+   $ smart install python-netserver python-misc python-pkgutil
+   ```
 
-```
-3. Goes to the folder of the web server root and type:
-```
-python -m SimpleHTTPServer
-```
-If the COM and your PC are in the same LAN, You should be able to access the folder content by:
-```
-http://your.board.ip.address/8000
-```
-## Enable python pip tool on Overo
+2. Goes to the folder of the web server root and type:
+   ```
+   $ python -m SimpleHTTPServer
+   ```
+   If the COM and your PC are in the same LAN, You should be able to access the folder content by:
+   ```
+   http://your.board.ip.address/8000
+   ```
+
+## Install Python-PIP
 The python-pip is provided through the recipe: 
 ```
-poky/meta-openembedded/meta-python/recipes-devtools/python/python-pip_1.3.1.bb
-```
-We can add the recipe to the image we want to build, for example if we want to build a gumstix-console-image.
-We can edit 
-```
-./meta-gumstix-extras/recipes-images/gumstix/gumstix-console-image.bb
+$ smart install python-pip
 ```
 
-Add python-pip to gumstix-console-image.bb
-```
-shawn@beech:~/yocto/poky/meta-gumstix-extras/recipes-images/gumstix$ git diff
-diff --git a/recipes-images/gumstix/gumstix-console-image.bb b/recipes-images/gumstix/gumstix-
-index bfcbde7..f254dd8 100644
---- a/recipes-images/gumstix/gumstix-console-image.bb
-+++ b/recipes-images/gumstix/gumstix-console-image.bb
-@@ -32,6 +32,7 @@ NETWORK_TOOLS_INSTALL = " \
-   iputils \
-   iw \
-   ntp \
- "
- 
- MEDIA_TOOLS_INSTALL = " \
-@@ -61,6 +62,7 @@ UTILITIES_INSTALL = " \
-   vim \
-   wget \
-   zip \
-+  python-pip \    // I added python-pip here
- "
-  
- IMAGE_INSTALL += " \
-```
-Now build the gumstix-console-image, flash the uSD card and enjoy python pip
+## Use iperf to test Ethernet Throughput
+`iperf` is not available through Gumstix Package repo yet. So here we build an image with it.
 
-## Use iperf to test Ethernet throughput for DuoVero
 1. Add iperf to recipes-images/gumstix/gumstix-console-image.bb
-```
-@@ -61,6 +62,7 @@ UTILITIES_INSTALL = " \
-   vim \
-   wget \
-   zip \
-+  iperf \    // make iperf to build into the image
+   ```
+   @@ -61,6 +62,7 @@ UTILITIES_INSTALL = " \
+      vim \
+      wget \
+      zip \
+   +  iperf \    // make iperf to build into the image
  
-```
-Build and flash the image.
+   ```
+   Build and flash the image.
 
-2. There is one PC(192.168.0.100) and one DuoVero (192.168.0.111) connected to the same LAN
+2. There is one PC(`192.168.0.100`) and one DuoVero (`192.168.0.111`) connected to the same LAN
 Let's set PC as server 
-```
-iperf -s -P 1 -i 1 -p 5001 -C -f k
-```
+   ```
+   iperf -s -P 1 -i 1 -p 5001 -C -f k
+   ```
 
-On DuoVero (192.168.0.111)
-```
-iperf -c 192.168.1.100
-```
-[More instructions on iperf] (http://openmaniak.com/iperf.php)
+   On DuoVero (192.168.0.111)
+   ```
+   iperf -c 192.168.1.100
+   ```
+   [More instructions on iperf] (http://openmaniak.com/iperf.php)
 
-We can use jperf on PC side to visualize the testing result
-[Instructions on jperf] (https://code.google.com/p/xjperf/)
+   We can use jperf on PC side to visualize the testing result
+   [Instructions on jperf] (https://code.google.com/p/xjperf/)
 
-## How to connect to a wifi network in duovero
-Edit the file in /etc/wpa_supplicant.conf
+## Connect Bluetooth Speaker to Overo
 
-```
-ctrl_interface=/var/run/wpa_supplicant
-ctrl_interface_group=0
-eapol_version=1
-ap_scan=1
-fast_reauth=1
-
-network={
-       ssid="your network name"   # You network name
-       proto=WPA2                 # try WPA RSN if you WPA2 fails
-       key_mgmt=WPA-PSK 
-       pairwise=CCMP TKIP
-       group=CCMP TKIP
-       scan_ssid=1
-       psk="your pass word"    #you passwd here
-       priority=10
-}
-```
-
-Then use command to enable the wlan interface
-
-```
-ifup mlan0
-
-OR you can use
-
-ifconfig mlan0 up
-wpa_supplicant  -i mlan0  -c /etc/wpa_supplicant.conf&
-```
-## Connect Bluetooth speaker to DuoVero
-Marvell Bluetooth 3.0 chip is available on  DuoVero™ Zephyr COM. The steps described below maybe usable for USB Bluetooth devices as well, but it is not tested at the moment.
-The kernel environment is Linux DuoVero 3.6.11
 The following messages from `dmesg` show the Bluetooth driver is properly initialised:
 ```
 [   25.884857] Bluetooth: Core ver 2.16
@@ -376,76 +342,76 @@ The following messages from `dmesg` show the Bluetooth driver is properly initia
 [   27.892120] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
 [   27.897399] Bluetooth: BNEP filters: protocol multicast
 ```
-There are three Bluetooth utilities be used: hciconfig, hcitool and l2ping
+There are three Bluetooth utilities be used: `hciconfig`, `hcitool` and `l2ping`
 
-`hciconfig` is used for local Bluetooth device management, some useful hciconfig commands:
+`hciconfig` is used for local Bluetooth device management, some useful `hciconfig` commands:
 ```
 hciconfig -a    #list all active Bluetooth device
 hciconfig hci0 piscan # Set DuoVero as a discoverable device
 hciconfig hci0 class 010704 # Set DuoVero as a car audio device the Bluetooth class
 ```
 
-hcitool is used for remote Bluetooth discovery and connection management, some useful hcitool commands:
+hcitool is used for remote Bluetooth discovery and connection management, some useful `hcitool` commands:
 ```
 hcitool scan # scan and list current Bluetooth device that is visible
 
 ```
 
-l2ping can be used to test if a device is reachable. The result address of hcitool scan should respond to l2ping request
+l2ping can be used to test if a device is reachable. The result address of `hcitool` scan should respond to `l2ping` request
 ```
 l2ping XX:XX:XX:XX:XX
 ```
 
-1. Install the bluez-testtools. This contains a couple of useful scripts that we can use.
+Install the `bluez-testtools`. This contains a couple of useful scripts that we can use.
 
 ```
 smart update
-smart install python-dbus #needed for running bluez-testtool scripts
+smart install python-dbus #needed for running bluez-testtools scripts
 smart install bluez-testtools
 
 ```
-This installs a few test scripts in /usr/lib/bluez4/test/ 
-We will be using the following scripts from there.
+This installs a few test scripts in /usr/lib/bluez4/test/. We will be using the following scripts from there.
+
 ```
- 1). simple-agent #This is used for pairing a pin for Bluetooth device.
- 2). test-audio #This is used for  establishing a audio test channel on Bluetooth. 
+ 1) simple-agent #This is used for pairing a pin for Bluetooth device.
+ 2) test-audio #This is used for  establishing a audio test channel on Bluetooth. 
 ```
-Add /usr/lib/bluez4/test to your PATH
+Add `/usr/lib/bluez4/test` to your `PATH`
 ```
 export PATH=$PATH:/usr/lib/bluez4/test
 ```
 
-Run the following command to make a connection to Bluetooth speaker. I used an INSIGNIA Bluetooth speaker, Model No:NS-SPBT02-G-C :
+Run the following command to make a connection to a Bluetooth speaker. I used an INSIGNIA Bluetooth speaker, Model `No:NS-SPBT02-G-C` :
 ```
-simple-agent hci0 XX:XX:XX:XX:XX:XX #XX:XX:XX:XX:XX:XX is the speaker Bluetooth address discovered by hcitool scan. First, turn on the speaker, the LED on the speaker will start to flash blue and red. This means the device is in pairing mode. Execute the command and the Bluetooth agent should be created. You only need to do this once. If there is a notification showing the agent is already created, you can skip this step.
-
-test-audio connect XX:XX:XX:XX:XX:XX # This will connect DuoVero to the speaker. The flashing LED will become constant blue once the connection is established.
-
+$ simple-agent hci0 XX:XX:XX:XX:XX:XX 
 ```
 
-Write a configuration file at `~/.asoundrc`, One example of `.asoundrc` file (Replace xx:xx:xx:xx:xx:xx with the target bluetooth device address):
+`XX:XX:XX:XX:XX:XX` is the speaker Bluetooth address discovered by `hcitool` scan. First, turn on the speaker, the LED on the speaker will start to flash blue and red. This means the device is in pairing mode. Execute the command and the Bluetooth agent should be created. You only need to do this once. If there is a notification showing the agent is already created, you can skip this step.
+
+```
+$ test-audio connect XX:XX:XX:XX:XX:XX 
+```
+This will connect Overo to the speaker. The flashing LED will become constant blue once the connection is established.
+
+Write a configuration file at `~/.asoundrc`, One example of `.asoundrc` file. Replace xx:xx:xx:xx:xx:xx with the target Bluetooth device address:
 
 ```
 pcm.bluetooth {
         type bluetooth
-        device "xx:xx:xx:xx:xx:xx"    # This should be the target  bluetooth device address
+        device "xx:xx:xx:xx:xx:xx"    # This should be the target  Bluetooth device address
         profile "auto"
 }
-
 ```
 
-Change the settings in `/etc/bluetooth/audio.conf` 
-
-The contents of `/etc/bluetooth/audio.conf`:
+Change the settings in `/etc/bluetooth/audio.conf` to this:
 ```
-root@duovero:/etc/bluetooth$  cat audio.conf
+# root@overo:/etc/bluetooth$  cat audio.conf
 # Configuration file for the audio service
 
 # This section contains options which are not specific to any
 # particular interface
 [General]
 Enable=Source,Sink,Headset,Gateway,Control,Socket,Media
-
 
 # Switch to master role for incoming connections (defaults to true)
 #Master=true
@@ -486,12 +452,11 @@ FastConnectable=false
 #[A2DP]
 #SBCSources=1
 #MPEG12Sources=0
-
 ```
 
-Reboot the board and connect using the test-audio Python script
+Reboot the board and connect using the `test-audio` Python script
 ```
-bluez-4.99/test/test-audio connect XX:XX:XX:XX:XX:XX 
+test-audio connect XX:XX:XX:XX:XX:XX 
 ```
 
 We can use `aplay` to play audio on Bluetooth device:

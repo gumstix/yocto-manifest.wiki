@@ -1,5 +1,5 @@
 Cross-compiling for Gumstix COMs right on your workstation is the desired method over natively compiling codes on the device. This article describes how to obtain, install and use the cross development kit - Yocto SDK.
-For the full length reference of the Yocto Project development environment, take a look at the [Yocto Project Application Developer's Guide](http://www.yoctoproject.org/docs/1.7.1/adt-manual/adt-manual.html).
+For the full length reference of the Yocto Project development environment, take a look at the [Yocto Project Application Developer's Guide](http://www.yoctoproject.org/docs/1.8/adt-manual/adt-manual.html).
 
 ## Preparing your Gumstix COM for application development
 Eclipse supports Target Communication Framework (TCF). TCF allows remote debugging as well as system resource monitoring and remote file access. TCF Agent has to be running on the target system to work. Add `eclipse-debug` to `EXTRA_IMAGE_FEATURES` in `conf/local.conf` to include it on your image. Or you can install it on your COM from Gumstix package repository by running this:
