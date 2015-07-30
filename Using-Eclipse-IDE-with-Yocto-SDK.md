@@ -5,7 +5,7 @@ If you haven't followed [Cross Compile with Yocto SDK](https://github.com/gumsti
 
 ### Setting up Eclipse IDE for Yocto Development
 
-Install [Eclipse Kepler](http://eclipse.org/kepler/) - the [latest supported version](http://www.yoctoproject.org/docs/1.7/mega-manual/mega-manual.html#adt-eclipse) by Yocto Project 1.7.
+Install [Eclipse Luna](http://eclipse.org/luna/) - the [latest supported version](http://www.yoctoproject.org/docs/1.8/mega-manual/mega-manual.html#adt-eclipse) by Yocto Project 1.8.
 
 Install these plugins:
 ```
@@ -24,7 +24,7 @@ Programming Languages
 ```
 
 Install Eclipse Yocto Plug-in
-Add ` http://downloads.yoctoproject.org/releases/eclipse-plugin/1.7.1/kepler` and install the followings:
+Add ` http://downloads.yoctoproject.org/releases/eclipse-plugin/1.8/luna` and install the followings:
 ```
 - Yocto Project ADT Plug-in 
 - Yocto Project Bitbake Commander Plug-in

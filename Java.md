@@ -159,7 +159,7 @@ export CLASSPATH=$CLASSPATH:/Path-To-Bytecode/
 ```
 
 ### Run
-The example program will refer to locations above (`CLASSPATH` and `when it executes:
+The example program will refer to locations above `CLASSPATH` when it executes:
 
 ```
 java TwoWaySerialComm /dev/ttyO0

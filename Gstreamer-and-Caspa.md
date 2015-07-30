@@ -1,8 +1,8 @@
 ## Using Caspa on Overo COM
-The Caspa camera is supported on 3.18 Linux kernel rather the default Linux kernel 3.17 used by the Gumstix Yocto Project.  To use the Caspa camera, either grab [this](https://catalina.gumstix.com/binaries/1809) pre-built images, use the Yocto project to build an image for Caspa (note [this](https://github.com/gumstix/meta-gumstix/commit/a3b0cb1277e70960fbcdea35c8b8240f53be3e99) and [this](https://github.com/gumstix/meta-gumstix-extras/commit/cb94bd1cfa975710ad969efbffaccde6aaa9429e)) or grab the kernel [branch](https://github.com/gumstix/linux/tree/v3.18.y-caspa) directly.
+The Caspa camera is supported on 3.18 Linux kernel in the Gumstix Yocto Project 1.8 'Fido'. This Kernel is the default for Overo.
 
 ## Video Streaming with Caspa
-The Overo image built with Gumstix Yocto Project 1.7 (Linux kernel 3.17+), video streaming over the networking using the Caspa camera board and an Overo COM has been confirmed working. Related commit is [this](https://github.com/gumstix/meta-gumstix-extras/commit/cb94bd1cfa975710ad969efbffaccde6aaa9429e). Note that this does not require DSP support. Also the Caspa will appear as `/dev/video6`. It looks like `video0` to `video5` seem to be registered for other video peripherals. 
+The Overo image built with Gumstix Yocto Project 1.8 (Linux kernel 3.18), video streaming over the networking using the Caspa camera board and an Overo COM has been confirmed working. Related commit is [this](https://github.com/gumstix/meta-gumstix-extras/commit/cb94bd1cfa975710ad969efbffaccde6aaa9429e). Note that this does not require DSP support. Also the Caspa will appear as `/dev/video6`. It looks like `video0` to `video5` seem to be registered for other video peripherals.
 
 On the Overo COM with Caspa attached, run `smart update` to sync the repository meta data with the Gumstix package repository.
 Then do `smart install caspa-streaming` to install gstreamer, plugins and a simple script that configures and initializes UDP streaming of raw video data to a host machine.
