@@ -15,4 +15,6 @@
  - [Using Eclipse](https://github.com/gumstix/yocto-manifest/wiki/Using-Eclipse-IDE-with-Yocto-SDK)
  - [OpenCV](https://github.com/gumstix/yocto-manifest/wiki/OpenCV-Demo-with-Yocto-ADT)
  - [Java](https://github.com/gumstix/yocto-manifest/wiki/Java)
+ - [Qt5](https://github.com/gumstix/yocto-manifest/wiki/Qt5-Development)
+ - [Qt5 QtCreator](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-QtCreator)
 
