@@ -3,7 +3,7 @@ Qt5 Hello World Native Development Example
 ### Prepare the system
 With the right Qt5 tools installed in a Gumstix system, you can natively compile Qt5 applications. Download, flash, and boot this [Gumstix Qt5 equipped development image](https://www.gumstix.com/software/software-downloads/). It is preloaded Qt5 library and toolchains, ready to be used. The flashing procedure is the same as other Gumstix images.
 
-*Note*: You can install Qt5 packages through the [Gumstix Package Repository](https://github.com/gumstix/yocto-manifest/wiki/Release-Specific-Package-Repo), but this takes a very long time. Hence a dedicated image for Qt5 development.
+*Note*: You can install Qt5 packages through the [Gumstix Package Repository](https://github.com/gumstix/yocto-manifest/wiki/Release-Specific-Package-Repo), but this takes a very long time. Hence a dedicated image for Qt5 development. The details on `gumstix-qt5-dev-image` is found [here](https://github.com/gumstix/meta-gumstix-extras/blob/next/recipes-images/gumstix/gumstix-qt5-dev-image.bb).
 
 ### Write Code
 Once you boot your Gumstix system with the special Qt5 image, you can use the Qt5 toolchains to natively configure and compile our "Hello World" application. Note that everything on this section is done on your Gumstix COM, not on your workstation.
