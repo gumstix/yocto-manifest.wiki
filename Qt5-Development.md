@@ -8,7 +8,11 @@ With the right Qt5 tools installed in a Gumstix system, you can natively compile
 ### Write Code
 Once you boot your Gumstix system with the special Qt5 image, you can use the Qt5 toolchains to natively configure and compile our "Hello World" application. Note that everything on this section is done on your Gumstix COM, not on your workstation.
 
-First create a file with [this source code](https://gist.githubusercontent.com/adam-lee/634d9a442a753cbe9b48/raw/220edc9f781c239cbc7711fcb8efa3ba9a537d2f/qt5-test.cpp).
+First create a file with [this source code](https://gist.githubusercontent.com/adam-lee/634d9a442a753cbe9b48/raw/220edc9f781c239cbc7711fcb8efa3ba9a537d2f/qt5-test.cpp):
+
+```
+$ wget https://gist.githubusercontent.com/adam-lee/634d9a442a753cbe9b48/raw/220edc9f781c239cbc7711fcb8efa3ba9a537d2f/qt5-test.cpp
+```
 
 ### Compile Code
 Before we use the Qt5 toolchain, let's tell the bash shell where to look for Qt5:
