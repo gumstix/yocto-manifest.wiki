@@ -2,6 +2,7 @@
  - [Kernel, Device Tree, and U-Boot](https://github.com/gumstix/yocto-manifest/wiki/Kernel,-Device-Tree-and-u-boot)
  - [Kernel Compilation](https://github.com/gumstix/yocto-manifest/wiki/Kernel-Compilation)
  - [Resizing Bootable uSD](https://github.com/gumstix/yocto-manifest/wiki/Resizing-Bootable-uSD-card)
+ - [Faster uSD Flashing](https://github.com/gumstix/yocto-manifest/wiki/bmap-tools)
  - [GStreamer and Caspa](https://github.com/gumstix/yocto-manifest/wiki/Gstreamer-and-Caspa)
  - [ROS on Gumstix](https://github.com/gumstix/yocto-manifest/wiki/ROS-on-Gumstix)
  - [Java on Gumstix](https://github.com/gumstix/yocto-manifest/wiki/Java)
