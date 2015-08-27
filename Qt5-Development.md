@@ -42,16 +42,6 @@ $ ls
 Makefile   qt5-test.cpp qt5-test.pro
 ```
 
-After running `qmake` command as above, you will have a `Makefile`, which requires a few tweaks before you can compile the code with it.
-
-Open the `Makefile`, and set the appropriate C and C++ compilers:
-```
-####### Compiler, tools and options:
-
-CC            = arm-poky-linux-gnueabi-gcc
-CXX           = arm-poky-linux-gnueabi-g++
-```
-
 Finally you can run `make` to compile the code:
 
 ```
