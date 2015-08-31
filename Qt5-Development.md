@@ -125,7 +125,7 @@ Then you can run this executable from your Gumstix system:
 
 ```
 $ export DISPLAY=:0
-$ QT_QPA_PLATFORM = linuxfb
+$ export QT_QPA_PLATFORM = linuxfb
 $ qt5-tes
 ```
 
