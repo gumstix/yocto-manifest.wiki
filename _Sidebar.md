@@ -18,4 +18,5 @@
  - [Java](https://github.com/gumstix/yocto-manifest/wiki/Java)
  - [Qt5](https://github.com/gumstix/yocto-manifest/wiki/Qt5-Development)
  - [Qt5 QtCreator](https://github.com/gumstix/yocto-manifest/wiki/Cross-Compile-with-QtCreator)
+ - [Qt5 SGX on Pepper](https://github.com/gumstix/yocto-manifest/wiki/Running-QT5-with-SGX-on-Gumstix-Pepper)
 
