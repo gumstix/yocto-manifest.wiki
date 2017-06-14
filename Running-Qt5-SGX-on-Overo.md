@@ -23,6 +23,7 @@ Now you can make necessary changes to add SGX, build an image, and boot your dev
    IMAGE_INSTALL_append_overo = " \
      qt5-demo-extrafiles \
      qt5everywheredemo \
+     libdrm \
    "
    ```
 3. Uncomment this line from [`qtbase_git.bbappend`](https://github.com/gumstix/meta-gumstix-extras/blob/next/recipes-qt5/qtbase/qtbase_git.bbappend) in `poky/meta-gumstix-extras/recipes-qt5/qtbase/qtbase_git.bbappend`:
