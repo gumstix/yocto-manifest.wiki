@@ -1,6 +1,6 @@
 Cross-compiling and remote debugging for Gumstix COMs right on your workstation is the desired method to do application development. This article describes how to obtain, install and use the cross development kit - Yocto SDK.
 
-###Get Yocto SDK with Gumstix sysroot
+### Get Yocto SDK with Gumstix sysroot
 You can download the SDK from [Gumstix website](http://gumstix-yocto.s3.amazonaws.com/sdk.sh). It is built based on the `gumstix-console-image`. It contains the same tool-chains used to build the image.
 
 We will create a directory called `workspace` where you will not only install the SDK, but also compile the example code in. Choose a convenient location for you.
@@ -12,7 +12,7 @@ $ wget http://gumstix-yocto.s3.amazonaws.com/sdk.sh
 ```
 Pro Tip: You can run `bitbake gumstix-console-image -c populate_sdk` to create your own SDK.
 
-###Install the SDK
+### Install the SDK
 
 Within the `workspace` directory, let's install the SDK:
 
@@ -22,7 +22,7 @@ $ ./sdk.sh
 
 Enter target directory for SDK (default: /opt/poky/1.7.2): ~/home/workspace/sdk/
 ```
-###Setting up the environment
+### Setting up the environment
 You will notice these files in the `workspace/sdk` directory:
 ```
 * environment-setup-cortexa8hf-vfp-neon-poky-linux-gnueabi
@@ -39,7 +39,7 @@ $ source sdk/environment-setup-cortexa8hf-vfp-neon-poky-linux-gnueabi
 ```
 
 
-###Compile Hello World
+### Compile Hello World
 Let's create an empty file `helloworld.c` and paste the following in:
 ```
 #include <stdio.h>
@@ -77,7 +77,7 @@ $ ls
 helloworld  helloworld.c
 ```
 
-###Start Remote Debug
+### Start Remote Debug
 We first need to install the GDB Server on the COM:
 ``` 
 $ smart update
@@ -107,7 +107,7 @@ If `arm-poky-linux-genuabi-gdb` is not found, be sure to source the SDK environm
 ### Connect to the Remote GDB Server
 Now you can connect GDB to the GDB Server running on the COM. Type the following command from GDB using your COM's IP address:
 ```
-#Substitute the ip address '192.168.1.125' with your COM's address
+# Substitute the ip address '192.168.1.125' with your COM's address
 (gdb) target remote 192.168.1.125:2345
 ```
 ### Use the Remote Debugger
@@ -128,5 +128,5 @@ Breakpoint 1, main () at helloworld.c:4
 (gdb) 
 ```
 
-###References
+### References
 * [Yocto Developer's Manual - Debugging With the GNU Project Debugger (GDB) Remotely](http://www.yoctoproject.org/docs/1.8/dev-manual/dev-manual.html#platdev-gdb-remotedebug-setup)
