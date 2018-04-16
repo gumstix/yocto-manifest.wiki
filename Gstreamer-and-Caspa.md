@@ -19,15 +19,15 @@ $ gst-launch -v udpsrc port=5000 caps="application/x-rtp, media=(string)video, c
 ```
 You should see a video window. 
 
-##Encoding Options
+## Encoding Options
 Additionally, you can modify the script in `/usr/bin/caspa-stream-raw` with the followings to change the encoding:
 
-####THEORA
+#### THEORA
 ```
-#Set the pipes
+# Set the pipes
 media-ctl -r -l '"mt9v032 3-005c":0->"OMAP3 ISP CCDC":0[1], "OMAP3 ISP CCDC":2->"OMAP3 ISP preview":0[1], "OMAP3 ISP preview":1->"OMAP3 ISP resizer":0[1], "OMAP3 ISP resizer":1->"OMAP3 ISP resizer output":0[1]'
 
-#Set the formats
+# Set the formats
 media-ctl -V '"mt9v032 3-005c":0[SGRBG10 752x480], "OMAP3 ISP CCDC":2[SGRBG10 752x480], "OMAP3 ISP preview":1[UYVY 752x480], "OMAP3 ISP resizer":1[UYVY 752x480]'
 
 LD_PRELOAD=/usr/lib/libv4l/v4l2convert.so gst-launch -v v4l2src device=/dev/video6 ! autoconvert ! theoraenc ! rtptheorapay ! udpsink host=[DESTINATION ADDRESS]
@@ -38,7 +38,7 @@ Then on your host, run this:
 $ gst-launch -v udpsrc caps="[REPLACE WITH THE CAPS OUTPUT FROM ABOVE]" ! rtptheoradepay ! theoradec ! xvimagesink
 ```
 
-####JPEG 
+#### JPEG 
 `smart install` the followings:
 ```
    gst-plugins-base-videorate
@@ -59,7 +59,7 @@ $ gst-launch tcpclientsrc host=[IP ADDRESS OF YOUR GUMSTIX COM] port=5000 ! mult
 ##Display Frame Rate
 Replacing the last element `xvimagesink` with `fpsdisplaysink` shows load status overlayed on the screen. However the FPS remains at 0 and the number of dropped frame increases. Probably configuration issue. 
 
-##Statistics
+## Statistics
 
 On Overo AirSTORM
 
@@ -70,7 +70,7 @@ On Overo AirSTORM
 |FPS   |   |   |   |   |
 |CPU Load | ~94% |~94%  | ~94% |
 
-##MISCELLENEOUS
+## MISCELLANEOUS
 - You should see the red LED lit on Caspa if video streaming is working
 - The image has yellow tint - turning on the auto-white balance ought to fix this problem, except OMAP3 ISP does not have in-processor auto-white balance feature [1]. It requires a user-space application to calculate the corrected value and provide the value through a private IOCTL. Other settings (such as gain, exposure and etc) are linked through media-ctl as sub-devices.
 - The [omap3-isp-live tool](https://github.com/gumstix/meta-gumstix-extras/commit/e7386360a668209bc13ac353875075c5729cddf9) can be useful, but I haven't been able to successfully run it. Kernel module omap3-vout fails to load.
